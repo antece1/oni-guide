@@ -1,0 +1,165 @@
+---
+id: d3
+stage: D
+order: 3
+title: 史前行星包：打下灾星，养好恐龙
+short: 史前行星包
+summary: 古迹星开局就有一颗「灾星」朝你飞来，默认 200 周期后撞击。这一章讲怎么攒够 100 发宇宙内爆破弹，以及支撑它的泥炭、尖块兽、霸王鹦这一整套新经济。
+pre: s2-8
+time: 45 分钟
+---
+<div class="one">主线是在灾星撞上来之前，用 100 发{{n:MissileLongRange}}把它打碎；撑起主线的经济是「{{n:Stego}}吃{{n:VineFruit}}、拉{{e:Peat}}」—— 泥炭能发电、熏肉、做弹药。</div>
+
+<h2>这颗星长什么样</h2>
+<p>起始星：本体是古迹星，「眼冒金星！」里是古迹小行星和小古迹星，实验室里还有一个灾星难度不能调的版本。三个新生态：</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>生态</th><th>环境</th><th>住着谁</th><th>特产</th></tr></thead>
+<tbody>
+<tr><td>花园（起始）</td><td>温和</td><td>{{n:Stego}}、{{n:Butterfly}}、{{n:VineMother}}、{{n:GardenFoodPlant}}</td><td>{{e:Peat}}</td></tr>
+<tr><td>寒羽</td><td>寒冷</td><td>{{n:Raptor}}、{{n:Chameleon}}、{{n:DewDripperPlant}}、{{n:Dinofern}}</td><td>{{e:BleachStone}}、{{e:IronOre}}</td></tr>
+<tr><td>险沼</td><td>炎热，大片污染水</td><td>{{n:PrehistoricPacu}}、{{n:Mosquito}}、{{n:KelpPlant}}、{{n:FlyTrapPlant}}</td><td>{{e:PhytoOil}}</td></tr>
+</tbody>
+</table></div>
+
+<h2>头号任务：打掉灾星</h2>
+<p>新建世界时「灾星撞击」可以选 100 / 150 / 200（默认）/ 300 / 500 周期，或禁用（禁用就拿不到成就）。灾星有 1000 点生命，每发宇宙内爆破弹打 10 点，<b>一共要 100 发</b>。</p>
+<card b="MissileFabricator"></card>
+<card b="MissileLauncher"></card>
+<ul>
+<li>两台都在科技「{{n:Missiles}}」里（前置「{{n:SkyDetectors}}」）。数据卡上是普通{{n:MissileBasic}}的配方，宇宙内爆破弹见下表。</li>
+<li>操作组装机要学<b>「火工技艺」</b>：「整理」技能线，前置「改良力量」→「管路工作」。</li>
+<li>爆破炮必须看得到太空（「无视野」「视野受限」就是被挡了），在侧边栏选弹药和远程目标；每发一枚宇宙内爆破弹要「重新装填」一会儿。</li>
+</ul>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>宇宙内爆破弹</th><th>每发</th><th>100 发</th><th>可以用</th></tr></thead>
+<tbody>
+<tr><td>精炼金属</td><td>50 kg</td><td>5,000 kg</td><td>铜、铝、铁、钴、{{e:Nickel}}、锌</td></tr>
+<tr><td>肥料类</td><td>100 kg</td><td>10,000 kg</td><td>{{e:Fertilizer}}或{{e:Peat}}</td></tr>
+<tr><td>燃料</td><td>200 kg</td><td>20,000 kg</td><td>{{e:Petroleum}}或{{e:RefinedLipid}}（组装机有液体输入口）</td></tr>
+<tr><td>时间</td><td>80 秒</td><td>≈ 13.3 周期</td><td>机械属性越高越快</td></tr>
+</tbody>
+</table></div>
+<div class="tip"><p>20 吨石油是大头，尽早下探油区（[[s1-4]]、[[s1-5]]）。替代品是生物柴油：{{b:ChemicalRefinery}}用 160 kg {{e:PhytoOil}} + 40 kg {{e:BleachStone}} 出 200 kg，正好一发 —— 险沼出润滑油，逸蜥拉漂白石。</p></div>
+<ul class="checklist">
+<li>前 30 周期：汗甜玉米 + 熏炉解决吃饭，同时圈尖块兽囤泥炭（10 吨 = 一只尖块兽拉 50 周期）。</li>
+<li>100 周期左右：研究导弹，打通石油或生物柴油，培养一个火工技艺 + 高机械属性的复制人，开始边攒边造。13.3 周期是原料从不断供的理想值，运料会让它长得多；可以多建几台组装机。</li>
+<li>地表建爆破炮，留好朝天的通道。地图上能找到的「炸药储物柜」里有 1 枚现成的宇宙内爆破弹。</li>
+</ul>
+<p><b>打掉</b>：成就「爆破防线」、一件纪念品、一次性的铱流星雨；本体星图多出 3 个灾星残骸目的地，「眼冒金星！」生成可采集的残骸 POI（铱、金、熔融铱、液氧、液氢等，见 [[s3-6]]）。Wiki 攻略建议等它飞近再补最后几发，让残骸离家近。<b>撞上</b>：撞击区的地形和建筑被摧毁，喷口被震开喷发。不等于全灭（实验室版本的成就就是撞击后再活 100 周期），但损失很大。</p>
+
+<h2>泥炭经济：尖块兽 + 漫殖藤</h2>
+<p>{{n:Stego}}每周期吃 1300 kcal 的{{n:VineFruit}}、{{n:PrickleFruit}}或{{n:SwampFruit}}，拉 200 / 200 / 300 kg 泥炭。它走到成熟作物旁<b>跺脚</b>，身体 2×2 碰得到的作物全部掉下来（60 秒一次）—— 也是一台免费收割机。每只占 16 格，舒适 20–70 °C。</p>
+<p>{{n:VineMother}}可以种在{{b:HydroponicFarm}}上，向两侧各长出最多 12 条{{n:VineBranch}}，沿地面、墙壁、天花板爬（要贴着砖或门，格子里不能有液体、别的植物和建筑）。每条藤 3 周期成熟，之后每 3 周期结 1 个漫花果（325 kcal）。<b>主干用水固定 90 kg/周期，与藤数无关</b>；长满 24 条每周期 8 个果，够 2 只尖块兽（每只 4 个）。喜欢 25–45 °C。</p>
+<bp title="尖块兽泥炭牧场（侧视图，示意）" h="6" w="24" caption="① 梳理站 2×3，这一头留 3 格高 ② 主干种在液培砖上，下面接水 ③ 两侧各 12 条藤贴着天花板和地面长，走廊只有 2 格高，每条都在尖块兽身体碰得到的高度 ④ 尖块兽来回走，跺脚、吃果、把泥炭拉在地上 ⑤ 门外把泥炭运去燃烧器。内部 38 格，够 2 只尖块兽。">
+grid:
+####
+#..#################
+#..................D
+#..................D
+##########F#########
+box 1 1 2 3 梳理站 m
+box 10 2 1 2 主干 k
+box 4 2 6 1 漫殖藤 k
+box 4 3 6 1 漫殖藤 k
+box 11 2 6 1 漫殖藤 k
+box 11 3 6 1 漫殖藤 k
+box 17 2 2 2 尖块兽 k
+pipe liquid 2,5 10,5 10,4
+flow 19,3 21,3
+text 20.2 2.3 泥炭→燃烧器 small
+text 0.2 5.8 供水 small
+mark 1 0 1
+mark 10 1 2
+mark 6 1 3
+mark 17 1 4
+mark 19 1 5
+</bp>
+<card b="PeatGenerator"></card>
+<ul>
+<li>每秒 1 kg 泥炭 = 600 kg/周期 = 3 只尖块兽。3 个主干 + 6 只尖块兽 ≈ 2 台燃烧器，960 W。</li>
+<li>发热只有{{b:Generator}}的一半，但每台排 200 g/s 污染水。2 台的 240 kg/周期进{{b:WaterPurifier}}，几乎够 3 个主干的 270 kg/周期。</li>
+<li>泥炭还能当熏炉燃料、在{{b:Kiln}}里 300 kg 烧成 100 kg {{e:RefinedCarbon}}、给汗甜玉米当肥料。</li>
+</ul>
+<p><b>叶块兽</b>（2025-11 新变种）：{{n:AlgaeStego}}拉的是{{e:Algae}}，吃漫花果 132 kg/周期，进{{b:MineralDeoxidizer}}就是 120 kg 氧气，够 2 个复制人。尖块兽在{{e:CarbonDioxide}}里更容易下叶块兽蛋（平时 2%）。</p>
+
+<h2>360 度种田</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>植物</th><th>长在哪</th><th>要什么</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>{{n:VineMother}}</td><td>藤爬墙、爬天花板</td><td>水 90 kg/周期</td><td>{{n:VineFruit}}</td></tr>
+<tr><td>{{n:DewDripperPlant}}</td><td>倒挂</td><td>{{e:BrineIce}} 10 kg/周期；−35～5 °C；气压 0.25–2 kg</td><td>2 周期 1 个{{n:DewDrip}}</td></tr>
+<tr><td>{{n:KelpPlant}}</td><td>倒挂，泡在液体里</td><td>{{e:ToxicSand}} 10 kg/周期</td><td>5 周期 50 kg {{n:Kelp}}（喂帕库鱼、磨润滑油）</td></tr>
+<tr><td>{{n:FlyTrapPlant}}</td><td>倒挂</td><td>每轮吃一只飞行小动物（蚋虱、拟蛾等）</td><td>12 周期 264 kg {{e:Amber}}</td></tr>
+<tr><td>{{n:GardenFoodPlant}}</td><td>地面</td><td>泥炭 10 kg/周期，<b>必须授粉</b></td><td>3 周期 800 kcal</td></tr>
+<tr><td>{{n:ButterflyPlant}}</td><td>地面</td><td>{{e:Dirt}} 10 kg/周期</td><td>5 周期放出 1 只{{n:Butterfly}}</td></tr>
+<tr><td>{{n:Dinofern}}（3×3）</td><td>地面</td><td>{{e:ChlorineGas}}环境，吸 54 kg/周期；−45～15 °C</td><td>9 周期 36 个{{n:FernFood}}</td></tr>
+</tbody>
+</table></div>
+<p>拟蛾给附近植物授粉（生长 +25%，1 周期），汗甜玉米没它不长；拟蛾最后干成{{n:ButterflyPlantSeed}}，可以再种，也能烤成 1500 kcal 的{{n:ButterflyFood}}。巨蕨谷粒可代替{{n:ColdWheatSeed}}入菜。</p>
+
+<h2>肉食动物和猎物</h2>
+<h3>霸王鹦：羽毛纤维 + 浓盐冰</h3>
+<ul>
+<li>{{n:Raptor}}每周期要 800 kcal：吃 0.5 kg {{n:Meat}}或{{n:DinosaurMeat}}拉 64 kg {{e:BrineIce}}；在同房间<b>捕猎活物</b>热量一样，浓盐冰翻倍到 128 kg。</li>
+<li>猎物是几乎所有地面小动物（{{n:Hatch}}、{{n:Squirrel}}、{{n:Drecko}}、{{n:Mole}}、{{n:Chameleon}}……）和尖块兽、{{n:IceBelly}}的幼崽。待在门格里的不会被盯上。</li>
+<li>驯化的霸王鹦捕猎成功率随猎物年龄从 40% 涨到 100%，野生的只追年龄 82.5% 以上的；失手后 45 秒不再出手。</li>
+<li>吃饱后「生长羽毛」，4 周期长满，在{{b:ShearingStation}}剪下 4 份{{n:FeatherFabric}}。舒适 −50～15 °C，占 16 格，死后掉 5 kg 硬肉。</li>
+</ul>
+<h3>最佳搭档：逸蜥 + 露珠藤</h3>
+<p>{{n:Chameleon}}每周期吃 1 个露珠（= 2 株露珠藤），拉 10 kg {{e:BleachStone}}，气压低于 2 kg 时还放 10 kg/周期氯气。它正好 800 kcal，是霸王鹦一顿；大猎物会让霸王鹦吃撑，多出的热量变成肉掉在地上，拿不到双倍浓盐冰。一只霸王鹦每周期吃 1 只逸蜥、拉的 128 kg 浓盐冰够 12.8 株露珠藤；开心的逸蜥约 3 周期一个蛋，所以要配 3 只以上下蛋的逸蜥（每只只占 4 格）。三者都能待在 −35～5 °C 的冷房间里。</p>
+<h3>颚鱼：吃帕库鱼，拉铁锈</h3>
+<p>{{n:PrehistoricPacu}}吃活的{{n:Pacu}}（必中）或{{b:FishFeeder}}里的鱼片、烤海鲜（每周期 1000 kcal），拉 60 kg {{e:Rust}}，靠喂食驯化。60 kg 铁锈 + 20 kg 盐进{{b:RustDeoxidizer}} = 45.6 kg 氧气 + 32 kg {{e:IronOre}}，是可再生铁矿。死后掉 12 份{{n:PrehistoricPacuFillet}}。</p>
+<p><b>2026-11 起</b>，霸王鹦和颚鱼觉得拥挤时会进入「过度拥挤：扑杀」，主动杀掉区域里<b>别的物种</b>。混养多了一道限流；但如果它和哈奇牧场连成一个房间又挤，不饿也会动手。</p>
+<p><b>害虫{{n:Mosquito}}</b>：叮人后 1 周期内压力 +10%/周期、打喷嚏、运动 −1，叮一次繁殖就快一截。幼虫必须泡在液体里，别让开放水面挨着生活区。穿{{n:Atmo_Suit}}不会被叮，{{n:Oxygen_Mask}}不行；露饵花吃它们还出琥珀。</p>
+
+<h2>熏炉：硬肉唯一的吃法</h2>
+<card b="Smoker"></card>
+<p>不用电，送料后自己熏，每批 600 秒、100 kg 木料或泥炭；熏好后要会「烧烤」的复制人来取。二氧化碳从气体输出口出来，可以接管道导走。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>每批原料</th><th>产物</th><th>热量</th><th>保质</th></tr></thead>
+<tbody>
+<tr><td>6 kg {{n:DinosaurMeat}}（生的不能吃）</td><td>{{n:SmokedDinosaurMeat}}，品质 +3</td><td>16,000 kcal</td><td>8 周期</td></tr>
+<tr><td>6 份{{n:FishMeat}}或颚鱼片（6,000 kcal）</td><td>{{n:SmokedFish}}，品质 +3</td><td>11,200 kcal</td><td>32 周期</td></tr>
+<tr><td>7 个{{n:GardenFoodPlantFood}}等（5,600 kcal）</td><td>{{n:SmokedVegetables}}，品质 +2</td><td>约 11,450 kcal</td><td>16 周期</td></tr>
+</tbody>
+</table></div>
+<p>一只尖块兽死后的 12 kg 硬肉 = 2 批 = 32,000 kcal。</p>
+
+<h2>新元素和材料</h2>
+<ul>
+<li>{{e:Iridium}}：精炼金属，导热 170（钢 54），<b>过热温度 +500 °C</b>（钢 +200 °C）。造{{b:LiquidConditioner}}能把过热点从 125 °C 提到 625 °C（[[s3-1]]）。目前已知的来源都和灾星有关（铱流星雨、残骸），先留给最怕过热的机器。</li>
+<li>{{e:Nickel}}：新的精炼金属（由{{e:NickelOre}}精炼），导热 91（铜 60），能做气压服和爆破弹；光滑哈奇吃镍矿。</li>
+<li>{{e:Amber}}：95 °C 以上融化成{{e:NaturalResin}}并析出{{e:Fossil}}；树脂能进{{b:Polymerizer}}做塑料（[[s2-4]]）。{{e:Shale}}是新的普通建材。</li>
+<li>{{n:FeatherFabric}}：和芦苇纤维完全通用（气压服、喷气服、衣服、隔热质），养了霸王鹦就不用种顶针芦苇（[[s1-3]]）。</li>
+<li>{{b:FossilSculpture}} / {{b:CeilingFossilSculpture}}（挂天花板）：400 kg 化石或琥珀，装饰 +35、半径 6；要会「大师技艺」的复制人来雕。</li>
+<li>{{n:GeyserGeneric_chlorine_gas_cool}}：喷 5 °C 氯气（普通的 60 °C），正好是巨蕨要的环境。</li>
+</ul>
+
+<div class="new">
+<ul>
+<li>2025-06（U56）：史前行星包发售。宇宙内爆破弹同时进入「眼冒金星！」：不开这个包也能在星图上拦截流星雨，一发打掉一整阵。</li>
+<li>2025-11（U57）：新增叶块兽；爆破炮和组装机移到新科技「导弹」；喷气服要纤维（羽毛纤维也行）；拥挤按每只自己的空间计算，小动物不再容易挤到大恐龙。</li>
+<li>2026-06（U59）：颚鱼会被{{b:WaterTrap}}诱饵吸引；颚鱼片带辐射抗性；琥珀算「玻璃状」建材；海梳蕨能活在污染盐水里。</li>
+<li>2026-11（U60）：霸王鹦、颚鱼拥挤时扑杀其他物种；吃饱状态改名「生长羽毛」；不支持灾星的星群里，「灾星撞击」显示 N/A。更多见 [[d5]]。</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>拖到最后才造弹</b>：100 发光制作就 13 周期以上，还要 20 吨石油。默认 200 周期，100 周期左右就该开工。</li>
+<li><b>漫殖藤长太高</b>：尖块兽只收得到身体 2×2 碰到的作物，离地超过 2 格的藤要人收。</li>
+<li><b>霸王鹦和别的牧场连通</b>：哈奇、树鼠、壁虎、尖块兽幼崽都是猎物。用门隔开。</li>
+<li><b>露珠藤房间气压超过 2 kg</b>：直接停长。</li>
+<li><b>没人会「烧烤」</b>：熏炉熏好了也没人取，硬肉生吃不了。</li>
+<li><b>燃烧器的污染水没人管</b>：每台 200 g/s，积多了会淹机器。</li>
+</ul>
+</div>
+
+<quiz>
+<q>灾星 1000 点生命。打掉它一共要多少原料？一台组装机不停做要多久？</q>
+<a>每发 10 点，要 100 发：5 吨精炼金属、10 吨泥炭或肥料、20 吨石油或生物柴油。每发 80 秒，100 发 = 8,000 秒 ≈ 13.3 周期，这还是零机械属性、原料从不断供的理想值，所以要提前很久开工。</a>
+<q>一台泥炭燃烧器满负荷，要几只尖块兽、几个漫殖藤主干？</q>
+<a>600 kg/周期 ÷ 200 kg = 3 只。每只每周期吃 4 个果（1300 ÷ 325），长满的主干每周期只出 8 个果，够 2 只。所以常见配比是 3 个主干 + 6 只尖块兽 → 2 台燃烧器，960 W。</a>
+<q>为什么霸王鹦配逸蜥，而不是配哈奇？</q>
+<a>逸蜥正好 800 kcal，活捕能拿双倍浓盐冰（128 kg/周期）又不会吃撑；浓盐冰喂露珠藤，露珠喂逸蜥，形成循环。哈奇 3,200 kcal，吃一只就撑，多出的变成肉掉地上，拿不到双倍浓盐冰。</a>
+</quiz>

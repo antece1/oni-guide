@@ -1,0 +1,200 @@
+---
+id: d4
+stage: D
+order: 4
+title: 水生行星包与游泳：橡胶链、潮汐电与水下牧场
+short: 水生行星包
+summary: 2026-06 起窒息不再当场死亡，2026-11（U60）起游泳成了所有版本都有的系统。水生行星包在此之上给了一颗泡在水里的汪洋星、一条从粘胶棕榈到橡胶密封圈的工业链、潮汐泉发电和一整套水下牧场。
+pre: s2-8
+time: 50 分钟
+---
+<div class="one">下水前先学「基础游泳」（最大呼吸 100 → 200）。水生行星包记住三件事：粘胶棕榈 → 胶乳 → {{b:RubberMaker}} → 橡胶 → 橡胶密封圈；潮汐泉上的{{b:ReefGenerator}}免燃料发电；用{{b:UnderwaterRanchStation}}把水生小动物变成氧气、珍珠、铁矿和食物的来源。</div>
+
+<h2>游泳：U60 起所有版本都有</h2>
+<p>2026-06 的 U59 只在水生行星包里加了游泳；2026-11 的 U60 把它放进了本体和「眼冒金星！」。</p>
+
+<h3>呼吸与窒息</h3>
+<ul>
+<li><b>呼吸</b>显示为整数（和生命值一样），默认最大 100。在水下或没有可呼吸气体的地方「屏息」时往下掉，掉到 0 就窒息。</li>
+<li><b>窒息不再当场死亡</b>（U59 起所有版本）：复制人「失去行动能力：窒息」，出现死亡倒计时。别的复制人会接「营救同伴」差事，把他拖到有空气的地方做心肺复苏。救回来带「濒死体验」：压力 +10%、体力 −10%，持续 1 周期。没人赶到才会真的死。</li>
+<li>所有版本同时改了：在大量液体里移动、「双脚湿透」「浑身湿透」都扣体力；眼部刺激改成扣压力。</li>
+</ul>
+
+<h3>两个技能</h3>
+<table>
+<thead><tr><th>技能</th><th>效果</th></tr></thead>
+<tbody>
+<tr><td>基础游泳</td><td>会游泳；最大呼吸 +100；在液体里更耐「严寒环境」；盐水引起的眼部刺激更轻</td></tr>
+<tr><td>潜水大师（先学基础游泳）</td><td>游泳时体力消耗更少；游得更快</td></tr>
+</tbody>
+</table>
+<p>三种水生养殖站都要求操作者<b>同时</b>会养殖和基础游泳。仿生复制人改用{{b:AdvancedCraftingTable}}做的「游泳破解增幅块」：不防渗水，每周期加 10% 压力，U60 起不再需要水生行星包。</p>
+
+<h3>装备与呼吸站</h3>
+<ul>
+<li><b>穿太空服游泳很慢</b>：{{n:Atmo_Suit}}、{{n:Jet_Suit}}、{{n:Lead_Suit}}下水只有正常速度的 30%，只有高温或有毒的水才值得穿着下去。</li>
+<li>{{n:DrySuit}}：{{b:ClothingFabricator}}用 100 kg {{e:Rubber}} + 2 份纤维做，免疫双脚湿透和浑身湿透，0.8 cm 保暖；仿生人穿上能过齐腰深的水不渗水。</li>
+<li>{{n:RubberBoots}}：纺织机用 50 kg 橡胶做，免疫双脚湿透和溜滑地面；仿生人能过小水洼。和泳装不叠加。</li>
+<li>{{b:UnderwaterBreathingStation}}（水生行星包）：2×2，100 kg 金属矿石，贴背景墙（如{{b:ExteriorWall}}）建，接氧气管，<b>不用接电</b>。呼吸掉到 72 左右复制人会自己去补。U60 起按「次数」存氧，用一次就回满呼吸。</li>
+</ul>
+
+<h2>汪洋星与四个新生态</h2>
+<p>起点是汪洋星（「眼冒金星！」里还有汪洋小行星、小汪洋星、汪洋星碎片），陆地很少：</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>生态</th><th>环境</th><th>代表资源</th></tr></thead>
+<tbody>
+<tr><td>沙滩生态</td><td>起始生态</td><td>{{n:SaltySticksPlant}}、{{n:DewPalm}}、{{n:MusselSprout}}、{{n:Snail}}</td></tr>
+<tr><td>珊瑚生态</td><td>热带，大片{{e:SaltWater}}</td><td>{{n:ParrotFish}}、{{n:PufferFish}}、{{n:SeaHorse}}、{{n:Clam}}、{{n:PlanktonCoral}}、{{n:OxyCoral}}、{{n:SmallReefGeyser}}</td></tr>
+<tr><td>藻林生态</td><td>温和，有可呼吸气体</td><td>{{n:SeaTurtle}}、{{n:SeaTree}}、{{n:SeaFairy}}</td></tr>
+<tr><td>深渊生态</td><td>竖井灌满{{e:MurkyBrine}}</td><td>{{n:Squid}}、{{n:TubeWorm}}、{{n:UrchinPlant}}、{{n:SnailIron}}、{{n:UnderwaterVent}}、{{n:GeyserGeneric_murky_brine}}</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>吃</b>：{{n:MusselSprout}}挖出 2800 kcal 的{{n:MusselTongue}}，不腐烂也不可再生；{{n:SaltySticksPlant}}结{{n:SaltySticksFood}}（600 kcal，家养每周期 10 kg 盐、4 周期一收），吃了「口渴」（体力 −20%、运动 −2），去{{b:WaterCooler}}能解。都只是过渡。</li>
+<li><b>电</b>：汪洋星缺煤、木头和泥炭，前期靠潮汐涡轮机；遗迹里有几个现成的橡胶密封圈，先拿来造它。</li>
+<li><b>玻璃</b>：{{n:Clam}}产的{{e:Pearl}}算「玻璃状」材料，没有玻璃熔炉也能造{{b:WideFarmTile}}、{{b:LargeBackwallFarm}}。</li>
+</ul>
+
+<h2>橡胶链</h2>
+<card b="RubberMaker"></card>
+<ol class="steps">
+<li>{{n:DewPalm}}：家养只能种在{{b:WideFarmTile}}上，占 3×4 格，每周期吃 20 kg {{e:Sulfur}}，10 周期收 700 kg {{e:PalmWood}}（野生 40 周期），舒适体温 24–54 °C。</li>
+<li>{{b:MilkPress}}：100 kg 粘胶木材 → 50 kg {{e:Latex}}，40 秒，要人操作，胶乳走液体管道。</li>
+<li>{{b:RubberMaker}}：100 kg 胶乳 → 100 kg 橡胶，40 秒，480 W，发热 17 kDTU/s。</li>
+<li>{{b:CraftingTable}}：50 kg 橡胶 → 1 个{{n:RubberGasket}}，30 秒，和{{n:PlasticGasket}}通用（[[s2-4]]）。</li>
+</ol>
+<p>一株家养棕榈平均每周期 70 kg 木材 = 35 kg 胶乳 = 35 kg 橡胶，约 0.7 个密封圈；一台{{b:SteamTurbine2}}要 4 个，即 200 kg 橡胶。</p>
+<bp title="橡胶生产线（侧视图）" caption="① 粘胶棕榈（宽液培砖，吃硫）② 植物粉碎机出胶乳，走液体管道 ③ 硫化器出橡胶 ④ 工作台做橡胶密封圈。胶乳 99.4 °C 以上变成二氧化碳，管道别穿过热区。" h="7">
+grid:
+###################
+#.................#
+#.................#
+#.................#
+#.................#
+#FFF###############
+box 1 1 3 4 粘胶\n棕榈 k
+box 6 2 2 3 植物\n粉碎机
+box 10 2 3 3 硫化器
+box 15 3 2 2 工作台
+pipe liquid 7,2 7,1 11,1 11,2
+pipe power 9,5 13,5
+flow 4,3 5,3
+flow 13,4 14,4
+text 4.05 3.3 木材 small
+text 13.05 4.3 橡胶 small
+text 8.2 1.35 胶乳 small
+text 0.2 6.6 宽液培砖 + 硫 small
+text 9 6.6 480 W small
+mark 1 1 1
+mark 6 2 2
+mark 10 2 3
+mark 15 2 4
+</bp>
+<div class="tbl-scroll"><table>
+<thead><tr><th>橡胶用途</th><th>用量</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>{{b:WireRubber}}</td><td>10 kg + 25 kg 精炼金属</td><td>4 kW，所有版本；没橡胶就用塑料（[[s2-1]]）</td></tr>
+<tr><td>{{b:RubberTile}}</td><td>100 kg</td><td>跑速 +25%、防滑、隔热（导热 0.15）、耐液压；220 °C 以上变二氧化碳</td></tr>
+<tr><td>泳装 / 橡胶靴</td><td>100 / 50 kg</td><td>研究「{{n:Smelting}}」</td></tr>
+<tr><td>{{b:Trampoline}}（U60）</td><td>100 kg，每用 1 kg</td><td>士气 +2，持续 2 周期</td></tr>
+</tbody>
+</table></div>
+
+<h2>潮汐涡轮机与海洋钻机</h2>
+<card b="ReefGenerator"></card>
+<ul>
+<li>只能建在{{n:SmallReefGeyser}}正上方（珊瑚生态）。潮汐泉交替吸水、喷水，涡轮机只在喷水阶段发 300 W，wiki 折算平均约 225 W。</li>
+<li>不吃燃料、几乎不发热、不排二氧化碳，但出力断续，必须配电池（wiki 估每台至少约 7 kJ，一个{{b:Battery}}够）。</li>
+</ul>
+<card b="UnderwaterVentDrill"></card>
+<ul>
+<li>{{n:UnderwaterVent}}（深渊生态）冒{{e:Methane}}，但会被{{e:Sulfur}}慢慢堵死。海洋钻机建在裂缝上，硫堵满就自动钻 100 秒，在裂缝底的 4 格中子质上各掉 250 kg 硫（约 100 °C）。</li>
+<li>钻时吃 1 kg/s {{e:Diamond}}（一次 100 kg）、960 W；wiki 按一轮约 1300 秒算，平均约 74 W。钻石来自{{n:Urchin}}（{{b:RockCrusher}}每个压出 100 kg）或{{b:DiamondPress}}（眼冒金星！）。</li>
+<li>天然气以气泡浮到水面上的空气层，在那里用{{b:GasPump}}抽，接天然气发电机（[[s1-6]]）。</li>
+</ul>
+<p>{{n:GeyserGeneric_murky_brine}}喷 95 °C 的污染浓盐水，长期平均 2.1–4.0 kg/s；{{b:Desalinator}}把 5 kg/s 分成 3.5 kg/s {{e:DirtyWater}} + 1.5 kg/s 盐，也可以直接浇{{n:TubeWorm}}。</p>
+
+<h2>水下牧场</h2>
+<p>水生小动物的拥挤按连通的液体格数（池）算。注意哪些要 DLC：</p>
+<card b="UnderwaterRanchStation"></card>
+<div class="tbl-scroll"><table>
+<thead><tr><th>建筑</th><th>版本</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>{{b:UnderwaterRanchStation}}</td><td>所有版本（U60 起）</td><td>贴背景墙；养殖 + 基础游泳</td></tr>
+<tr><td>{{b:UnderwaterShearingStation}}</td><td>水生行星包</td><td>修剪矿甲龟取铁矿，60 W</td></tr>
+<tr><td>{{b:UnderwaterMilkingStation}}</td><td>水生行星包</td><td>挤{{e:FishMilk}}（海马）或{{e:Ink}}（彩斑鱿）；4 个密封圈；养殖 II + 基础游泳</td></tr>
+<tr><td>{{b:UnderwaterMilkFeeder}}</td><td>所有版本（U59 起）</td><td>送{{e:Milk}}快乐 +5，鱿鱼墨汁 +3</td></tr>
+<tr><td>{{b:FishPickUp}}</td><td>所有版本（U59 起）</td><td>把多出来的鱼抓走</td></tr>
+<tr><td>{{b:UnderwaterCritterCondo}}</td><td>所有版本</td><td>完全浸没，舒适 +1 快乐</td></tr>
+</tbody>
+</table></div>
+
+<div class="tbl-scroll"><table>
+<thead><tr><th>小动物</th><th>吃 → 排</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>{{n:Snail}}（两栖）</td><td>盐 → 泥土</td><td>快乐吃饱时每周期掉 10 kg {{n:SnailShell}}（碎石机 → 石灰）；不够湿时分泌{{e:Mucus}} 30 kg/周期</td></tr>
+<tr><td>{{n:SnailIron}}</td><td>硫 → 黑曜石</td><td>缓螺体温 60–140 °C 时变种；蜕壳碎成{{e:GoldAmalgam}}</td></tr>
+<tr><td>{{n:PufferFish}}</td><td>{{n:Lettuce}} / 活{{n:SeaLettuce}} → 氧气</td><td>吃完鼓起 30 秒，可当活呼吸站，再吐氧气泡</td></tr>
+<tr><td>{{n:ParrotFish}}</td><td>磷矿 / 活藤壶星 → 石灰</td><td>快乐时发 5000 lux 光；把石灰直接喂烟囱珊瑚</td></tr>
+<tr><td>{{n:SeaHorse}}</td><td>珍珠 → {{e:SlimeMold}}</td><td>快乐才能挤卵浆（鱼子酱唯一来源）；挤一次繁殖进度减半</td></tr>
+<tr><td>{{n:SeaTurtle}}（2×2）</td><td>藻蝌蚪 / {{n:Nori}} → 污染泥</td><td>每 10 周期修剪 250 kg {{e:IronOre}}</td></tr>
+<tr><td>{{n:SeaFairy}}</td><td>不吃</td><td>塔藻长出，活 5 周期，死后变 10 kg 海苔；占池子空间</td></tr>
+<tr><td>{{n:Squid}}</td><td>活管虫 → {{e:Katairite}}</td><td>可再生深渊晶石；挤鱿鱼墨汁一次 200 kg；附近有蛋会攻击</td></tr>
+<tr><td>{{n:SquirrelAquatic}}（U60）</td><td>蜕壳、鱼子酱 → {{e:Coquina}}</td><td>{{n:Squirrel}}吃鱼子酱后会下树鼠鱼蛋；会在水下种水生种子</td></tr>
+</tbody>
+</table></div>
+
+<div class="tbl-scroll"><table>
+<thead><tr><th>植物（家养）</th><th>种法</th><th>每周期要</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>{{n:Clam}}</td><td>宽液培砖，9 格泡水</td><td>35 kg 沙子</td><td>8 周期 50 kg 珍珠；先由会耕种的人或抛壳蟹撬开</td></tr>
+<tr><td>{{n:PlanktonCoral}}</td><td>墙壁种植箱，泡水</td><td>20 kg 壳灰岩</td><td>4 周期 80 kg {{e:Phosphorite}}</td></tr>
+<tr><td>{{n:OxyCoral}}</td><td>宽液培砖，25–45 °C</td><td>5 kg 石灰 + 20 kg 盐水</td><td>上方 3 格任一格 ≥2500 lux 时 150 g/s 氧气（野生 37.5）；装饰 +20</td></tr>
+<tr><td>{{n:SeaTree}}</td><td>底座 2 格，最高 10 格</td><td>30 kg 污染水 + 40 kg 污染土</td><td>每节约 3 周期一只藻蝌蚪</td></tr>
+<tr><td>{{n:TubeWorm}}</td><td>泡在液体里，50–110 °C</td><td>30 kg 浓盐水或污染浓盐水 + 20 kg 硫</td><td>8 周期 200 kg {{e:Polypropylene}}；彩斑鱿口粮</td></tr>
+<tr><td>{{n:UrchinPlant}}</td><td>墙壁种植箱，泡水，40–80 °C</td><td>5 kg {{e:RefinedCarbon}}</td><td>16 周期 1 个针胆（→ 100 kg 钻石或针胆黄）</td></tr>
+</tbody>
+</table></div>
+<div class="tip"><p><b>早期氧气三件套</b>：藤壶星、灯喙鱼、烟囱珊瑚放一个缸。灯喙鱼啃藤壶星、把石灰喂给珊瑚，它的光又满足珊瑚的光照。一株家养藤壶星够 2 条灯喙鱼；一株喂饱照亮的家养珊瑚约够 1.5 人（灯喙鱼也要吸氧，净产量打点折）。</p></div>
+
+<h3>寿司台、鱼子酱和新元素</h3>
+<p>{{b:SushiBar}}（木料建，不用电）：{{n:Edamame}}（{{n:BeanPlantSeed}} + 盐棒，1450 kcal，品质 3）、{{n:Maki}}（{{n:BasicPlantBar}} + 海苔 + {{n:FishMeat}}，3600 kcal，品质 4）、{{n:Nigiri}}（米虱糕 + 海苔 + {{n:SquidMeat}}，3600 kcal，品质 5）、{{n:UrchinMeat}}（1 个针胆，7200 kcal，品质 3）。</p>
+<p>{{n:Caviar}}：卵浆进{{b:MilkFatSeparator}}，每 1 kg 出 90 g 鱼子酱 + 810 g 粘蛋白 + 100 g 二氧化碳。像{{n:TableSalt}}一样放在{{b:DiningTable}}上，每次 200 g，士气 +3，可和食盐同时生效，不会腐烂。</p>
+<p>新元素都不是 DLC 独占：{{e:ZincOre}}精炼成{{e:Zinc}}（100 → 100），锌能做气压服；{{e:Galena}}在金属精炼器 100 kg → 87 kg {{e:Lead}} + 13 kg 硫；{{e:Corallium}}碎成 10% 石灰 + 90% 沙子；壳灰岩、{{e:Basalt}}、{{e:SiltStone}}能碎成沙子。</p>
+
+<h2>所有版本的养殖改动</h2>
+<ul>
+<li><b>帕库鱼削弱</b>：蛋不再出蛋壳，蛋从 4 kg 降到 750 g，生蛋热量也降了；吃藻类、种子排的污染土变多。</li>
+<li>{{b:FishFeeder}}不再给快乐，降野性效果减弱；{{b:CreatureFeeder}}改为给陆地小动物差不多的降野性效果。</li>
+<li>{{n:FishFood}}：{{b:MicrobeMusher}}用 6 颗种子（米虱木、毛刺花、夜幕菇、水草、小吃豆或冰霜麦）+ 30 kg 水或粘蛋白做 6 个。帕库鱼吃它才有快乐和降野性加成。</li>
+<li>繁殖加成按快乐值成比例（见 [[s2-8]]），所以每一点快乐都有用；U60 把水生梳理站放进所有版本，官方说法就是为了平衡帕库鱼养殖：梳理也加快乐。</li>
+</ul>
+
+<div class="new">
+<ul>
+<li>2026-06（U59）所有版本：窒息改为失去行动能力 + 心肺复苏；密封圈、4 kW 绝缘导线、水生小动物直饮器、鱼类移取点；帕库鱼和喂鱼器改动、帕库鱼食、按快乐成比例的繁殖。</li>
+<li>U59 水生行星包：本章其余内容，游泳当时是 DLC 独占。</li>
+<li>2026-11（U60）所有版本：游泳技能、水生梳理站；游泳破解增幅块不再要 DLC。</li>
+<li>U60 水生行星包：{{n:SquirrelAquatic}}、{{b:Trampoline}}、{{b:SandboxBuilding}}；呼吸站改按次数回满；钻石压机加 40 kg 壳灰岩 → 20 kg 珍珠；海马要快乐才能挤奶。</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>没学游泳就派人下深水</b>，或穿气压服游泳（30% 速度）：呼吸掉光、窒息，还得派人去救。</li>
+<li><b>呼吸站、水生梳理站没贴背景墙</b>：建不了，先砌干板墙。</li>
+<li><b>潮汐涡轮机不配电池</b>：只在喷水阶段发电，电网一阵一阵断。</li>
+<li><b>海洋钻机断钻石</b>：裂缝被硫堵死，天然气和硫都停。</li>
+<li><b>海马挤得太勤</b>：繁殖进度每次减半，种群越来越少。缸养满再装挤奶站。</li>
+<li><b>彩斑鱿的蛋留在缸里</b>：它会攻击路过的复制人，把蛋运走。</li>
+</ul>
+</div>
+
+<quiz>
+<q>你要用橡胶给 3 台蒸汽涡轮机做密封圈。需要多少橡胶？要几株家养粘胶棕榈跑几个周期？</q>
+<a>3 × 4 = 12 个 × 50 kg = 600 kg 橡胶 = 600 kg 胶乳 = 1200 kg 粘胶木材。一株每周期平均 70 kg 木材，约 17 个「株·周期」，比如 4 株跑 4–5 个周期。棕榈 10 周期才收一次，要提前种。</a>
+<q>一个复制人在水下迷路窒息了，接下来会怎样？怎么预防？</q>
+<a>他失去行动能力、开始死亡倒计时；别的复制人会把他拖到有空气的地方做心肺复苏，醒来带 1 周期「濒死体验」，没人赶到才会死。预防：学基础游泳（呼吸 200），工作区旁建呼吸站（接氧气管、贴背景墙）。</a>
+<q>朋友只有本体 + 眼冒金星！（U60）。这一章里哪些他也能用？</q>
+<a>游泳技能、窒息改为失去行动能力、水生梳理站、水生小动物直饮器（只能送咸乳）、鱼类移取点、水生小动物公寓、用塑料做的绝缘导线和密封圈，以及帕库鱼的改动。呼吸站、硫化器、潮汐涡轮机、海洋钻机、泳装、橡胶靴都没有。</a>
+</quiz>

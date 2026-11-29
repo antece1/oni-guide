@@ -1,0 +1,55 @@
+---
+id: a2
+stage: A
+order: 2
+title: 学习资源与延伸阅读
+short: 学习资源
+summary: 这份手册之外值得看的资料：官方更新说明、Wiki、GitHub 上的社区图解和工具。每条都标了它「新不新」—— 2025 年以前的资料，碰到密封圈、超级冷却剂、帕库鱼时要对照版本变化总表。
+time: 随用随查
+---
+<div class="one">遇到问题按这个顺序查：游戏内数据库（最准）→ 本手册的数据表 → 英文 Wiki → 官方更新说明 → 社区图解和视频（注意年份）。</div>
+
+<h2>官方</h2>
+<ul>
+<li><a href="https://forums.kleientertainment.com/game-updates/oni-alpha/">Klei 论坛 · ONI 更新说明</a>：每个版本的完整更新内容（本手册的版本信息来源）。</li>
+<li><a href="https://store.steampowered.com/news/app/457140">Steam 新闻</a>：DLC 发布和大更新的公告。</li>
+<li>游戏内<b>数据库</b>（右上角书本图标）：每个建筑、元素、小动物、植物的官方数据，2026-11 起还能按类型浏览小动物和植物。</li>
+</ul>
+
+<h2>Wiki</h2>
+<ul>
+<li><a href="https://oxygennotincluded.wiki.gg/">Oxygen Not Included Wiki（英文）</a>：最全、更新最快。本手册的数字大多来自它的数据模块和机制页。</li>
+<li><a href="https://oxygennotincluded.wiki.gg/zh/">缺氧 Wiki（中文）</a>：同一个 Wiki 的中文版，建筑和元素页有官方中文名，部分攻略页还没翻译。</li>
+<li>Wiki 上特别值得读的指南（英文）：Guide/Temperature Management（温度管理）、Guide/Self-Powering Oxygen Machine（SPOM）、Guide/Liquid Airlock（液封）、Guide/Geyser and Vent Taming（喷口驯化）、Guide/Petroleum Boiler（石油沸腾器）、Guide/Refinery Cooling（精炼器冷却）、Hidden Mechanics（隐藏机制）。</li>
+</ul>
+
+<h2>GitHub 上的社区资源</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>项目</th><th>是什么</th><th>新不新</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/oni-guides/oni-guides">oni-guides/oni-guides</a></td><td>一套很有名的英文信息图攻略：SPOM、液封与真空、石油沸腾器、自供电金属火山驯化、清水泉驯化、低温蒸汽喷孔驯化、不用钢的主动冷却、管道机制与筛选、液体循环的用法、紧凑基地、哈奇牧场、无限储存</td><td>大部分 2020 年左右，<b>材料清单过时</b>（比如没有密封圈），原理仍然有用</td></tr>
+<tr><td><a href="https://github.com/StefanOltmann/oni-seed-browser">StefanOltmann/oni-seed-browser</a>（<a href="https://stefan-oltmann.de/oni-seed-browser">网页版</a>）</td><td>种子浏览器：按喷口、生态、特质筛选地图种子，开新档前挑一个好图</td><td>持续更新（2026）</td></tr>
+<tr><td><a href="https://github.com/peterhaneve/ONIMods">peterhaneve/ONIMods</a></td><td>知名模组作者的模组合集，包含不少性能和生活质量相关的模组</td><td>持续更新（2026）</td></tr>
+<tr><td><a href="https://github.com/RoboPhred/oni-duplicity">RoboPhred/oni-duplicity</a></td><td>网页版存档查看/编辑器（本地运行）。用来<b>看</b>存档里的数据很方便</td><td>2024</td></tr>
+<tr><td><a href="https://github.com/Cairath/tools-not-included">Cairath/tools-not-included</a></td><td>早期的 ONI 小工具集合</td><td>2019，较旧</td></tr>
+</tbody>
+</table></div>
+
+<h2>计算器和工具</h2>
+<ul>
+<li>本手册的 [[a1]]：8 个计算器，数字对应当前版本。</li>
+<li>Wiki 的 SPOM 指南里提到的喷口计算器（ONI Geyser Calculator），可以和 [[a1]] 的喷口计算器互相验证。</li>
+</ul>
+
+<h2>这份手册自己的数据和源码</h2>
+<ul>
+<li>网站源码、构建脚本、数据提取脚本都在本仓库的 <code>src/</code>、<code>build.py</code>、<code>tools/</code> 里；游戏数据在 <code>data/</code>（从 Wiki 数据模块提取，CC BY-SA 4.0）。</li>
+<li>游戏更新后：重新从 Wiki 拉数据模块 → <code>python3 tools/extract.py</code> → <code>python3 build.py</code>，数据表和章节里的数据卡会自动更新；正文里手写的数字要对照新版本更新说明人工检查。</li>
+</ul>
+
+<h2>看视频时的注意事项</h2>
+<ul>
+<li>先看视频的发布时间。2025-06 以前的：超级冷却剂、蒸汽涡轮机材料、帕库鱼、喷气服、房间士气这几块大概率过时（[[d5]]）。</li>
+<li>看清楚是本体还是「眼冒金星！」：两者的火箭、太空、辐射完全不同。本手册按「眼冒金星！」开启来写。</li>
+<li>很多神级设计依赖特定种子或大量调试，先理解原理再照搬。</li>
+</ul>
