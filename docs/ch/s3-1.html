@@ -48,15 +48,15 @@
 <table class="num">
 <thead><tr><th>冷却液（满管 10 kg/s）</th><th>液温调节器搬热</th><th>平衡时需要的涡轮机</th><th>涡轮机发电</th><th>净电力</th></tr></thead>
 <tbody>
-<tr><td>水 / 污染水（4.179）</td><td>585 kDTU/s</td><td>1 台</td><td>约 633 W</td><td><b>约 −570 W</b></td></tr>
-<tr><td>石油（1.76）</td><td>246 kDTU/s</td><td>1 台</td><td>约 269 W</td><td>约 −930 W</td></tr>
-<tr><td>超级冷却剂（8.44）</td><td>1182 kDTU/s</td><td>2 台</td><td>约 1281 W</td><td><b>约 +80 W</b></td></tr>
+<tr><td>水 / 污染水（4.179）</td><td>585 kDTU/s</td><td>1 台（约 67% 负荷）</td><td>约 567 W</td><td><b>约 −633 W</b></td></tr>
+<tr><td>石油（1.76）</td><td>246 kDTU/s</td><td>1 台（约 28% 负荷）</td><td>约 239 W</td><td>约 −961 W</td></tr>
+<tr><td>超级冷却剂（8.44）</td><td>1182 kDTU/s</td><td>2 台（各约 67% 负荷）</td><td>约 1144 W</td><td><b>约 −56 W</b></td></tr>
 </tbody>
 </table>
-<p>（涡轮机的自身发热也回到冷却回路里，按热平衡算。按 200 °C 蒸汽、满流量。）结论：</p>
+<p>（按 200 °C 蒸汽、冷却液满流量。稳定时涡轮机删掉的热 = 液温调节器搬进蒸汽房的热；涡轮机自己的发热（删热 ÷ 10 + 4）由冷却液带走，占用的是液温调节器那份搬热量，所以真正能用来给别处降温的冷却量要再少约 10%。）结论：</p>
 <ul>
-<li>用水做冷却液，冷却每秒 585 kDTU 的热，要倒贴约 570 W。这是<b>值得的</b>：没有任何别的手段能这么便宜地删这么多热。</li>
-<li>换成超级冷却剂，同样一台液温调节器搬两倍的热，正好让两台涡轮机满负荷，基本不亏电。这就是大后期人人都要超级冷却剂的原因（<a class="xref" href="s4-1.html">4.1 分子熔炉：超级冷却剂、导热质、隔热质</a>）。</li>
+<li>用水做冷却液，冷却每秒 585 kDTU 的热，要倒贴约 630 W。这是<b>值得的</b>：没有任何别的手段能这么便宜地删这么多热。</li>
+<li>换成超级冷却剂，同样一台液温调节器搬两倍的热，两台涡轮机各跑约 2/3 负荷，只亏约 56 W，几乎不花电。这就是大后期人人都要超级冷却剂的原因（<a class="xref" href="s4-1.html">4.1 分子熔炉：超级冷却剂、导热质、隔热质</a>）。</li>
 </ul>
 
 <h2 id="h5">冷却液怎么选<a class="hl" href="#h5">#</a></h2>
@@ -89,11 +89,11 @@
 <li><b>蒸汽房漏气</b>：一格普通砖或者没封的门，蒸汽带着热跑出来，基地升温。</li>
 <li><b>液温调节器吃不满管</b>：耗电不变，搬热按包大小算，半管就是一半的效率。用缓冲（储液库或者桥循环）保证满包。</li>
 <li><b>冷却液结冰</b>：用水做冷却液并且不加温度传感器，几十个周期后出口结冰，管子坏掉，整个系统停。</li>
-<li><b>液温调节器用铜造</b>：蒸汽房一热，它就过热坏掉。</li>
+<li><b>液温调节器用铜矿造</b>：铜矿没有过热加成，125 °C 就过热，蒸汽房一热它就坏掉。用钢（+200 °C）。</li>
 </ul>
 </div>
 
-<div class="quiz"><div class="quiz-h">自测（先自己想，再点开）</div><details class="qz"><summary><span class="qn">1</span>液温调节器用石油当冷却液，满管时每秒搬多少热？如果管里只有一半（5 kg 的包），耗电和搬热各是多少？</summary><div class="qa">满管：1.76 × 10 × 14 ≈ 246 kDTU/s。半管：搬热减半约 123 kDTU/s，但耗电仍是 1200 W。所以一定要保证满管。</div></details><details class="qz"><summary><span class="qn">2</span>为什么冷却液出了液温调节器要「先经过涡轮机房」，而不是先去要降温的区域？</summary><div class="qa">涡轮机必须低于 100 °C 才工作，而它自己会发热（删热量的 1/10 + 4 kDTU/s）。刚出液温调节器的冷却液最冷，先用来保证涡轮机不停转；如果先去降温区，回来时已经变热，可能压不住涡轮机。</div></details><details class="qz"><summary><span class="qn">3</span>同样一台液温调节器，为什么换成超级冷却剂以后要两台涡轮机？</summary><div class="qa">超级冷却剂比热 8.44，约是水的两倍，满管每秒搬约 1182 kDTU。一台涡轮机满负荷只能删约 878 kDTU/s（还要再加上它自己的发热），删不完，蒸汽房会越来越热，所以要两台。两台都接近满负荷，发电约 1.3 kW，抵掉液温调节器的 1.2 kW。</div></details></div>
+<div class="quiz"><div class="quiz-h">自测（先自己想，再点开）</div><details class="qz"><summary><span class="qn">1</span>液温调节器用石油当冷却液，满管时每秒搬多少热？如果管里只有一半（5 kg 的包），耗电和搬热各是多少？</summary><div class="qa">满管：1.76 × 10 × 14 ≈ 246 kDTU/s。半管：搬热减半约 123 kDTU/s，但耗电仍是 1200 W。所以一定要保证满管。</div></details><details class="qz"><summary><span class="qn">2</span>为什么冷却液出了液温调节器要「先经过涡轮机房」，而不是先去要降温的区域？</summary><div class="qa">涡轮机必须低于 100 °C 才工作，而它自己会发热（删热量的 1/10 + 4 kDTU/s）。刚出液温调节器的冷却液最冷，先用来保证涡轮机不停转；如果先去降温区，回来时已经变热，可能压不住涡轮机。</div></details><details class="qz"><summary><span class="qn">3</span>同样一台液温调节器，为什么换成超级冷却剂以后要两台涡轮机？</summary><div class="qa">超级冷却剂比热 8.44，约是水的两倍，满管每秒搬约 1182 kDTU 进蒸汽房。一台涡轮机满负荷最多删约 878 kDTU/s，删不完，蒸汽房会越来越热，所以要两台。两台合计删 1182 kDTU/s，各约 2/3 负荷，发电约 1.14 kW，基本抵掉液温调节器的 1.2 kW。</div></details></div>
 <div class="done-box"><label><input type="checkbox" class="done" data-id="s3-1"> 这一章我学会了（进度存在你自己的浏览器里）</label></div><nav class="pn"><a class="prev" href="s2-9.html">‹ 2.9 复制人管理：技能、士气、房间、疾病</a><a class="next" href="s3-2.html">3.2 钢与金属精炼 ›</a></nav></article></main>
 <nav class="toc"><div class="toc-h">本页目录</div><a class="l2" href="#h1">两台机器</a><a class="l2" href="#h2">标准结构</a><a class="l3" href="#h3">为什么这样摆</a><a class="l2" href="#h4">算一遍：要几台涡轮机、亏不亏电</a><a class="l2" href="#h5">冷却液怎么选</a><a class="l2" href="#h6">搭建步骤</a></nav>
 </div>
