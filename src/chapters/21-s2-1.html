@@ -15,7 +15,7 @@ time: 40 分钟
 <thead><tr><th>导线</th><th>容量</th><th>材料</th><th>装饰度</th><th>备注</th></tr></thead>
 <tbody>
 <tr><td>{{b:Wire}}</td><td>1 kW</td><td>25 kg 金属矿石</td><td>−5</td><td>前期</td></tr>
-<tr><td>{{b:WireRefined}}</td><td>2 kW</td><td>25 kg 精炼金属</td><td>−5</td><td>中期标准支线</td></tr>
+<tr><td>{{b:WireRefined}}</td><td>2 kW</td><td>25 kg 精炼金属</td><td>0</td><td>中期标准支线</td></tr>
 <tr><td>{{b:WireRubber}}</td><td>4 kW</td><td>25 kg 精炼金属 + 10 kg 橡胶<b>或塑料</b></td><td><b>0</b></td><td>2026 年新增，所有版本可用；生活区布线首选</td></tr>
 <tr><td>{{b:HighWattageWire}}</td><td>20 kW</td><td>100 kg 金属矿石</td><td>−25（范围 6）</td><td>主干；不能穿过砖块，要用接合板</td></tr>
 <tr><td>{{b:WireRefinedHighWattage}}</td><td>50 kW</td><td>100 kg 精炼金属</td><td>−20（范围 4）</td><td>大型主干；建造需要「电气工程」技能</td></tr>
@@ -110,7 +110,7 @@ mark 6 3 4
 <ul>
 <li><b>电池放在变压器后面</b>：电池只能给那一个分区用，主干缺电时它帮不上。</li>
 <li><b>变压器装反</b>：输入输出接反了，分区没电。建造时看清面板上的输入/输出标记。</li>
-<li><b>把几台大发电机直接接在 2 kW 导线上</b>：发电机满功率输出时导线就超载了（导线上的流量也包括发电机往外送的电）。</li>
+<li><b>以为发电机也会把导线压爆</b>：导线的负载只按<b>用电器</b>算，发电机发多少电都不会让导线过载（Wiki「Power Circuits」指南）。真正会烧线的是一条电路上同时开着的用电器太多。</li>
 <li><b>高负荷电线拉进生活区</b>：−25 装饰度、影响 6 格范围，复制人士气掉得飞快。生活区用绝缘导线（装饰度 0）。</li>
 </ul>
 </div>

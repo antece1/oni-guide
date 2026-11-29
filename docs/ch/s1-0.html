@@ -36,7 +36,7 @@
 </table>
 
 <div class="new">
-<p>2026 年 6 月（水生行星包那次更新，所有版本都改了）起，复制人<b>窒息不再立刻死亡</b>，而是倒地「失能」，其他复制人会把他抬到有氧的地方做心肺复苏。这让中期的事故容错高了很多，但别依赖它：抬人要占用一个劳动力，救回来的人还会带一个「濒死体验」状态。</p>
+<p>2026 年 6 月（水生行星包那次更新，所有版本都改了）起，复制人<b>窒息不再立刻死亡</b>，而是倒地「失去行动能力」，其他复制人会把他抬到有氧的地方做心肺复苏。这让中期的事故容错高了很多，但别依赖它：抬人要占用一个劳动力，救回来的人还会带一个「濒死体验」状态。</p>
 </div>
 
 <h2 id="h2">以后天天要用的数字<a class="hl" href="#h2">#</a></h2>
@@ -46,7 +46,7 @@
 <tbody>
 <tr><td>一个周期</td><td>600 秒</td><td>游戏里「每秒」×600 = 「每周期」</td></tr>
 <tr><td>标准复制人吸氧</td><td>100 g/s</td><td>= 60 kg/周期；呼出二氧化碳 2 g/s</td></tr>
-<tr><td>标准复制人吃饭</td><td>1000 kcal/周期</td><td>「无底洞」特质再加 500</td></tr>
+<tr><td>标准复制人吃饭</td><td>1000 kcal/周期</td><td>「无底洞之胃」特质再加 500</td></tr>
 <tr><td>仿生复制人</td><td>不吃不睡，氧气罐 240 kg，同样 100 g/s</td><td>吃移动电源（每周期 1 个），详见 <a class="xref" href="d2.html">D2 仿生增幅包：仿生复制人的保养与增幅块</a></td></tr>
 <tr><td><a class="ref rb" href="../ref/buildings.html#Electrolyzer" title="Electrolyzer · 2×2 · 耗电 120 W · 发热 1.25 kDTU/s">电解器</a></td><td>1 kg/s 水 → 888 g/s 氧气 + 112 g/s 氢气</td><td>120 W，产物至少 70 °C</td></tr>
 <tr><td><a class="ref rb" href="../ref/buildings.html#HydrogenGenerator" title="Hydrogen Generator · 4×3 · 发电 800 W · 发热 4 kDTU/s">氢气发电机</a></td><td>100 g/s 氢气 → 800 W</td><td>一台电解器的氢气够 1.12 台</td></tr>
@@ -71,7 +71,7 @@
 <p>中期最常见的崩盘顺序：<b>热量没处理 → 某个机器过热停机 → 连锁停电 → 氧气停产</b>。所以第一阶段专门放了一章「必修物理」，先把热量讲透。</p>
 </div>
 
-<div class="quiz"><div class="quiz-h">自测（先自己想，再点开）</div><details class="qz"><summary><span class="qn">1</span>你有 8 个标准复制人，全部靠电解制氧。至少要几台<a class="ref rb" href="../ref/buildings.html#Electrolyzer" title="Electrolyzer · 2×2 · 耗电 120 W · 发热 1.25 kDTU/s">电解器</a>？一周期要多少水？</summary><div class="qa">8 × 100 g/s = 800 g/s 氧气。一台电解器 888 g/s，理论上 1 台刚好够，但实际要考虑气压停机、管道漏到别处、穿气压服的人回来充气，一般按 1 台带 6–7 人留余量，<b>建 2 台</b>。水：2 台 × 1 kg/s × 600 = 1200 kg/周期（满负荷时）。</div></details><details class="qz"><summary><span class="qn">2</span>为什么二氧化碳会「闷死」基地的下层，而不是均匀散开？</summary><div class="qa">游戏里每种气体有分子量，重的往下沉。二氧化碳（44）比氧气（32）重，会在最低的连通空间积累。所以要么在基地最底层留一个封口的坑让它沉进去，要么用<a class="ref rb" href="../ref/buildings.html#CO2Scrubber" title="Carbon Skimmer · 2×2 · 耗电 120 W · 发热 1 kDTU/s">碳素脱离器</a>/植物把它吃掉。</div></details><details class="qz"><summary><span class="qn">3</span><a class="ref rb" href="../ref/buildings.html#PetroleumGenerator" title="Petroleum Generator · 3×4 · 发电 2,000 W · 发热 20 kDTU/s">石油发电机</a>发 2000 W，为什么说只盯着发电量去建一定会出事？</summary><div class="qa">它同时产出 500 g/s 二氧化碳、750 g/s 污染水和大量热（20 kDTU/s）。副产物没有出路，机器周围会被淹、被闷、过热，最后停机。任何中期系统都要先规划副产物去哪。</div></details></div>
+<div class="quiz"><div class="quiz-h">自测（先自己想，再点开）</div><details class="qz"><summary><span class="qn">1</span>你有 8 个标准复制人，全部靠电解制氧。至少要几台<a class="ref rb" href="../ref/buildings.html#Electrolyzer" title="Electrolyzer · 2×2 · 耗电 120 W · 发热 1.25 kDTU/s">电解器</a>？一周期要多少水？</summary><div class="qa">8 × 100 g/s = 800 g/s 氧气。一台电解器 888 g/s，理论上 1 台刚好够，但实际要考虑气压停机、管道漏到别处、穿气压服的人回来充气，一般按 1 台带 6–7 人留余量，<b>建 2 台</b>。水：2 台 × 1 kg/s × 600 = 1200 kg/周期（满负荷时）。</div></details><details class="qz"><summary><span class="qn">2</span>为什么二氧化碳会「闷死」基地的下层，而不是均匀散开？</summary><div class="qa">游戏里每种气体有分子量，重的往下沉。二氧化碳的分子量比氧气大（更重），会在最低的连通空间积累。所以要么在基地最底层留一个封口的坑让它沉进去，要么用<a class="ref rb" href="../ref/buildings.html#CO2Scrubber" title="Carbon Skimmer · 2×2 · 耗电 120 W · 发热 1 kDTU/s">碳素脱离器</a>/植物把它吃掉。</div></details><details class="qz"><summary><span class="qn">3</span><a class="ref rb" href="../ref/buildings.html#PetroleumGenerator" title="Petroleum Generator · 3×4 · 发电 2,000 W · 发热 20 kDTU/s">石油发电机</a>发 2000 W，为什么说只盯着发电量去建一定会出事？</summary><div class="qa">它同时产出 500 g/s 二氧化碳、750 g/s 污染水和大量热（20 kDTU/s）。副产物没有出路，机器周围会被淹、被闷、过热，最后停机。任何中期系统都要先规划副产物去哪。</div></details></div>
 <div class="done-box"><label><input type="checkbox" class="done" data-id="s1-0"> 这一章我学会了（进度存在你自己的浏览器里）</label></div><nav class="pn"><span></span><a class="next" href="s1-1.html">1.2 必修物理：热、比热、导热、气压与相变 ›</a></nav></article></main>
 <nav class="toc"><div class="toc-h">本页目录</div><a class="l2" href="#h1">先补齐这七件事</a><a class="l2" href="#h2">以后天天要用的数字</a><a class="l2" href="#h3">中期的思维方式：输入 → 处理 → 输出</a></nav>
 </div>

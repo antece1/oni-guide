@@ -193,17 +193,16 @@
   CALCS.wire = {
     title: '电路负载检查',
     html: function () {
-      return '<div class="row"><label>这段电路用的导线<select name="wt"><option value="1000">电线 1 kW</option><option value="2000" selected>导线 2 kW</option><option value="4000">绝缘导线 4 kW（橡胶）</option><option value="20000">高负荷电线 20 kW</option><option value="50000">高负荷导线 50 kW</option></select></label>' +
-        field('同时开着的耗电合计（W）', 'load', 1800) + field('这段电路上发电机的最大输出合计（W）', 'gen', 0) +
-        '<label>和主网之间隔着变压器吗<select name="tr"><option value="0">没有</option><option value="1000">变压器（1 kW）</option><option value="4000">大型变压器（4 kW）</option></select></label></div>';
+      return '<div class="row"><label>这段电路用的导线<select name="wt"><option value="1000">电线 1 kW</option><option value="2000" selected>导线 2 kW</option><option value="4000">绝缘导线 4 kW</option><option value="20000">高负荷电线 20 kW</option><option value="50000">高负荷导线 50 kW</option></select></label>' +
+        field('同时开着的用电器合计（W）', 'load', 1800) +
+        '<label>这段电路是不是经过变压器接出来的<select name="tr"><option value="0">不是</option><option value="1000">变压器（1 kW）</option><option value="4000">大型变压器（4 kW）</option></select></label></div>';
     },
     run: function (box) {
-      var cap = num(box, 'wt'), load = num(box, 'load'), gen = num(box, 'gen'), tr = num(box, 'tr');
-      var flow = Math.max(load, gen);
-      var rows = [['导线容量', f(cap) + ' W'], ['最坏情况下导线上流过的功率', f(flow) + ' W'],
-        ['会不会烧线', okbad(flow <= cap, '不会，余量 ' + f(cap - flow) + ' W', '会！超出 ' + f(flow - cap) + ' W，导线会一段段烧坏')]];
-      if (tr) rows.push(['变压器能送过来的上限', f(tr) + ' W → ' + okbad(load <= tr + gen, '够用', '供不上，负载会轮流断电')]);
-      return table(rows) + '<div class="note">注意：电路上的「流量」取所有发电机最大输出、电池放电、耗电三者里最坏的情况。最稳的做法是：发电机和电池在高负荷主干上，用变压器分出一个个小区，每个小区的耗电不超过它那段导线的容量。</div>';
+      var cap = num(box, 'wt'), load = num(box, 'load'), tr = num(box, 'tr');
+      var rows = [['导线容量', f(cap) + ' W'], ['用电器负载', f(load) + ' W'],
+        ['会不会烧线', okbad(load <= cap, '不会，余量 ' + f(cap - load) + ' W', '会！超出 ' + f(load - cap) + ' W，导线会一段段烧坏')]];
+      if (tr) rows.push(['变压器能送过来的上限', f(tr) + ' W → ' + okbad(load <= tr, '够用', '供不上，超出部分的用电器会断电（但不会烧线）')]);
+      return table(rows) + '<div class="note">导线的负载只按<b>用电器</b>算：发电机发多少电都不会让导线过载（Wiki「Power Circuits」指南）。所以要控制的是每段电路上同时开着的用电器总功率 —— 用变压器把用电器分成小区，每个小区的负载不超过它那段导线的容量。</div>';
     }
   };
 
