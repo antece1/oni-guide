@@ -1,0 +1,112 @@
+---
+id: s3-2
+stage: 3
+order: 2
+title: Steel and metal refining
+short: Steel and refining
+summary: The Metal Refinery turns ore into refined metal at 100% and can also make Steel. The price: every batch dumps tens of MDTU of heat into the coolant. Run the coolant through a steam room and let a Steam Turbine eat that heat for you.
+pre: s3-1
+time: 1 hour
+---
+<div class="one">Metal Refinery = 1.2 kW of power + one operator + one line of coolant. Each batch turns 100 kg of ore into 100 kg of metal and puts a lot of heat into the coolant. Run the coolant through a steam room in radiant pipe, and a Steam Turbine deletes the heat.</div>
+
+<card b="MetalRefinery"></card>
+
+<h2>Why it beats the Rock Crusher</h2>
+<ul>
+<li>{{b:RockCrusher}}: 100 kg ore → 50 kg metal + 50 kg Sand. Half is wasted.</li>
+<li>{{b:MetalRefinery}}: 100 kg ore → 100 kg metal. It can also make an <b>alloy</b>: {{e:Steel}}.</li>
+<li>{{n:HatchMetal}}: 100 kg ore → 75 kg metal, with no power and no heat, but you have to ranch it ([[s2-8]]).</li>
+</ul>
+
+<h2>How hot does the coolant get?</h2>
+<p>For each batch, the refinery puts 80% of "the heat needed to take the metal from 40 °C to its melting point" into 400 kg of coolant. The refined metal itself comes out at only 40 °C. The table shows how much each batch warms 400 kg of coolant (calculated on the Wiki):</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Refining</th><th>Heat per batch</th><th>Water</th><th>Petroleum</th><th>Super Coolant</th></tr></thead>
+<tbody>
+<tr><td>{{e:GoldAmalgam}} → Gold</td><td>10.6 MDTU</td><td>+6.3 °C</td><td>+15.0 °C</td><td>+3.1 °C</td></tr>
+<tr><td>{{e:Cuprite}} → Copper</td><td>32.2 MDTU</td><td>+19.2 °C</td><td>+45.7 °C</td><td>+9.5 °C</td></tr>
+<tr><td>{{e:Wolframite}} → Tungsten</td><td>36.3 MDTU</td><td>+21.7 °C</td><td>+51.5 °C</td><td>+10.7 °C</td></tr>
+<tr><td>{{e:AluminumOre}} → Aluminum</td><td>45.2 MDTU</td><td>+27.0 °C</td><td>+64.1 °C</td><td>+13.4 °C</td></tr>
+<tr><td>{{e:IronOre}} → Iron</td><td>53.7 MDTU</td><td>+32.1 °C</td><td>+76.3 °C</td><td>+15.9 °C</td></tr>
+<tr><td><b>70 Iron + 20 Refined Carbon + 10 Lime → Steel</b></td><td><b>93.6 MDTU</b></td><td>+56.0 °C</td><td>+132.9 °C</td><td>+27.7 °C</td></tr>
+</tbody>
+</table></div>
+<p>One batch takes 40 seconds. Making Steel non-stop puts an average of about <b>93.6 MDTU ÷ 40 s ≈ 2340 kDTU/s</b> into the coolant, while one Steam Turbine at full load deletes only 878 kDTU/s. Luckily Duplicants do not refine without a break, so the real average is far lower. But the peak is high, and what matters most is the coolant's <b>temperature limit</b>:</p>
+<ul>
+<li>With water as coolant, each batch of Steel adds 56 °C. It goes in at 40 °C and comes out at 96 °C; one more batch and it boils. Water cannot be used for Steel.</li>
+<li><b>Petroleum</b> is the most common choice: it boils only at 539 °C and can take the heat of many batches. The drawback is that it warms up fast.</li>
+<li><b>Super Coolant</b> is the best: it warms up least and boils only at 437 °C.</li>
+</ul>
+
+<h2>Cooling: send the heat into a steam room</h2>
+<bp title="Metal Refinery + self-cooled Steam Turbine (schematic)" caption="① Metal Refinery; its coolant (Petroleum) comes out very hot ② The hot Petroleum runs through the steam room in radiant pipe and gives its heat to the Steam ③ The Steam Turbine deletes heat and makes power, and keeps itself below 100 °C with its own output water and a little Hydrogen ④ The cooled Petroleum returns to the refinery ⑤ Liquid Pipe Thermo Sensor: if the Petroleum is still above the set value (for example 135 °C) before it returns to the refinery, the Liquid Shutoff closes so it keeps circling in the steam room a little longer.">
+grid:
+IIIIIIIIIII..........
+IhhhhhhhhhI..........
+IhhhhhhhhhI..........
+IhhhhhhhhhI..........
+IIIIIIIIIII..........
+IsssssssssI..........
+IsssssssssI..........
+IwwwwwwwwwI..........
+IIIIIIIIIII..........
+box 3 1 5 3 Steam Turbine p
+box 14 5 3 4 Metal\nRefinery
+box 11 7 1 1 Temp s
+box 12 5 1 2 Valve s
+pipe ins 14,6 12.5,6
+pipe ins 12.5,5.6 10.5,5.6
+pipe rad 9,5.6 1.5,5.6 1.5,6.4 9,6.4
+pipe ins 9,6.4 10.5,6.4 10.5,7.5 11,7.5
+pipe ins 11.5,7.5 13.5,7.5 13.5,8 14,8
+pipe liquid 6,1 6,0.4 10.5,0.4 10.5,7 9,7
+mark 14 5 1
+mark 4 5 2
+mark 3 1 3
+mark 13 8 4
+mark 11 7 5
+</bp>
+<ul>
+<li>This build needs no Thermo Aquatuner: the refinery itself is the heat source. As long as the Petroleum leaving the refinery is much hotter than 125 °C, the steam room stays at a temperature the turbine can use.</li>
+<li>How does the turbine stay cool? The classic way is to run the turbine's 95 °C water through some radiant pipe to cool the turbine room before it returns to the steam room, or to use a small separate cooling loop. The "self-cooled turbine" in the Wiki guides manages this with no extra power by controlling the return temperature.</li>
+<li>If the same steam room also has an Aquatuner ([[s3-1]]), the refinery's heat is just one more heat source. Count turbines for the two together.</li>
+<li>The refinery itself also gives off 16 kDTU/s, so its room needs cooling too. The refinery can only be built from <b>raw minerals</b>: {{e:Ceramic}} adds +200 °C to the overheat temperature (to 275 °C), while Granite, Igneous Rock and Obsidian add only +15 °C.</li>
+</ul>
+
+<h2>The Steel supply chain</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Ingredient (per 100 kg Steel)</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>70 kg {{e:Iron}}</td><td>{{e:IronOre}} (plenty in the oil and Rust Biomes) into the refinery; or an Iron Volcano ([[s3-4]])</td></tr>
+<tr><td>20 kg {{e:RefinedCarbon}}</td><td>{{b:Kiln}}: 125 kg Coal / 200 kg Wood / 300 kg Peat → 100 kg Refined Carbon</td></tr>
+<tr><td>10 kg {{e:Lime}}</td><td>{{b:RockCrusher}}: 5 kg Egg Shell → 5 kg Lime; 60 kg Pokeshell Molt → 60 kg Lime; Fossil and Corallium also work</td></tr>
+</tbody>
+</table></div>
+<p>Lime is often the bottleneck. Keep a stable of egg-laying critters (Hatches, Pokeshells) just for egg shells and molts, or dig up Fossil on the map.</p>
+
+<h2>What Steel is for</h2>
+<ul>
+<li><b>Buildings in hot areas</b>: Aquatuners, pumps in steam rooms, refineries, generators. Steel adds +200 °C to overheat.</li>
+<li>{{n:Jet_Suit}} (200 kg Steel + 2 fiber).</li>
+<li>Late-game rocket parts, steel tiles and all kinds of advanced buildings.</li>
+<li>{{b:ForgeTools}} (2026-11) placed next to the refinery make it craft 15% faster.</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Water as refinery coolant</b>: fine for Copper, but Iron and Steel will boil it and burst the pipe.</li>
+<li><b>Hot coolant with nowhere to go</b>: if the refinery's output is blocked, it stops working, and the coolant inside gets hotter and hotter.</li>
+<li><b>Running out of Lime</b>: piles of Iron and Refined Carbon in stock, with only Lime missing.</li>
+<li><b>Refinery in the living area</b>: 16 kDTU/s from the building plus hot coolant pipes quickly heat up everything around it.</li>
+</ul>
+</div>
+
+<quiz>
+<q>With 1000 kg of Petroleum as coolant (not the default 400 kg), you make 3 batches of Steel in a row with no cooling at all. How much does the Petroleum warm up? Will it boil?</q>
+<a>93.6 MDTU per batch, 280.8 MDTU for 3. Warming of 1000 kg Petroleum = 280.8×10⁶ ÷ (1,000,000 g × 1.76) ≈ 160 °C. From 40 °C it reaches about 200 °C, far below the 539 °C boiling point, so it does not boil. It still shows the point: without cooling, the Petroleum keeps getting hotter.</a>
+<q>Why does a refinery + steam room not necessarily need a Thermo Aquatuner?</q>
+<a>The Aquatuner's job is to move heat into the steam room. The coolant leaving the refinery is already very hot (far above 125 °C), so running it straight through the steam room in radiant pipe hands the heat to the Steam, and the turbine deletes it. The heat source is already there, so nothing needs to be moved.</a>
+<q>How much Iron, Refined Carbon and Lime do you need for 1000 kg of Steel? If the Lime comes from egg shells, how many?</q>
+<a>700 kg Iron, 200 kg Refined Carbon and 100 kg Lime. The Rock Crusher turns 5 kg Egg Shell into 5 kg Lime, so you need 100 kg of Egg Shell.</a>
+</quiz>

@@ -1,0 +1,101 @@
+---
+id: s1-5
+stage: 1
+order: 5
+title: Getting oil: Oil Wells, Leaky Oil Fissures and Crude Oil pools
+short: Getting oil
+summary: Crude Oil has three sources: one-time pools, Oil Wells that never run dry, and minor ones (Leaky Oil Fissures and Slicksters). The mid game relies on the first two.
+pre: s1-4
+time: 40 minutes
+---
+<div class="one">An Oil Well is a machine that trades water for Crude Oil: 1 kg/s of water → 3.33 kg/s of Crude Oil. The price is 240 W of power, a steady stream of hot Natural Gas, and someone who has to release the pressure regularly.</div>
+
+<h2>The sources and what each is for</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Source</th><th>Output</th><th>Renewable</th><th>How to use it</th></tr></thead>
+<tbody>
+<tr><td>Crude Oil pools (already on the map)</td><td>One Oily Biome often has tens to over a hundred tonnes</td><td>No</td><td>Your "starting capital": pump it first for power and plastic</td></tr>
+<tr><td>{{b:OilWellCap}} on an Oil Reservoir</td><td>3.33 kg/s each (2000 kg/cycle)</td><td>Yes (uses water)</td><td><b>The mid-game main source</b></td></tr>
+<tr><td>{{n:GeyserGeneric_oil_drip}}</td><td>Long-term average 34–224 g/s, 327 °C</td><td>Yes</td><td>A top-up; too hot, cool it first</td></tr>
+<tr><td>{{n:Oilfloater}}</td><td>Eats Carbon Dioxide and turns 50% of its mass into Crude Oil</td><td>Yes</td><td>Uses up the generators' Carbon Dioxide on the side; small output</td></tr>
+</tbody>
+</table></div>
+
+<h2>Oil Wells</h2>
+<card b="OilWellCap"></card>
+<ul>
+<li><b>Can only be built directly on top of an Oil Reservoir</b>, 4×4. Unlocked by researching {{n:Plastics}}.</li>
+<li><b>Water that goes in is gone</b>: the water you feed it never comes back. Each well uses 600 kg of water per cycle.</li>
+<li><b>Oil comes out at 90 °C or hotter</b> (hotter if the water going in is hotter), from the bottom-right tile.</li>
+<li><b>Natural Gas backpressure</b>: the well also makes 33.3 g of Natural Gas per second, at up to 300 °C, and stores it inside (80 kg at most). When it reaches the threshold you set, the well calls a Duplicant to release the pressure, letting all the Natural Gas out into the surroundings at once. If nobody comes and it fills up, the well stops.</li>
+</ul>
+<div class="tip"><p>Natural Gas is not waste: 90 g/s is enough for a {{b:MethaneGenerator}} to make 800 W. A common setup is a {{b:GasPump}} in the room where the well releases its gas, with a {{b:LogicPressureSensorGas}} (the pump only runs above a set pressure), sending the Natural Gas to a generator or a Gas Reservoir. Note that it is at 300 °C, so it is best to cool it along the way before use.</p></div>
+
+<bp title="Oil Well room (side view)" caption="① Oil Well built on the Oil Reservoir ② Crude Oil comes out at the bottom right of the well and forms a small puddle ③ A Liquid Pump sitting in the oil takes it away ④ Natural Gas released by the well floats up and is taken away by a Gas Pump. Water comes in from the left. Surround the whole room with insulated tiles and use a liquid lock at the entrance.">
+grid:
+IIIIIIIIIIIIII
+I............I
+I............I
+I............I
+I.........uuuI
+IIIIxxxxIIIIII
+....xxxx......
+box 4 1 4 4 Oil Well
+box 4 5 4 2 Oil Reservoir x
+box 10 3 2 2 Liquid\nPump
+box 1 1 2 2 Gas\nPump
+pipe liquid 0,3 4,3
+pipe liquid 11,3 11,0 13,0
+pipe gas 2,1 2,0 0,0
+text 0.1 2.65 Water small
+text 12.1 0.8 Crude small
+mark 4 1 1
+mark 9 4 2
+mark 10 3 3
+mark 1 1 4
+</bp>
+
+<h3>Steps to build an Oil Well</h3>
+<ol class="steps">
+<li>Clear a space 4 tiles wide and 4 tiles tall directly above the Oil Reservoir, and leave another 2–3 tiles on each side for pumps and walking.</li>
+<li>Build the Oil Well from <b>refined metal</b> (200 kg). The well itself is heat-proof (its overheat temperature is extremely high), so the material does not matter.</li>
+<li>Connect a water pipe. The water can be recycled from the base's dirty water, or pumped from a nearby pool. Put a {{b:LiquidLogicValve}} on the intake pipe for easier control later.</li>
+<li>Put a {{b:LiquidPump}} next to the well (10 kg/s, one pump can handle 3 wells), sitting in the puddle of Crude Oil at the outlet, and pipe it to a storage tank.</li>
+<li>Set the gas release threshold in the Oil Well's panel. If you have no use for Natural Gas early on, set it higher to cut down on trips.</li>
+</ol>
+
+<div class="warn"><p><b>Liquid Pumps overheat</b>: Crude Oil comes out at 90 °C or more, and a Liquid Pump overheats at 75 °C by default. The pump's material slot is "Metal Ore": you can only choose raw ores, plus a few special materials such as {{e:Steel}} (ordinary refined Copper and Iron are not allowed). Among raw ores only <b>{{e:GoldAmalgam}}</b> gives +50 °C (up to 125 °C), and it is the easiest heat-resistant choice to get in the mid game. Once you have steel, use steel (+200 °C). <b>Every Liquid Pump in the Oily Biome should be Gold Amalgam or steel</b>; don't use the default Copper Ore.</p></div>
+
+<h2>Where to store Crude Oil</h2>
+<ul>
+<li>{{b:LiquidReservoir}}: stores 5000 kg, has input and output ports, the least trouble.</li>
+<li><b>An oil pool</b>: dig a sealed pit, fill it with a {{b:LiquidVent}}, and pump it out with a Liquid Pump when you need it. Use this for tens of tonnes. Put insulated tiles around the pool; the Crude Oil will stay hot.</li>
+<li>Crude Oil is <b>heavier</b> than water. In one pool they form layers, with the Crude Oil under the water (Petroleum is lighter than Crude Oil). Don't put them in the same pool.</li>
+</ul>
+
+<h2>Leaky Oil Fissures and Slicksters</h2>
+<p>A <b>{{n:GeyserGeneric_oil_drip}}</b> is a kind of geyser: 327 °C Crude Oil, active for a while and dormant for a while. The problem is that it is too hot. Crude Oil only becomes Petroleum at 400 °C, so the 327 °C oil itself is fine, but it heats up pumps, pipes and everything around it. In the mid game, let it flow into an insulated pool to cool naturally first, then pump it with a Gold Amalgam Liquid Pump. The better way is to wait for active cooling ([[s3-1]]).</p>
+<p>The <b>{{n:Oilfloater}}</b> is a small critter of the Oily Biome: it eats Carbon Dioxide and excretes Crude Oil (50% of the mass it eats). Its variants: the {{n:OilfloaterHighTemp}} excretes Petroleum, and the {{n:OilfloaterDecor}} eats Oxygen and provides decor. In the mid game you can route the Carbon Dioxide from the generator room to them as "exhaust recycling", but the output is far below an Oil Well's. Don't count on it for your main Crude Oil supply.</p>
+
+<h2>Work it out: what is one Oil Well worth?</h2>
+<table class="num">
+<thead><tr><th>Item</th><th>Per second</th><th>Per cycle</th></tr></thead>
+<tbody>
+<tr><td>Water used</td><td>1 kg</td><td>600 kg</td></tr>
+<tr><td>Power used</td><td>240 W</td><td>—</td></tr>
+<tr><td>Crude Oil</td><td>3.33 kg</td><td>2000 kg</td></tr>
+<tr><td>Natural Gas (needs releasing)</td><td>33.3 g</td><td>20 kg</td></tr>
+<tr><td>Petroleum after sending the Crude Oil to a refinery (next chapter)</td><td>1.67 kg</td><td>1000 kg</td></tr>
+<tr><td>That Petroleum in Petroleum Generators</td><td>≈ 1667 W</td><td>—</td></tr>
+</tbody>
+</table>
+<p>So one Oil Well trades 240 W plus a little labor for about 1.67 kW of petroleum power (not counting what the refinery and generators use themselves, see the next chapter). Three Oil Wells feed one refinery exactly (10 kg/s).</p>
+
+<quiz>
+<q>You have two Oil Wells and plan to refine all of it. How many Oil Refineries do you need? How many Liquid Pumps?</q>
+<a>Crude Oil: 2 × 3.33 = 6.67 kg/s. A refinery handles 10 kg/s, so 1 is enough (67% load). A Liquid Pump handles 10 kg/s, so 1 is enough; but if the outlets of the two wells are not together, one pump next to each well is easier.</a>
+<q>The Oil Well's panel shows "Backpressure: 100%" and it has stopped. What is the cause, and what are two ways to fix it?</q>
+<a>Cause: Natural Gas has filled up to 80 kg and nobody released it. Fixes: ① lower the release threshold so it calls someone earlier; ② give the well a higher priority and keep a free Duplicant nearby. Releasing always needs a Duplicant; a Gas Pump only removes gas that has <b>already been released</b>.</a>
+<q>Why use Gold Amalgam (or steel) for Liquid Pumps in the Oily Biome, rather than the more common Copper Ore?</q>
+<a>Crude Oil from an Oil Well is at 90 °C or more, and a Liquid Pump overheats at 75 °C by default. Liquid Pumps can only use materials from the "Metal Ore" slot, and Copper Ore has no overheat bonus. Gold Amalgam gives +50 °C (up to 125 °C) and steel +200 °C, so they can sit in hot Crude Oil for a long time. In the mid game Gold Amalgam is the easiest to get.</a>
+</quiz>

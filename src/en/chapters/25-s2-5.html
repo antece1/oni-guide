@@ -1,0 +1,100 @@
+---
+id: s2-5
+stage: 2
+order: 5
+title: Temperature management (1): insulation, passive cooling, containing heat sources
+short: Temperature (1)
+summary: Eighty percent of mid-game heat problems are solved by not letting heat out. The other twenty percent you handle with passive cooling until you have active cooling. This chapter prepares you for active cooling in stage 3.
+pre: s1-1
+time: 45 minutes
+---
+<div class="one">Temperature management has three steps: first close the heat sources into an insulated room (isolate), then hold out with the cold that the map already offers (passive cooling), and finally delete the heat with a Thermo Aquatuner + Steam Turbine (active cooling). In the mid game, get the first two right.</div>
+
+<h2>Know your heat sources first</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Heat source</th><th>Heat per second (kDTU/s)</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>{{b:Polymerizer}}</td><td>32.5 + 200 °C steam</td><td>Into the industrial area</td></tr>
+<tr><td>{{b:PetroleumGenerator}}</td><td>20 + 110 °C carbon dioxide</td><td>Into the industrial area</td></tr>
+<tr><td>{{b:MetalRefinery}}</td><td>16 + a lot of heat carried off by the coolant</td><td>Dedicated cooling later ([[s3-2]])</td></tr>
+<tr><td>{{b:RockCrusher}} / {{b:GlassForge}}</td><td>16</td><td>Industrial area</td></tr>
+<tr><td>{{b:OilRefinery}}</td><td>10</td><td>Industrial area</td></tr>
+<tr><td>{{b:LiquidPump}}</td><td>2</td><td>Spread out, usually acceptable</td></tr>
+<tr><td>{{b:Electrolyzer}}</td><td>1.25 + 70 °C oxygen</td><td>Run the oxygen pipe through a cold area</td></tr>
+<tr><td>{{b:LiquidConditioner}}</td><td>Gives off as much heat as it moves</td><td>Part of active cooling</td></tr>
+<tr><td>Environment: oil area, magma, steam vents, volcanoes</td><td>Very large</td><td>Insulated Tiles + vacuum</td></tr>
+</tbody>
+</table></div>
+<p>Look at the units: one Petroleum Generator makes 20 kDTU/s, which is 12,000 kDTU per cycle, enough to heat 2.9 tonnes of water by 1 °C… That does not sound like much, but it adds up day after day: after 100 cycles it is 290 tonnes of water heated by 1 °C. Heat problems all build up slowly like this.</p>
+
+<h2>Step 1: isolate</h2>
+<ul>
+<li><b>Enclose the whole industrial area in {{b:InsulationTile}}s</b> made of {{e:IgneousRock}} or {{e:Ceramic}}. Use liquid locks at the entrances so hot air cannot flow out.</li>
+<li>Where pipes leave the industrial area, use {{b:InsulatedLiquidConduit}}/{{b:InsulatedGasConduit}}.</li>
+<li>Keep hot products (carbon dioxide from the generators, steam from the press) inside the industrial area; do not pipe them somewhere else.</li>
+<li>Also switch to Insulated Tiles where your shaft passes through hot areas ([[s1-4]]).</li>
+</ul>
+
+<h2>Step 2: passive cooling</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Method</th><th>Cooling</th><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td>Ice biome/cold pool as a cold store: run Radiant Pipe through it</td><td>Depends on the mass</td><td>No power</td><td>It gets used up; once it is warm, it is gone</td></tr>
+<tr><td>{{n:ColdBreather}}</td><td>About 12 kDTU/s per plant at best (works best in hydrogen)</td><td>No power, really deletes heat, +15 decor</td><td>Slow; goes in a Planter Box or Farm Tile (not in a flower pot); needs Phosphorite as fertilizer to grow well</td></tr>
+<tr><td>{{b:IceCooledFan}}</td><td>32 kDTU/s</td><td>No power</td><td>Needs an operator and a constant supply of ice</td></tr>
+<tr><td>{{b:AirConditioner}}</td><td>Cools each gas packet by 14 °C (about 34 kDTU/s with 1 kg/s of hydrogen)</td><td>Cools gas</td><td>240 W; the heat goes into the machine itself, which then needs cooling</td></tr>
+<tr><td>{{b:MassiveHeatSink}} (map ruin)</td><td>80 kDTU/s</td><td>Really deletes heat</td><td>Uses 10 g of hydrogen per second; there is only the one on the map</td></tr>
+<tr><td>{{n:GeyserGeneric_slush_water}} and other cold geysers</td><td>An endless supply of −10 °C water</td><td>Water and cooling in one</td><td>Depends on your luck with the map</td></tr>
+</tbody>
+</table></div>
+
+<h3>Tempshift Plates and Radiant Pipe: bring the cold to you</h3>
+<ul>
+<li>A {{b:ThermalBlock}} is a background building that quickly evens out the temperature between neighboring tiles. Put a few around a machine to spread its heat over a larger space (or more liquid), and the machine will not overheat so easily.</li>
+<li>{{b:LiquidConduitRadiant}}: let coolant make a round through the cold store and then a round through the hot place, and you have the simplest passive cooling loop. Use water or polluted water as the coolant (polluted water only freezes at −20.6 °C, so it is the better choice for going through an ice biome).</li>
+</ul>
+<bp title="Passive cooling loop (schematic)" caption="① A Mini Liquid Pump keeps the coolant moving around a closed loop ② Cold side: Radiant Pipe runs through the ice biome (or a cold pool) and cools the coolant ③ Warm side: Radiant Pipe runs through the room you want to cool (a farm, for example) ④ Insulated Pipe between the two, so no heat is exchanged on the way.">
+grid:
+zzzzzz.........IIIIIII
+zzzzzz.........I.....I
+zzzzzz.........I.....I
+zzzzzz.........IIIIIII
+box 7 2 1 2 Pump
+pipe rad 1,1 4,1 4,2 1,2 1,1
+pipe ins 4,1 7,1 7,0.3 16,0.3 16,1
+pipe rad 16,1 20,1 20,2 16,2
+pipe ins 16,2 15.5,2 15.5,3.6 7.5,3.6 7.5,3.3
+pipe ins 7,2.6 4,2.6 4,2
+text 0.3 3.6 Ice biome (cold store) small
+text 16.2 3.7 Room to cool small
+mark 7 2 1
+mark 2 1 2
+mark 18 1 3
+mark 10 0 4
+</bp>
+<p class="tip">A cold store gets used up. When a big piece of ice biome has warmed up, the loop stops working. So passive cooling is a stopgap <b>to last until you can build a Thermo Aquatuner and a Steam Turbine</b>, not the end point.</p>
+
+<h2>Temperature, Duplicants and crops</h2>
+<ul>
+<li>Duplicants: too hot and they get Toasty Surroundings (more stress, more consumption); too cold and they get Chilly Surroundings. Keep living areas at 18–30 °C for the best comfort.</li>
+<li>Crops: most grow best around 20–30 °C and stop growing outside their range (see [[s2-7]]). Keep farms as far from the industrial area as you can.</li>
+<li>A {{b:Refrigerator}} cools food to 1 °C; since 2026-11 it no longer warms food that is already below 1 °C.</li>
+<li>Cold places (common with the Frosty Planet Pack) need heating instead: {{b:SpaceHeater}} (its power is set with a slider, and since 2026-06 the heat shown changes with the slider).</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Ordinary tiles around the industrial area</b>: heat slowly seeps through your whole base. You notice it dozens of cycles later, when it is hard to save.</li>
+<li><b>Leaving a Thermo Aquatuner's heat in your base</b>: an Aquatuner only moves heat. When it cools a pipe, it puts the same amount of heat (plus its power draw) into itself. If you do not deal with that heat, you have just put a heater in your base.</li>
+<li><b>Water through an ice biome</b>: water freezes at −0.6 °C, and ice inside a Radiant Pipe bursts it. Use polluted water or salt water.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Why do we say that the Thermo Aquatuner and Thermo Regulator do not delete heat, while the Wheezewort, Anti Entropy Thermo-Nullifier and Steam Turbine do?</q>
+<a>The Aquatuner and Regulator move heat out of a liquid/gas into themselves (and add their power draw on top). The total heat does not go down, it only changes place. The Wheezewort, Anti Entropy Thermo-Nullifier and Steam Turbine make heat really disappear from the game, so only they can solve heat problems in the long run.</a>
+<q>Your farm is next to the SPOM. Its oxygen slowly warms the farm to 32 °C and the crops start to stall. What three things can you do in the mid game?</q>
+<a>① Run the oxygen pipe through a cold stretch before it enters the base (for example a piece of Radiant Pipe through a cold pool). ② Replace the tiles between the farm and the SPOM with Insulated Tiles. ③ Plant a few Wheezeworts near the farm, or connect a passive cooling loop (with an ice biome as the cold store). The final solution is active cooling.</a>
+<q>Why does a passive cooling loop use Radiant Pipe on the cold side and the warm side, but Insulated Pipe in between?</q>
+<a>Radiant Pipe exchanges heat fast: it cools the coolant in the cold store and takes in heat on the warm side. On the way between them you do not want any exchange with the surroundings (the coolant would warm up before it arrives, or freeze things along the way), so you use Insulated Pipe.</a>
+</quiz>

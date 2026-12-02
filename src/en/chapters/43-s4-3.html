@@ -1,0 +1,72 @@
+---
+id: s4-3
+stage: 4
+order: 3
+title: Large-scale power planning
+short: Power planning
+summary: Late-game power is not "build a few more generators". You choose a mix of sources by resource efficiency, sustainability and byproducts, then link them into one stable grid with a 50 kW backbone and separate districts.
+pre: s4-2
+time: 45 minutes
+---
+<div class="one">First work out how much power each fuel gives per kg/s and pick sustainable mainstays (petroleum boiler, Natural Gas, Steam Turbines recovering waste heat). Then use a Heavi-Watt backbone + Large Power Transformer districts + a battery buffer to deliver tens of kW steadily everywhere.</div>
+
+<h2>The "power price" of each fuel</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Generation</th><th>Fuel use</th><th>Power</th><th>Per 1 kg/s of fuel</th><th>Sustainable source</th></tr></thead>
+<tbody>
+<tr><td>{{b:MethaneGenerator}}</td><td>90 g/s Natural Gas</td><td>800 W</td><td><b>About 8.9 kW</b></td><td>Natural Gas Geyser, refining byproduct, sour gas boiler</td></tr>
+<tr><td>{{b:HydrogenGenerator}}</td><td>100 g/s Hydrogen</td><td>800 W</td><td><b>8 kW</b></td><td>Electrolyzer byproduct, Hydrogen Vent</td></tr>
+<tr><td>{{b:PetroleumGenerator}}</td><td>2 kg/s Petroleum/Ethanol/Biodiesel</td><td>2000 W</td><td>1 kW</td><td>Oil Wells + petroleum boiler, Ethanol, Biodiesel</td></tr>
+<tr><td>{{b:Generator}}</td><td>1 kg/s Coal</td><td>600 W</td><td>0.6 kW</td><td>Hatch ranch</td></tr>
+<tr><td>{{b:PeatGenerator}} (Prehistoric)</td><td>1 kg/s Peat</td><td>480 W</td><td>0.48 kW</td><td>Peat from the Prehistoric Planet Pack</td></tr>
+<tr><td>{{b:WoodGasGenerator}}</td><td>1.2 kg/s Wood</td><td>300 W</td><td>0.25 kW</td><td>Arbor Tree</td></tr>
+<tr><td>{{b:SteamTurbine2}}</td><td>Steam (heat)</td><td>Up to 850 W</td><td>About 0.97 W per 1 kDTU/s of heat deleted</td><td>Any waste heat: industry, volcanoes, reactor</td></tr>
+<tr><td>{{b:SolarPanel}}</td><td>Sunlight</td><td>Up to 380 W</td><td>—</td><td>Surface / tiles exposed to space</td></tr>
+<tr><td>{{b:StaterpillarGenerator}} (Spaced Out!)</td><td>Plug Slugs eat metal ore</td><td>1600 W</td><td>—</td><td>Ranching</td></tr>
+<tr><td>{{b:ReefGenerator}} (Aquatic)</td><td>Tidal Spring</td><td>300 W</td><td>—</td><td>Aquatic Planet Pack</td></tr>
+</tbody>
+</table></div>
+<p>How to read this table, for the same 1 kg of Crude Oil: the refinery route → 0.5 kg Petroleum → 0.5 kW; the boiler route → 1 kg Petroleum → 1 kW; the sour gas route → 0.67 kg Natural Gas → about 6 kW. That is why everyone fiddles with boilers and sour gas late in the game ([[s3-3]]).</p>
+
+<h2>Three late-game mainstay combinations</h2>
+<h3>1. Petroleum boiler plant</h3>
+<p>3 Oil Wells + a boiler → 10 kg/s Petroleum → 5 Petroleum Generators → 10 kW, with water to spare. The heat and Carbon Dioxide in the generator room still have to be dealt with as usual ([[s1-6]]). Balance it with the petroleum chain calculator in [[a1]].</p>
+<h3>2. Waste heat power (Steam Turbines)</h3>
+<p>Your industrial area, metal volcanoes and reactor need cooling anyway. Build the cooling as "steam room + turbine" and the heat becomes power. A reactor at full load is about 8–9 kW; a tamed metal volcano room can feed itself with a little to spare; a Super Coolant AT-ST hardly loses any power.</p>
+<h3>3. Natural Gas (including the sour gas boiler)</h3>
+<p>Each kg of Natural Gas gives nearly 9 times the power of Petroleum. A Natural Gas Geyser supports 1–1.5 generators each. A sour gas boiler turns Crude Oil into Natural Gas and is the ultimate power source in many large bases; the price is cooling the gas to −161.5 °C, which needs Super Coolant-class cooling.</p>
+
+<h2>The skeleton of the grid</h2>
+<ul>
+<li><b>Backbone</b>: {{b:WireRefinedHighWattage}} (50 kW; building it needs the Electrical Engineering skill), through walls use {{b:WireRefinedBridgeHighWattage}}. Keep the backbone in the industrial area and power plants, out of living areas (Decor −20).</li>
+<li><b>Districts</b>: one {{b:PowerTransformer}} (4 kW) per consumer district, with {{b:WireRubber}} inside it (4 kW, Decor 0). Split districts that need more than 4 kW (for example, a cooling station with several Thermo Aquatuners) into several.</li>
+<li><b>Batteries</b>: connect {{b:BatterySmart}} to the backbone to control the fuel generators; use plenty of {{b:BatteryMedium}} as a buffer.</li>
+<li><b>Distributed plants</b>: each planetoid supplies itself; do not run very long wires. In Spaced Out! a rocket's {{b:BatteryModule}} can carry power to other planetoids, and Power Banks from the Bionic Booster Pack can "move power" too ([[d2]]).</li>
+<li><b>Priority</b>: sources that waste power if unused, such as Steam Turbines and Solar Panels, stay on all the time; fuel-burning ones switch on and off by battery level.</li>
+</ul>
+
+<h2>Planning steps</h2>
+<ol class="steps">
+<li>List the average power (not the peak) of every consumer and total it by area. Electrolyzers, pumps, Thermo Aquatuners and refineries are the big ones.</li>
+<li>First work out how much your unavoidable waste heat power (the turbines you need for cooling anyway) supplies.</li>
+<li>Cover the gap with the most sustainable fuel: a boiler if you have oil, Natural Gas if you have a Natural Gas Geyser, and if that is still not enough, expand Hydrogen.</li>
+<li>Leave at least 30% headroom, with batteries big enough to carry generator start/stop cycles and peaks.</li>
+<li>Check the wires and transformers in every district against the rules in [[s2-1]] so nothing overloads.</li>
+</ol>
+
+<div class="warn">
+<ul>
+<li><b>One 50 kW backbone strung through the whole base</b>: a problem in any district (such as a brief overload burning a wire) can affect the whole grid. Split it by area and power critical loads (oxygen, cooling) separately.</li>
+<li><b>Leaving fuel generators always on</b>: they keep burning when the batteries are full, wasting fuel and pouring out Carbon Dioxide for nothing.</li>
+<li><b>Looking only at power and ignoring byproducts</b>: 10 Petroleum Generators means 5 kg/s of Carbon Dioxide and 200 kDTU/s of heat.</li>
+</ul>
+</div>
+
+<quiz>
+<q>You have a Natural Gas Geyser averaging 110 g/s over the long term. How many Natural Gas Generators can it support? If the same 110 g/s were Petroleum in a Petroleum Generator, how much power would you get?</q>
+<a>110 ÷ 90 ≈ 1.2, so it supports 1 at full load (800 W) with another 20 g/s left to store. The same 110 g/s of Petroleum gets only about 110 W from a Petroleum Generator. Per unit of mass, Natural Gas gives nearly 9 times the power of Petroleum.</a>
+<q>Why can the "cooling station" itself be a power plant?</q>
+<a>Late-game cooling works by having Thermo Aquatuners move heat into a steam room and Steam Turbines delete it. The turbines generate power as they delete heat (about 0.97 W per 1 kDTU/s deleted). The bigger the heat source (refineries, volcanoes, reactors), the more power the turbines make, and the closer cooling gets to costing nothing or even earning power.</a>
+<q>A cooling station has 3 Thermo Aquatuners (1200 W each). Can you power it with one Large Power Transformer + Insulated Conductive Wire?</q>
+<a>No. 3600 W is already close to the 4 kW limit, and pumps and other equipment push it over; also, the power adds up when the aquatuners start at the same time. Split it into two districts, or connect it directly with Heavi-Watt Conductive Wire (and note that Decor only matters in living areas).</a>
+</quiz>

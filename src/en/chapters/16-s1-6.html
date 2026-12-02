@@ -1,0 +1,114 @@
+---
+id: s1-6
+stage: 1
+order: 6
+title: Oil refining and petroleum power
+short: Oil refining and petroleum power
+summary: Crude oil goes into a refinery and comes out as petroleum; petroleum goes into a generator and comes out as power. Your power multiplies, but so do the carbon dioxide, polluted water and heat. This chapter shows you where to put the by-products.
+pre: s1-5
+time: 1 hour
+---
+<div class="one">Three Oil Wells → one Oil Refinery → two and a half Petroleum Generators, for about 5 kW net. But every second you also get 1.3 kg of carbon dioxide, 2 kg of polluted water and about 90 kDTU of heat, so find somewhere for them to go in advance.</div>
+
+<h2>The two core machines</h2>
+<card b="OilRefinery"></card>
+<ul>
+<li>The refinery <b>needs an operator</b> and cannot run fully automatically; set up a work spot close to it.</li>
+<li>Half the mass of the crude oil becomes petroleum and another 0.9% becomes natural gas; the rest disappears. So refining is actually very wasteful, and in the late game you will use a petroleum boiler to turn crude oil into petroleum 1:1 ([[s3-3]]).</li>
+<li>The petroleum comes out at 75 °C or hotter. The refinery's own 10 kDTU/s plus the hot crude oil will make it overheat quickly, so prefer Gold Amalgam as the building material.</li>
+</ul>
+<card b="PetroleumGenerator"></card>
+<ul>
+<li>It burns any Combustible Liquid: {{e:Petroleum}}, {{e:Ethanol}} and also Biodiesel.</li>
+<li>Carbon dioxide leaves the generator at 110 °C or more, and polluted water at 40 °C or more; <b>if the generator itself is hotter, its products are hotter too</b>. So the hotter the generator gets, the harder its by-products are to handle: a vicious circle.</li>
+</ul>
+<card b="MethaneGenerator"></card>
+
+<h2>Do the numbers: a three-well petroleum plant</h2>
+<calc type="oil"></calc>
+<p>By default the calculator above is set to three Oil Wells + one refinery + all petroleum burned for power + natural gas burned too. Here are the key numbers by hand:</p>
+<table class="num">
+<thead><tr><th>Step</th><th>Input</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>3 Oil Wells</td><td>3 kg/s water, 720 W</td><td>10 kg/s crude oil, 100 g/s natural gas</td></tr>
+<tr><td>1 refinery</td><td>10 kg/s crude oil, 480 W</td><td>5 kg/s petroleum, 90 g/s natural gas</td></tr>
+<tr><td>2.5 Petroleum Generators</td><td>5 kg/s petroleum</td><td><b>5000 W</b>, 1.25 kg/s carbon dioxide, 1.875 kg/s polluted water</td></tr>
+<tr><td>2 Natural Gas Generators</td><td>180 g/s natural gas (10 g/s left over)</td><td><b>1600 W</b>, 45 g/s carbon dioxide, 135 g/s polluted water</td></tr>
+<tr><td>2 Liquid Pumps (crude oil, petroleum)</td><td>480 W</td><td>—</td></tr>
+<tr><td colspan="2"><b>Net power</b></td><td><b>6600 − 720 − 480 − 480 ≈ 4900 W</b></td></tr>
+<tr><td colspan="2"><b>Water balance</b></td><td>Uses 3 kg/s, returns about 2 kg/s of polluted water → <b>a net loss of 1 kg of water per second</b></td></tr>
+</tbody>
+</table>
+<p>Conclusion: a petroleum plant is the strongest power source of the mid game, but it is a <b>net consumer of water</b> and it makes a lot of carbon dioxide. Other systems have to cover these two gaps: water from geysers or ice, and carbon dioxide with the methods below.</p>
+
+<h2>What to do with the by-products</h2>
+<h3>Carbon dioxide (1.3 kg per second, 110 °C and up)</h3>
+<ul>
+<li><b>Settling pit</b>: dig a large sealed space under the generator room floor and let the carbon dioxide sink into it. It is the least work, but it will fill up one day; it lasts for a few dozen cycles.</li>
+<li><b>{{b:CO2Scrubber}}</b>: each one takes 300 g of carbon dioxide + 1 kg of water per second and gives back 1 kg of polluted water, for 120 W. 1.3 kg/s needs 4–5 of them, plus another 4–5 kg/s of circulating water (the polluted water gets sieved and sent back).</li>
+<li><b>Slicksters</b>: lead the carbon dioxide into a ranch of {{n:Oilfloater}}s. They eat carbon dioxide and produce crude oil, so you recover part of it.</li>
+<li><b>Store it</b>: once you can make things cold, carbon dioxide below −48 °C turns into a liquid that takes up far less space.</li>
+</ul>
+<h3>Polluted water (about 2 kg per second)</h3>
+<ul>
+<li>The generator drops its polluted water from its <b>bottom-right tile</b>. Leave a low spot in the floor for it to collect in, and remove it with a Mini Liquid Pump or a Liquid Pump.</li>
+<li>Send it through a {{b:WaterPurifier}} to get water again (1 kg of sand per 5 kg of polluted water), then feed it back to the Oil Wells. That cuts the water deficit to about 1 kg/s.</li>
+<li>Polluted water boils at 119 °C. If the generator gets hotter than that, the polluted water comes out as steam straight away. That is one more reason why you must cool your generators.</li>
+</ul>
+<h3>Heat (20 kDTU/s per Petroleum Generator)</h3>
+<ul>
+<li>Close all generators and refineries inside a room of <b>Insulated Tiles</b> so the heat does not escape into your base.</li>
+<li>Mid-game stopgap: put a few tiles of water in the room as a heat buffer, or use {{b:ThermalBlock}}s to link the machines to one large thermal mass. Also build the machines from Gold Amalgam or Steel where you can, to leave yourself some margin.</li>
+<li>Final solution: hook up a Thermo Aquatuner + Steam Turbine cooling loop ([[s3-1]]). The turbine deletes the heat and even gives you extra power.</li>
+</ul>
+
+<bp title="Petroleum plant (side view, simplified)" caption="① Oil Refinery ② Two Petroleum Generators ③ Carbon dioxide sinks to the bottom of the room and the gas pump down there removes it ④ Polluted water drops from the bottom right of each generator; a liquid pump takes it away for sieving. The whole room is enclosed in Insulated Tiles. The petroleum pipe leaves the top of the refinery and splits to both generators.">
+grid:
+IIIIIIIIIIIIIIIIIII
+I.................I
+I.................I
+I.................I
+Icccccccccccccccc.I
+IIIIIIIIIIIIIIIIIII
+box 1 1 4 4 Oil\nRefinery
+box 7 1 3 4 Petroleum\nGenerator p
+box 11 1 3 4 Petroleum\nGenerator p
+box 15 3 2 2 Gas\nPump
+pipe liquid 0,2 1,2
+pipe liquid 4,1 4,0.3 12,0.3 12,1
+pipe liquid 8,0.3 8,1
+pipe gas 16,3 16,0.3 18,0.3
+text 0.15 1.65 Crude small
+mark 1 1 1
+mark 8 1 2
+mark 5 4 3
+mark 10 4 4
+</bp>
+
+<h2>Control the generators with a Smart Battery</h2>
+<p>A generator keeps burning as long as it has fuel. When the batteries are full, the extra power is simply lost and the fuel is wasted. Connect the automation output of a {{b:BatterySmart}} to the generators:</p>
+<ul>
+<li>Battery charge <b>below 20%</b>: it sends a Green Signal → generators on. <b>Above 90%</b>: it sends a Red Signal → generators off.</li>
+<li>The two sliders on the Smart Battery panel are these two thresholds. Run an Automation Wire from the battery's automation port to the automation port of each generator.</li>
+<li>This way the petroleum collects in a storage tank and is only burned when you need it. For the design of the grid itself, see [[s2-1]].</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Nobody runs the refinery</b>: it needs a Duplicant working beside it all the time. If its priority is too low, nobody comes and the petroleum runs out.</li>
+<li><b>The generator room is not insulated</b>: after a few dozen cycles the bottom of your base is all at 50 °C, and your crops die first.</li>
+<li><b>The polluted water has nowhere to go</b>: it fills the bottom of the room and floods the generators (they are buildings that can be damaged by flooding).</li>
+<li><b>Carbon dioxide vented into the living area</b>: 110 °C carbon dioxide leaks in through the doors. It is hot and you cannot breathe it.</li>
+</ul>
+</div>
+
+<div class="new"><p>Since 2025-11 (U57, all versions), {{n:Moo}}s have a variant that produces Biodiesel, the {{n:DieselMoo}} (feeding Gassy Moos Plant Husks raises the chance of getting one). Petroleum Generators can burn Biodiesel directly. This is another fuel line that does not depend on Oil Wells; see [[s2-8]].</p></div>
+
+<quiz>
+<q>You have only 1 Oil Well and burn all the petroleum for power. How many refineries and Petroleum Generators do you need? Roughly how much net power do you get (ignoring natural gas)?</q>
+<a>3.33 kg/s crude oil → a refinery (running 1/3 of the time) → 1.67 kg/s petroleum → 0.83 Petroleum Generators, making about 1667 W. Subtract 240 W for the Oil Well, an average of 160 W for the refinery and something for the liquid pumps, and about 1.1–1.2 kW is left. With only one well, the petroleum is better spent on plastic ([[s2-4]]).</a>
+<q>Why must you cool a Petroleum Generator? The overheat temperature alone is not the whole answer; what other reason is there?</q>
+<a>Besides its own overheat point of 75 °C, the temperature of its by-products = max(minimum output temperature, generator temperature). The hotter the generator, the hotter the carbon dioxide and polluted water that come out; above 119 °C the polluted water turns straight into steam, and your pipes and pumps will have problems. Cooling the generator takes load off the whole downstream system.</a>
+<q>The plant in this chapter has a net loss of 1 kg of water per second. Name two ways to make up for it.</q>
+<a>① Tame a water geyser (Water Geyser, Polluted Water Vent, Cool Steam Vent and so on; see [[s2-6]]). ② Later, switch to a petroleum boiler: crude oil becomes petroleum 1:1, and the polluted water from the Petroleum Generators is more than the water the Oil Wells use ([[s3-3]]). As a stopgap you can also melt the ice of the ice biome or pump out the water pools on the map.</a>
+</quiz>

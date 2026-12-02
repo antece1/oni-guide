@@ -1,0 +1,98 @@
+---
+id: s2-6
+stage: 2
+order: 6
+title: Geyser taming basics
+short: Geyser taming
+summary: Geysers are the only source of resources on the map that never runs out. Learn to read their three layers of timing, then tame them with a small insulated room + pump + storage.
+pre: s2-3
+time: 45 minutes
+---
+<div class="one">Taming a geyser = close it into an insulated room, pump the output away in time (do not let it build up to the overpressure limit), store it in something large enough to last through dormancy, and then supply it at the long-term average rate.</div>
+
+<h2>The three layers of geyser timing</h2>
+<ul>
+<li><b>Eruption</b>: in each eruption period it erupts for a while (at a high rate) and rests for a while.</li>
+<li><b>Active / dormant</b>: during the active period it keeps repeating erupt-rest; once dormant, it gives nothing at all for dozens of cycles.</li>
+<li><b>Overpressure limit</b>: when the pressure around the output reaches the limit, it stops erupting (the limit differs by type, see the table below). <b>It also does not erupt when its output is covered by a solid</b>.</li>
+</ul>
+<p>So a geyser has three rates: the rate while erupting (decides how big your pump must be), the average over the active period, and the long-term average (decides how much it can support). The ranges for all types are in the <a href="../ref/geysers.html">geyser data table</a>.</p>
+<p>Have a Duplicant with the Field Research skill <b>analyze</b> the geyser (select the geyser and click Analyze). You then see its exact parameters, and you also get Data Banks (used for research).</p>
+
+<calc type="geyser"></calc>
+
+<h2>The geysers most worth taming in the mid game</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Geyser</th><th>Output / temperature</th><th>Long-term average (g/s)</th><th>Overpressure limit</th><th>Use and difficulties</th></tr></thead>
+<tbody>
+<tr><td>{{n:GeyserGeneric_filthy_water}}</td><td>Polluted water 30 °C</td><td>2073–4046</td><td>500 kg</td><td><b>The friendliest</b>. Sieve it and feed Electrolyzers and Oil Wells. Beware: it may carry Food Poisoning germs</td></tr>
+<tr><td>{{n:GeyserGeneric_hot_water}}</td><td>Water 95 °C</td><td>2073–4046</td><td>500 kg</td><td>Lots of water but too hot. Straight into an Electrolyzer it makes the oxygen 95 °C too, so cool it first</td></tr>
+<tr><td>{{n:GeyserGeneric_slush_water}}</td><td>Polluted water −10 °C</td><td>1037–2023</td><td>500 kg</td><td>Water and cooling in one; use it as coolant first, then sieve it</td></tr>
+<tr><td>{{n:GeyserGeneric_salt_water}} / {{n:GeyserGeneric_slush_salt_water}}</td><td>Salt water 95 °C / brine −10 °C</td><td>2073–4046 / 1037–2023</td><td>500 kg</td><td>A {{b:Desalinator}} makes water + salt (salt can become Table Salt or feed a Rust Deoxidizer)</td></tr>
+<tr><td>{{n:GeyserGeneric_steam}}</td><td>Steam 110 °C</td><td>1037–2023</td><td>5 kg</td><td>Either condense it into water, or heat it above 125 °C and make power in a turbine ([[s3-1]])</td></tr>
+<tr><td>{{n:GeyserGeneric_methane}}</td><td>Natural gas 150 °C</td><td>73–142</td><td>5 kg</td><td>About 1–1.5 Natural Gas Generators; cool it before use</td></tr>
+<tr><td>{{n:GeyserGeneric_hot_hydrogen}}</td><td>Hydrogen 500 °C</td><td>73–142</td><td>5 kg</td><td>A fuel, but 500 °C is too hot; leave it for later</td></tr>
+</tbody>
+</table></div>
+
+<h2>The standard design: liquid geysers</h2>
+<bp title="Taming a liquid geyser (side view)" caption="① The geyser (its base is Neutronium and cannot be dug) ② A room of Insulated Tiles separates the geyser from the outside ③ The liquid pump sits at the lowest point of the room, submerged in the output ④ The liquid goes to storage outside (a reservoir or a pool) ⑤ Hydro Sensor: the pump runs only when there is plenty of liquid in the room and stops when there is little; it saves power and never pumps dry.">
+grid:
+IIIIIIIIIIII.......
+I..........I.......
+I..........I.......
+I..........I.......
+IwwwwwwwwwwI.......
+INNNNIIIIIII.......
+box 2 3 4 2 Geyser x
+box 8 3 2 2 Liquid\nPump
+box 10 1 1 1 Sens s
+box 14 2 2 3 Liquid\nReservoir t
+pipe liquid 9,3 9,0.4 13,0.4 13,3 14,3
+pipe auto 10.5,1.5 10.5,2.6 9.5,2.6
+mark 2 3 1
+mark 0 1 2
+mark 8 4 3
+mark 14 2 4
+mark 10 1 5
+</bp>
+<ul>
+<li><b>Pumping capacity ≥ rate while erupting</b>. Otherwise the pressure in the room climbs to 500 kg during the eruption, the geyser stops, and that output is lost. An ordinary Liquid Pump at 10 kg/s is enough for almost every water geyser.</li>
+<li><b>Enough storage to last through dormancy</b>: see the storage-for-dormancy line in the calculator. Dozens of tonnes is common, and digging a big pool is cheaper than stacking Liquid Reservoirs.</li>
+<li><b>Germs in geyser water</b>: the water of a Polluted Water Vent often carries Food Poisoning germs. Let the sieved water stand for a while, or heat it above 70 °C, to kill them; see [[s2-9]].</li>
+</ul>
+
+<h2>Gas geysers</h2>
+<p>The overpressure limit of a gas geyser is only 5 kg, so <b>you must pump</b>:</p>
+<ul>
+<li>Put a {{b:GasPump}} in the room and connect an Atmo Sensor (for example, pump above 2 kg). Pump the gas to a storage space outside or straight to where it is used.</li>
+<li>Natural Gas Geyser: the gas you pump out is at 150 °C. Let it cool in a room or a stretch of pipe before it goes to a Natural Gas Generator, or the hot gas will make the generator overheat sooner.</li>
+<li>Store surplus natural gas in a large sealed room (gas can be compressed to very high pressure; a {{b:GasVentHighPressure}} can vent up to 20 kg).</li>
+</ul>
+
+<h2>Steam vents: two ways</h2>
+<p>The {{n:GeyserGeneric_steam}} gives 110 °C steam. It is a source of clean water, but:</p>
+<ul>
+<li><b>Cool and condense</b>: let the steam touch a cold surface (Radiant Pipe, Tempshift Plates, Metal Tiles) and below about 99 °C it turns into water. In the mid game one large cold store lasts for a while. The drawback is that the cold store warms up and finally stops working.</li>
+<li><b>Heat it and make power (recommended, late game)</b>: use a Thermo Aquatuner to pump heat into the steam room and keep the steam above 125 °C, with a Steam Turbine on top. The turbine takes the steam, gives back 95 °C water and makes power as well. That is exactly what [[s3-1]] is about.</li>
+</ul>
+
+<h2>Geotuner: get more out of a geyser</h2>
+<p>Build a {{b:GeoTuner}} in a Laboratory room and have a Duplicant with the Field Research skill operate it. It uses up a certain material to raise the output and temperature of one geyser (Bleach Stone for water geysers, Salt or Abyssalite for gas geysers… the material for each geyser is in the data table). One geyser can be linked to at most 5 of them. If you are short of water in the mid game, one on your main water geyser is well worth it.</p>
+
+<div class="warn">
+<ul>
+<li><b>Digging out a geyser unprepared</b>: a geyser starts to erupt as soon as it is exposed. Steam and hydrogen vents heat up everything around them at once. Build the walls of the insulated room first, and uncover the output last.</li>
+<li><b>Planning with the rate while erupting only</b>: a water geyser that gives 10 kg/s while erupting may average only 2 kg/s in the long run. If you size your Electrolyzers for the eruption rate, they will run dry periodically.</li>
+<li><b>Too little storage</b>: you cannot take it all in the active period, and have nothing to use when it is dormant.</li>
+</ul>
+</div>
+
+<quiz>
+<q>A Polluted Water Vent: 7000 g/s while erupting, 280 seconds of eruption per 650-second eruption period, active for 55 cycles, 90 cycles for active + dormant together. What is the long-term average? How many Electrolyzers can it supply (after sieving)?</q>
+<a>7000 × 280/650 × 55/90 ≈ 7000 × 0.431 × 0.611 ≈ 1843 g/s. A Water Sieve turns 5 kg of polluted water into 5 kg of water (it only uses sand on top), so you get about 1.8 kg/s of water, enough for 1.8 Electrolyzers (at full load). Check it with the calculator.</a>
+<q>Why should the Gas Pump in a Natural Gas Geyser room have an Atmo Sensor?</q>
+<a>At low pressure the pump draws full power but moves only a little gas, which is poor value; and sometimes you want some gas to stay in the room for heat exchange. Running the pump only above a set pressure means pumping on demand. Also make sure the pressure stays below the 5 kg overpressure limit.</a>
+<q>Why can you not send the 95 °C water of a Water Geyser straight into an Electrolyzer?</q>
+<a>The oxygen from an Electrolyzer is "at least 70 °C", and if the water is hotter, the products are hotter too. 95 °C water gives oxygen and hydrogen at about 95 °C, which heats up the Electrolyzer itself (it overheats at 75 °C, and even Gold Amalgam only raises that to 125 °C) and everything downstream. Cool the water to normal temperature first.</a>
+</quiz>

@@ -1,0 +1,93 @@
+---
+id: s2-9
+stage: 2
+order: 9
+title: Managing Duplicants: skills, Morale, rooms, disease
+short: Managing Duplicants
+summary: The more skills Duplicants learn, the pickier they get (higher Morale expectation). Make up the Morale with rooms, food, decor and recreation, then keep germs out. That is how they stay productive for the long run.
+pre: s2-7
+time: 45 minutes
+---
+<div class="one">Every skill a Duplicant learns raises the quality of life they expect. If Morale is below expectation, Stress climbs day by day until they break down. So learning skills must go hand in hand with building rooms and cooking good food.</div>
+
+<h2>Morale = income, expectation = spending</h2>
+<ul>
+<li><b>Expected Morale</b>: depends on how many skills they have learned. Advanced skills add more than basic ones.</li>
+<li><b>Actual Morale</b>: the sum of food quality, room bonuses, decor, recreation, Downtime and so on.</li>
+<li>Actual ≥ expected + 2: Stress −20% per cycle; exactly equal: −5%; for every 1 point below: +2.5%/cycle (up to +25%).</li>
+<li>At 100% Stress, the Duplicant's Stress Reaction triggers (vomiting, smashing things, binge eating, ugly crying, shrieking…). Stress then drops to 60%.</li>
+<li>When Morale is far above expectation, a Duplicant may become Overjoyed and get a strong buff for a while.</li>
+</ul>
+
+<h3>Main sources of Morale</h3>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Source</th><th>Morale</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Eating: quality −1 / 0 / 1 / 2 / 3 / 4 / 5</td><td>−1 / 0 / +1 / +4 / +8 / +12 / +16</td><td><b>The biggest item</b>; for dishes see [[s2-7]]</td></tr>
+<tr><td>Eating in a Banquet Hall / Great Hall / Mess Hall</td><td>+6 / +4 / +3</td><td>The three do not stack; it depends on where they eat</td></tr>
+<tr><td>Using the toilet in a Washroom / Latrine</td><td>+2 / +1</td><td>Do not stack</td></tr>
+<tr><td>Sleeping in a Private Bedroom / Luxury Barracks / Barracks</td><td>+3 / +2 / +1</td><td>Do not stack</td></tr>
+<tr><td>Passing through a Nature Reserve / Park</td><td>+6 / +3</td><td>The effect is short, so they must pass often</td></tr>
+<tr><td>Downtime</td><td>0 to +5</td><td>+1 for each extra block of Downtime in the schedule</td></tr>
+<tr><td>Recreation buildings</td><td>Varies</td><td>Used in a Recreation Room</td></tr>
+<tr><td>Decor</td><td>Varies with average decor</td><td>In living areas, more decorations and fewer machines</td></tr>
+</tbody>
+</table></div>
+
+<div class="new">
+<ul>
+<li>2025-11 (U57): new <b>Banquet Hall</b> (+6; needs a {{b:MultiMinionDiningTable}} and an Ornament placed on a {{b:ItemPedestal}} or {{b:Shelf}}); the Mess Hall and Great Hall bonuses were lowered; the Laboratory no longer needs lighting; every room that required a high-decor item now requires an Ornament instead (Artifacts, Story Trait keepsakes and so on); a flower pot and its plant count as one decoration.</li>
+<li>2026-06 (U59): a suffocating Duplicant first collapses and is Incapacitated, and others carry them to breathable air for CPR; eye irritation now adds Stress instead; moving in liquid, Soggy Feet and Sopping Wet reduce Stamina.</li>
+<li>2026-11 (U60): new recreation building {{b:AstronautTrainingCenter}} (it has a fast mode that gives more Morale but may cause nausea); recreation buildings show how long their effect lasts; the {{b:ResetSkillsStation}} no longer wipes skills that come from traits.</li>
+</ul>
+</div>
+
+<h2>Rooms: cheap, lasting Morale</h2>
+<p>In the mid game, fill in rooms in this order. Each one is long-term Morale:</p>
+<ol class="steps">
+<li><b>Washroom</b> (+2): {{b:FlushToilet}} + {{b:WashSink}}, with no industrial machinery in the room.</li>
+<li><b>Bedrooms</b>: Barracks (+1) → Luxury Barracks with {{b:LuxuryBed}} (+2) → a Private Bedroom for each Duplicant (+3).</li>
+<li><b>Dining</b>: {{b:DiningTable}} + decorations + a recreation building for a Great Hall (+4) → Banquet Hall (+6).</li>
+<li><b>Recreation Room</b>: {{b:WaterCooler}}, {{b:ArcadeMachine}}, {{b:EspressoMachine}} and so on. Duplicants use them in Downtime for temporary Morale.</li>
+<li><b>Park / Nature Reserve</b>: put a {{b:ParkSign}} and wild plants in a hall on their commute.</li>
+</ol>
+<p>Work rooms matter too: the {{b:PowerControlStation}} must be in a Power Plant, the {{b:FarmStation}} in a Greenhouse and the {{b:GeoTuner}} in a Laboratory.</p>
+
+<h2>Skills: what to learn</h2>
+<ul>
+<li>Skill points come from experience. Duplicants gain experience in whatever work they do.</li>
+<li>Each Duplicant has a few <b>interests</b> (set when printed). Skills in those areas give more Morale and efficiency, so learn those first.</li>
+<li>Mid-game musts: at least one Duplicant with <b>Electrical Engineering</b> (required to build the Steam Turbine and Heavi-Watt Conductive Wire; it also tunes up generators and makes Microchips); on the digging line, at least Superhard Digging (digs Abyssalite); ranchers take Critter Ranching; the cook goes up to the level that can use the Gas Range.</li>
+<li><b>Do not learn every skill at once</b>: each one raises expected Morale. Get rooms and food up first, then learn more.</li>
+<li>If you picked wrong, reset with the {{b:ResetSkillsStation}}.</li>
+</ul>
+
+<h2>Germs: keep them out</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Germ</th><th>Where it comes from</th><th>How to stop it</th></tr></thead>
+<tbody>
+<tr><td>Food Poisoning</td><td>Toilets, vomit, Gunk from Bionic Duplicants</td><td>Wash hands ({{b:WashSink}}, {{b:HandSanitizer}}); the germs die quickly when hot, so heating purified water above 40 °C kills them</td></tr>
+<tr><td>Slimelung</td><td>Polluted Oxygen (especially near Slime)</td><td>Do not breathe Polluted Oxygen: {{b:AirFilter}} and {{n:Puft}} use it up</td></tr>
+<tr><td>Zombie Spores</td><td>Sporechids in the oil biome</td><td>Dig up the Sporechids; wear Atmo Suits; Chlorine kills the germs</td></tr>
+<tr><td>Floral Scent (allergies)</td><td>Some decorative flowers</td><td>Keep Duplicants with Allergies away</td></tr>
+<tr><td>Radioactive Contaminants (Spaced Out!)</td><td>Radiation</td><td>See [[s3-8]]</td></tr>
+</tbody>
+</table></div>
+<p>The {{b:DoctorStation}} and {{b:MedicalCot}} treat sick Duplicants. Since 2026-11, Bionic Duplicants can also recover through bed rest.</p>
+
+<div class="warn">
+<ul>
+<li><b>Learning every skill for everyone at once</b>: expected Morale shoots up, everyone's Stress explodes and the base grinds to a halt.</li>
+<li><b>Industrial machinery in the dining room</b>: the room type becomes invalid and the Morale bonus is gone. The room info panel tells you which condition fails.</li>
+<li><b>Polluted Water from toilets fed straight back into the water loop</b>: Food Poisoning germs follow it into your drinking water.</li>
+</ul>
+</div>
+
+<quiz>
+<q>A Duplicant's expected Morale is 18. Each day they eat a quality 3 dish (+8), eat in a Great Hall (+4), sleep in a Private Bedroom (+3) and use a Washroom (+2). Is it enough? How can you add some margin?</q>
+<a>Do not forget the base Morale of +1 that every Duplicant has: 1 + 8 + 4 + 3 + 2 = 18. That exactly equals the expectation, so Stress −5% per cycle, but with no margin. One more skill and they fall below expectation. Fixes: switch to quality 4 food (+12, 4 more at once); or add Downtime, pass through a Park, raise decor, or use a Recreation Room. Better food is usually the best value.</a>
+<q>Why does the Banquet Hall need an Ornament, and where do Ornaments come from?</q>
+<a>Since 2025-11, rooms that needed a high-decor item now need an Ornament on a Pedestal or Display Shelf. Ornaments include space Artifacts (brought back by rocket in Spaced Out!) and keepsakes from Story Traits. In the mid game, build a Great Hall first (+4), then upgrade to a Banquet Hall (+6) once you have an Ornament.</a>
+<q>The Gunk that Bionic Duplicants expel carries Food Poisoning germs. How do you handle it?</q>
+<a>Use a {{b:GunkEmptier}} to pipe the Gunk away, and store or process it separately. Do not let it mix into the normal water loop; Gunk spilled on the floor spreads germs everywhere. See [[d2]] for details.</a>
+</quiz>

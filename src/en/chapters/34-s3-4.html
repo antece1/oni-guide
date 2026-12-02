@@ -1,0 +1,126 @@
+---
+id: s3-4
+stage: 3
+order: 4
+title: Taming volcanoes and metal volcanoes
+short: Taming volcanoes
+summary: A metal volcano gives 200–400 kg of refined metal per cycle while active (long-term average about 124–243 kg/cycle), with nobody operating a refinery. Magma volcanoes are the strongest heat source. The price is output at thousands of degrees, so use a steam buffer room and Steam Turbines to eat the heat.
+pre: s3-2
+time: 1.5 hours
+---
+<div class="one">Taming a metal volcano = enclosing it in an insulated room full of Steam. When it erupts, the molten metal gives its heat to the Steam (the buffer). In between, Steam Turbines delete that heat. Auto-Sweepers load the solidified metal onto Conveyor Rail, and it is cooled on the way out.</div>
+
+<h2>What a volcano gives you</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Volcano</th><th>Output temperature</th><th>Long-term average</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>{{n:GeyserGeneric_molten_copper}}</td><td>2227 °C</td><td>207–405 g/s</td><td>Copper</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_iron}}</td><td>2527 °C</td><td>207–405 g/s</td><td>Iron → Steel</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_gold}}</td><td>2627 °C</td><td>207–405 g/s</td><td>Gold (low heat capacity, easiest to tame)</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_aluminum}} (Spaced Out!)</td><td>1727 °C</td><td>207–405 g/s</td><td>Aluminum (most heat, hardest)</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_tungsten}} (Spaced Out!)</td><td>3727 °C</td><td>207–405 g/s</td><td>Tungsten</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_cobalt}} (Spaced Out!)</td><td>2227 °C</td><td>207–405 g/s</td><td>Cobalt</td></tr>
+<tr><td>{{n:GeyserGeneric_molten_niobium}} (Spaced Out!)</td><td>3227 °C</td><td>829–1619 g/s</td><td>Niobium (for Thermium; a special case)</td></tr>
+<tr><td>{{n:GeyserGeneric_big_volcano}} / {{n:GeyserGeneric_small_volcano}}</td><td>1727 °C</td><td>829–1619 / 415–809 g/s</td><td>Heat source, Igneous Rock</td></tr>
+</tbody>
+</table></div>
+<p>200–400 kg per cycle while active, about 124–243 kg/cycle in the long run once you spread it over dormancy. It does not sound like much, but it <b>never runs out</b>, takes no labor and uses no power (it even makes some). Over a few hundred cycles that is tens of tonnes.</p>
+
+<h2>Three goals</h2>
+<ol>
+<li><b>Do not overheat during an eruption</b>: molten metal brings in a lot of heat at once. You need enough buffer (a room of Steam) to soak it up first and keep the machines inside (made of Steel) below 275 °C.</li>
+<li><b>Delete the heat in between</b>: between eruptions, the Steam Turbines delete the heat in the Steam so the buffer recovers.</li>
+<li><b>Cool the product and send it out</b>: the solidified metal is still at several hundred degrees, so it has to pass through a cooling section before it leaves.</li>
+</ol>
+
+<bp w="20" title="Metal volcano taming room (side view, simplified)" caption="① Volcano (Neutronium base; the tile it erupts from is called the tile of interest) ② Taming room: enclosed in Insulated Tiles (Obsidian or Ceramic) and filled with Steam ③ Steam Turbine sitting on the Insulated Tiles at the top, drawing Steam from the room ④ A Steel Auto-Sweeper loads the solidified metal onto Conveyor Rail ⑤ The rail carries the metal through a cooling section (coolant in radiant pipe flows the same way as the rail), and what comes out is usable metal.">
+grid:
+IIIIIIIIIIIIIIII
+IhhhhhhhhhhhhhhI
+IhhhhhhhhhhhhhhI
+IhhhhhhhhhhhhhhI
+IIIIIIIIIIIIIIII
+IssssssssssssssI
+IssssssssssssssI
+IssssssssssssssI
+INNNNIIIIIIIIIII
+box 5 1 5 3 Steam Turbine p
+box 1 5 3 3 Volcano x
+box 7 6 1 1 Sweep t
+box 9 6 1 1 Load t
+pipe rail 9.5,6.5 15.5,6.5 15.5,7.5 19.6,7.5
+pipe rad 16,7.15 19.6,7.15
+text 6.2 5.3 Steam buffer small
+text 16.2 8.6 Cooling section small
+mark 1 6 1
+mark 1 4 2
+mark 5 1 3
+mark 7 6 4
+mark 17 6 5
+</bp>
+<p class="tip">This is a concept drawing. For a complete working design (with material list and automation settings), go straight to the "compact Aquatuner-cooled" design in the Wiki's taming guide, and the "self-powered metal volcano tamer" infographic from the oni-guides project on GitHub (links in [[a2]]).</p>
+
+<h2>Do the math: how much water, how many turbines</h2>
+<h3>Buffer water</h3>
+<p>The Wiki's rule of thumb: each kg of erupted metal needs R kg of water as a buffer, where R = metal specific heat × (eruption temperature − freezing temperature) ÷ (4.179 × 13). The results:</p>
+<table class="num">
+<thead><tr><th>Metal</th><th>R (water per kg of metal)</th><th>Example: water for a 300 kg eruption</th></tr></thead>
+<tbody>
+<tr><td>Gold</td><td>3.7</td><td>about 1100 kg</td></tr>
+<tr><td>Cobalt</td><td>5.7</td><td>about 1700 kg</td></tr>
+<tr><td>Copper</td><td>8.1</td><td>about 2400 kg</td></tr>
+<tr><td>Iron</td><td>8.2</td><td>about 2500 kg</td></tr>
+<tr><td>Aluminum</td><td>17.9</td><td>about 5400 kg</td></tr>
+<tr><td>Tungsten</td><td>0.75</td><td>about 230 kg</td></tr>
+</tbody>
+</table>
+<p>Amount per eruption = eruption rate × eruption duration (shown after you analyze the volcano). Extra water does no harm; it just warms up more slowly. In practice: start with 1000 kg, see whether the temperature goes too high during an eruption, then add more.</p>
+
+<h3>Number of turbines</h3>
+<p>One self-cooled turbine (it cools itself and uses no extra power) deletes about 292.5 kDTU per second. The metal flow each turbine can handle is η = 292530 ÷ (specific heat × (eruption temperature − 125)) g/s:</p>
+<table class="num">
+<thead><tr><th>Metal</th><th>Each self-cooled turbine handles</th><th>Turbines for an active average of 378–622 g/s</th></tr></thead>
+<tbody>
+<tr><td>Gold</td><td>about 906 g/s</td><td>1</td></tr>
+<tr><td>Tungsten</td><td>about 606 g/s</td><td>1–2</td></tr>
+<tr><td>Copper</td><td>about 361 g/s</td><td>2</td></tr>
+<tr><td>Cobalt</td><td>about 331 g/s</td><td>2</td></tr>
+<tr><td>Iron</td><td>about 271 g/s</td><td>2–3</td></tr>
+<tr><td>Aluminum</td><td>about 201 g/s</td><td>2–4</td></tr>
+</tbody>
+</table>
+<p>Use the active average, not the long-term average. The volcano makes no heat while dormant, so the turbines must get through the heat while it is active. If you actively cool the turbines with an Aquatuner ([[s3-1]]), each turbine can delete up to about 878 kDTU/s. You need far fewer turbines, but it costs power.</p>
+
+<h2>Materials (key points)</h2>
+<ul>
+<li>Taming room walls: <b>Insulated Tiles made of {{e:Obsidian}} or {{e:Ceramic}}</b> (high heat tolerance). Around the volcano's tile of interest, it is best to add a {{b:ThermalBlock}} made of diamond to spread the eruption heat.</li>
+<li>All machines inside (Auto-Sweeper, Conveyor Loader, meter, Aquatuner): <b>{{e:Steel}}</b> (overheats at 275 °C).</li>
+<li>Conveyor Rail near the volcano: Steel or {{e:Wolframite}}, so it does not melt in the first eruption.</li>
+<li>Power wire and automation wire: at least Copper or Iron, not Lead (melts at 327 °C).</li>
+<li>Some Gaskets (turbine, Conveyor Meter).</li>
+</ul>
+
+<h2>Magma volcanoes: a heat source, not a resource</h2>
+<ul>
+<li>Magma itself is not much use (it cools into Igneous Rock). Its value is <b>heat</b>: heating a petroleum boiler ([[s3-3]]), or feeding a steam room to make power.</li>
+<li>A magma pool must be lined with Obsidian Insulated Tiles; anything else melts sooner or later. Surround it with vacuum for insulation ([[s4-4]]).</li>
+<li>Magma that touches something cold solidifies into Igneous Rock and blocks pipes and passages. So controlling the magma flow (with a Mechanized Airlock as a "valve") is the core of any magma system.</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Digging it open before building</b>: a volcano erupts as soon as it is exposed, and metal at thousands of degrees melts your buildings and Duplicants. Build the taming room and pump out the gas first, and only then dig out the tile of interest (from the bottom-left Neutronium tile, one tile right and two tiles up).</li>
+<li><b>Gold Amalgam machines inside</b>: they overheat at 125 °C and break as soon as the steam buffer passes that.</li>
+<li><b>Rail running against the coolant</b>: in the cooling section, coolant must flow the same way as the metal. Otherwise, with a high-heat volcano such as Aluminum, the coolant boils.</li>
+<li><b>Treating a Niobium Volcano like the rest</b>: it makes 4 times as much as the others at a high temperature, so it needs its own design.</li>
+</ul>
+</div>
+
+<quiz>
+<q>An Iron Volcano erupts at 17 kg/s for 22 seconds at a time. How much buffer water do you need?</q>
+<a>One eruption is 17 × 22 = 374 kg of Iron. Iron's R ≈ 8.2, so water ≈ 374 × 8.2 ≈ 3070 kg (the Wiki's example gives about 3100 kg).</a>
+<q>Why is the Gold Volcano considered the easiest to tame and the Aluminum Volcano the hardest?</q>
+<a>Gold's specific heat is only 0.129. It erupts hot but carries little heat, and one self-cooled turbine can handle about 906 g/s. Aluminum's specific heat is 0.91 (7 times gold's). It erupts about 900 °C cooler, but each kg still has to give off about 4.5 times as much heat as gold to cool to 125 °C. Each turbine handles only about 201 g/s, and it also needs the most buffer water.</a>
+<q>When counting turbines, why use the active average instead of the long-term average?</q>
+<a>A dormant volcano puts out nothing and makes no heat, but the turbines' capacity to delete heat goes unused then. All the heat arrives while it is active, so the turbines must get through it in the active period. Otherwise the buffer keeps heating up until the machines overheat.</a>
+</quiz>

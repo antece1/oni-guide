@@ -1,0 +1,100 @@
+---
+id: s4-5
+stage: 4
+order: 5
+title: Mega colonies: layout, logistics and performance
+short: Mega colonies
+summary: After a few dozen Duplicants and several hundred cycles, the question changes from "what are we short of?" to "can it run, and can they keep up?". Layered layout, automated logistics, few people with many machines, plus a few performance habits keep a big base smooth.
+pre: s4-3
+time: 45 min
+---
+<div class="one">Three rules for a big base: people live in the middle, hot things go at the bottom, cold things and space go at the top; leave all hauling that can be automated to rails and Auto-Sweepers; the fewer people the better, each with high skills and high morale.</div>
+
+<h2>Layered layout</h2>
+<bp title="Layers of a big base (schematic)" caption="① Space layer: rocket platforms, solar panels, Radbolt Generators, telescopes ② Living layer: bedrooms, dining, recreation, parks, farms, ranches, at 20–30 °C ③ Industrial layer: power plants, refining, plastics, cooling stations, all insulated ④ Deep layer: oil wells, petroleum boilers, volcanoes, magma heat sources. Separate the layers with Insulated Tiles. For vertical traffic use ladders + Fire Poles + Transit Tubes.">
+grid:
+vvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvv
+IIIIIIIIIIIIIIIIIIIIII
+oooooooooooooooooooooo
+oooooooooooooooooooooo
+oooooooooooooooooooooo
+IIIIIIIIIIIIIIIIIIIIII
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+IIIIIIIIIIIIIIIIIIIIII
+mmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmm
+text 7 1.2 Space: rockets, solar, telescopes small
+text 6 4.3 Living: bedrooms, dining, farms, ranches small
+text 6 8.3 Industry: power, refining, cooling small
+text 5 11.3 Deep: oil wells, boilers, volcanoes small
+mark 0 0 1
+mark 0 3 2
+mark 0 7 3
+mark 0 10 4
+</bp>
+<ul>
+<li>In ONI, <b>hot air does not rise</b>. Gases sort into layers only by type (molecular weight), and heat spreads slowly by conduction. The hottest industry goes at the bottom because that area is already close to the magma layer and far from space and the living area, so any heat that leaks just goes deeper.</li>
+<li><b>Carbon dioxide sinks naturally</b>: the industrial layer below the living area is in the right place to catch it.</li>
+<li>Put a full row of Insulated Tiles between layers. Use liquid locks for the passages between them.</li>
+</ul>
+
+<h2>Traffic: Duplicant time is production capacity</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Transport</th><th>Effect</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>{{b:FirePole}}</td><td>400% speed going down, 25% going up</td><td>Place next to a ladder and use it for going down</td></tr>
+<tr><td>{{b:LadderFast}}</td><td>Climbing +20%</td><td>Replace the whole main shaft</td></tr>
+<tr><td>{{b:PlasticTile}}</td><td>Run speed +50%</td><td>Floors of main corridors</td></tr>
+<tr><td>{{b:TravelTubeEntrance}} + {{b:TravelTube}}</td><td>Very fast commuting</td><td>The access point uses 960 W (it charges up a store of energy); tubes need plastic; no breath is used inside the tube</td></tr>
+<tr><td>{{n:Jet_Suit}}</td><td>Flight, very fast</td><td>Much faster since 2025-11, and can burn any combustible liquid</td></tr>
+</tbody>
+</table></div>
+<p>When you plan, keep the three places each Duplicant sleeps, eats and works as close together as possible. On a large map, group Duplicants by area and give them different schedules and different work priorities.</p>
+
+<h2>Logistics: don't use Duplicants as porters</h2>
+<ul>
+<li><b>{{b:SolidTransferArm}} + Conveyor Rails</b>: put mining debris, ranch eggs and products, and factory inputs and outputs on rails. Building them needs the Mechatronics Engineering skill.</li>
+<li><b>{{b:StorageLockerSmart}}</b>: sends a signal when full so you can stop upstream production (since 2026-11 it uses no power and has a threshold slider).</li>
+<li><b>{{b:ObjectDispenser}}</b>: drops stored items on the floor for an Auto-Sweeper to pick up, linking two stretches of logistics.</li>
+<li>{{b:SweepBotStation}}: the Sweepy robot tidies up scattered items.</li>
+<li><b>Priorities</b>: give important work a high priority (a larger number comes first). Keep Top Priority for real emergencies only. If you overuse it, Duplicants drop what they are doing and run all over the map.</li>
+</ul>
+
+<h2>People: few but skilled</h2>
+<ul>
+<li>Every extra Duplicant costs +100 g/s oxygen, +1000 kcal/cycle, more toilets and more pathfinding. For most big bases 15–25 people is plenty.</li>
+<li>At the Printing Pod, reject people you don't need and accept useful Care Packages.</li>
+<li>With few people, each must be highly skilled → their expected morale is high → cooking, rooms and decor must keep up ([[s2-9]]).</li>
+<li>Bionic Duplicants don't eat or sleep, so they suit intensive specialist work ([[d2]]).</li>
+</ul>
+
+<h2>Performance: keep a big base from lagging</h2>
+<div class="new"><p>2026-11 (U60): an official round of performance optimisation (smoother frame rate), <b>native support for Macs with Apple Silicon</b>, and on Windows/Linux you can try Vulkan rendering with the <code>-force-vulkan</code> launch option. After updating, Mac users no longer run through translation, and performance improves noticeably.</p></div>
+<ul>
+<li><b>Vacuum out and seal unused areas</b>: vacuum cells take no part in gas and heat calculations. The wiki considers this the most effective way to improve simulation performance ([[s4-4]]).</li>
+<li><b>Clean up debris on the ground</b>: large amounts of scattered items (especially rubble left from digging) slow the game down. Use Auto-Sweepers to move it into storage bins, or let Hatches eat it.</li>
+<li><b>Control critter numbers</b>: pathfinding for several hundred critters is expensive. Use a Critter Sensor to cap the number ([[s3-5]]).</li>
+<li><b>Avoid very long pipe and rail networks</b>: split them into sections and zones.</li>
+<li><b>Don't keep adding Duplicants</b>: pathfinding is one of the most expensive calculations.</li>
+<li>You can turn off some visual effects in the game settings. Back up your saves regularly.</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Mixing living and industrial areas</b>: heat, carbon dioxide and decor all drag each other down.</li>
+<li><b>Setting everything to Top Priority</b>: priorities then mean nothing.</li>
+<li><b>Accepting Duplicants from the Printing Pod without limit</b>: neither your resources nor your performance can take it.</li>
+<li><b>Digging out a lot of ground without clearing the rubble</b>: tens of thousands of debris piles make the game slower and slower.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Your base has 30 Duplicants and lags more and more. List the three most effective ways to improve it.</q>
+<a>① Seal dug-out, unused areas and pump them to vacuum (gas and heat are no longer calculated there). ② Clean up scattered debris and put it in storage bins. ③ Control critter numbers, and consider having fewer Duplicants (reject new prints, keep only the highly skilled). Also update to the 2026-11 version: it has official performance optimisation and native Mac support.</a>
+<q>Why should a big base have few but skilled Duplicants?</q>
+<a>Every Duplicant has fixed costs such as oxygen, food, toilets and beds, and adds to pathfinding. A highly skilled Duplicant works much faster. If automated logistics replaces hauling and a few highly skilled Duplicants do the operating, total output is higher and overhead is lower. The price is that their expected morale is high, so quality of life must keep up.</a>
+<q>A Transit Tube Access needs 960 W. Is it worth it?</q>
+<a>For commuting on a large map it is very much worth it: time Duplicants spend travelling is wasted capacity. Transit Tubes cut a commute of dozens of tiles to a few seconds. The access point first stores energy and spends part of it on each launch, so it does not draw full power all the time. Once you have plenty of power in the mid to late game, it is worth building for every main commuting route.</a>
+</quiz>

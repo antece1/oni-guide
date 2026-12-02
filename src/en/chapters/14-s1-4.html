@@ -1,0 +1,124 @@
+---
+id: s1-4
+stage: 1
+order: 4
+title: Down to the Oily Biome: route, insulation, liquid locks and airlocks
+short: Down to the Oily Biome
+summary: The Oily Biome is hot and airless, and it lies deep in the map. Scout first, then build an isolated passage and an outpost, and only then start digging.
+pre: s1-3
+time: 45 minutes
+---
+<div class="one">Going to the Oily Biome is not "digging down" but "building a safe road": a shaft + insulated walls + a door that keeps the gas out (liquid lock or airlock) + a suit station at the entrance.</div>
+
+<h2>What the Oily Biome looks like</h2>
+<ul>
+<li><b>Location</b>: the Oily Biome is usually in the lower half of the map, often with the Magma Biome right below it and {{e:Katairite}} along the border.</li>
+<li><b>Temperature</b>: 70–100 °C or more overall, and Crude Oil pools are often hotter. An ordinary Duplicant who goes in gets scalded and suffers heatstroke.</li>
+<li><b>Gas</b>: mostly Carbon Dioxide and Natural Gas, with almost no oxygen.</li>
+<li><b>Resources</b>: lots of {{e:CrudeOil}} (one-time pools), {{e:Lead}} and {{e:IronOre}}; 1–3 Oil Reservoirs that you can build Oil Wells on (on most asteroids), and sometimes a {{n:GeyserGeneric_oil_drip}}.</li>
+<li><b>Dangers</b>: {{n:EvilFlower}}s spread Zombie Spores; some Crude Oil pools are under high pressure and gush out when you dig through a thin wall; near the magma layer there can be Petroleum and Sour Gas.</li>
+</ul>
+
+<h2>Step 1: scout, don't dig blindly</h2>
+<ol class="steps">
+<li>Open the <b>Temperature Overlay</b> (<kbd>F3</kbd>) and the <b>Materials Overlay</b> (<kbd>F4</kbd>) to find the extent of the Oily Biome, the border materials and the Oil Reservoirs. Hovering over an Oil Reservoir shows its name.</li>
+<li>Choose a direction that is <b>closest to an Oil Reservoir with no high-pressure Crude Oil pool in between</b>. If the natural rock around a pool is only one tile thick, go around it for now.</li>
+<li>Plan where the shaft ends: dig out a small platform <b>above the Oily Biome, before you enter the hot area</b>, to be the outpost.</li>
+</ol>
+
+<h2>Step 2: build the passage</h2>
+<h3>The shaft</h3>
+<ul>
+<li>Make the shaft 2–3 tiles wide: one column of {{b:Ladder}}s (both directions) and one column of {{b:FirePole}} (slides down very fast). Once you have plastic, switch to {{b:LadderFast}}s for faster climbing.</li>
+<li>Put a light at intervals along the shaft so Duplicants don't slow down at night.</li>
+<li>Where the shaft passes through the hot layer, <b>make the walls on both sides {{b:InsulationTile}}</b> (Igneous Rock is fine). Otherwise the heat pours all the way up the shaft.</li>
+<li>Run the wires, oxygen pipe and water pipe in the shaft while you are at it. The outpost and the Oil Wells will need them.</li>
+</ul>
+
+<h3>Keeping gas out: four kinds of "door"</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Method</th><th>Gas tightness</th><th>Cost</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>{{b:Door}}</td><td>The whole tile leaks while open</td><td>Cheap</td><td>Places where you don't mind gases mixing</td></tr>
+<tr><td>{{b:PressureDoor}}</td><td>Opens and closes fast, so little leaks, but some gas is still exchanged while it is open</td><td>120 W</td><td>Busy entrances</td></tr>
+<tr><td>{{b:ManualPressureDoor}}</td><td>Completely gas-tight when closed</td><td>Slow to open and close</td><td>Doors few people use</td></tr>
+<tr><td><b>Liquid lock</b></td><td><b>100% gas-tight</b>, and people can still walk through</td><td>Needs a little liquid; walking through gets you wet (no problem in an Atmo Suit)</td><td><b>The standard answer from the mid game on</b></td></tr>
+</tbody>
+</table></div>
+
+<h3>Liquid lock: a small puddle that stops every gas</h3>
+<p>The principle comes from [[s1-1]]: one tile holds only one thing. Make a dip in the middle of the passage, fill it with liquid, and hang a tile from the ceiling that <b>just touches the surface of the liquid</b>. The gases on the two sides can no longer connect. Duplicants can walk through the liquid.</p>
+<bp title="Classic single-liquid lock (side view)" caption="On the left is oxygen from the base, on the right is Natural Gas from the Oily Biome side. The 4 tiles of liquid in the dip form a T shape, and the tile hanging from the ceiling touches the surface, so gas cannot pass. Duplicants follow the arrows: down the step, through the liquid, up the step (each level leaves 2 tiles of headroom).">
+grid:
+#########
+oooo#nnnn
+oooo#nnnn
+###www###
+####w####
+#########
+flow 0.5,2 2.5,2 3.2,2.6
+flow 3.8,3.4 4.2,3.4
+flow 4.8,2.6 5.5,2 8,2
+text 0.1 0.75 Base (oxygen) small
+text 5.2 0.75 To Oily Biome small
+</bp>
+<ul>
+<li><b>Which liquid</b>: water at normal temperatures (a layer of Polluted Water below and a layer of Water above is steadier); <b>in a hot place like the Oily Biome use {{e:CrudeOil}} or {{e:Petroleum}}</b> (Petroleum on top, Crude Oil below, safe from −40 °C to 400 °C). Water evaporates in hot areas and then the lock breaks.</li>
+<li><b>How to fill it</b>: use a {{b:BottleEmptier}}, tick only the liquid you want in its panel, and have Duplicants carry it over in bottles and pour it; or connect a {{b:LiquidVent}} with a pipe, fill the lock and remove the vent.</li>
+<li><b>How to protect it</b>: Duplicants carrying very hot or very cold items through can boil or freeze the liquid. A bridge-type building above the lock (a background building such as a {{b:LiquidConduitBridge}}) can steady the surface.</li>
+</ul>
+
+<h2>Step 3: the outpost</h2>
+<p>Above the Oily Biome, on your side of the insulated wall, build a small outpost:</p>
+<ul class="checklist">
+<li>A suit station ([[s1-3]]): 3–4 docks + a checkpoint whose arrow points to the Oily Biome</li>
+<li>A liquid lock or Mechanized Airlock right after the checkpoint</li>
+<li>A battery and a wire back to the main grid</li>
+<li>A small Storage Bin (Lead and Iron Ore only) to cut down on trips</li>
+<li>Lights</li>
+</ul>
+<bp title="From shaft to outpost (side view, simplified)" caption="① Shaft: Ladder + Fire Pole, with insulated tiles where it passes through the hot layer ② Suit station ③ Liquid lock ④ Into the Oily Biome. The insulated tiles keep the heat of the Oily Biome in the lower right.">
+grid:
+#LL######IIIIIIIIIII
+#LL...............aI
+#LL...............aI
+#LL#######uuu#aaaaaI
+ILLI#####IuuuIaaaaaI
+ILLIIIIIIIIIIIaaaaaI
+box 5 1 1 2 Dock t
+box 6 1 1 2 Dock t
+box 7 1 1 2 Chk\n→ s
+mark 1 1 1
+mark 6 1 2
+mark 11 2 3
+mark 15 3 4
+text 14.2 2.6 Oily Biome small
+</bp>
+<p class="tip">To make the diagram fit, the docks are drawn 2 tiles tall. The real docks and checkpoint are 1 wide × 3 tall. The liquid lock is only a sketch; build its actual shape from the previous diagram.</p>
+
+<h2>Step 4: the order of digging</h2>
+<ol class="steps">
+<li><b>Clear the Sporechids first</b>: mark them for Uproot (the plant tool), or wall them off elsewhere.</li>
+<li><b>Dig from the top down</b>: Crude Oil flows downhill. If you dig from the top, it collects at the bottom and does not flood the work area.</li>
+<li><b>When you reach a Crude Oil pool, leave it for now</b>: Crude Oil is a precious resource. Pump it into a storage tank with a {{b:LiquidPump}} (see the next chapter) and don't let it run everywhere.</li>
+<li><b>Once an Oil Reservoir is exposed, clear a platform 4 tiles wide around it</b>. The Oil Well goes directly on top of the reservoir.</li>
+<li><b>Lead and Iron Ore you dig up</b>: set a Storage Bin to accept only these, and raise the digging priority.</li>
+</ol>
+
+<div class="warn">
+<ul>
+<li><b>Digging through the thin wall of a Crude Oil pool</b>: high-pressure oil sprays into the shaft, runs downward and floods the passage and the outpost.</li>
+<li><b>Using water in the liquid lock</b>: the heat on the Oily Biome side boils the water, the lock fails, and Natural Gas and hot air rise together.</li>
+<li><b>Ordinary tiles along the whole shaft</b>: after a few dozen cycles the whole shaft becomes a heat pipe and the bottom of the base warms up.</li>
+<li><b>Digging all the way to magma</b>: the Magma Biome is often right below. Stop when you see Abyssalite or an area above 1000 °C, and don't touch it.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Why is "Petroleum on top, Crude Oil below" recommended for a liquid lock in the Oily Biome, rather than water?</q>
+<a>Water boils at about 99 °C. The Oily Biome is often above 90 °C, and Duplicants carrying hot items through also heat the lock; once the water turns to Steam, the lock is broken. Crude Oil only becomes Petroleum at 400 °C, and Petroleum only boils at 539 °C, so both are safe at Oily Biome temperatures. The two liquids have different densities and form layers on their own, which is steadier than a single liquid.</a>
+<q>Why dig the Oily Biome from the top down?</q>
+<a>Liquid flows downhill. Digging from the top, the Crude Oil runs to the low ground under your feet, and the work face stays above the oil. Digging from the bottom, opening a pool above you pours the oil straight onto where you are standing.</a>
+<q>Why use insulated tiles where the shaft passes through the hot layer, and what happens with ordinary tiles?</q>
+<a>Ordinary tiles conduct heat well. The heat of the Oily Biome travels up the shaft walls tile by tile; the air in the shaft and the pipes and wires along the way all get hot, and in the end the heat reaches the bottom of the base. Insulated tiles cut this "heat bridge".</a>
+</quiz>

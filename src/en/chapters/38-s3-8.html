@@ -1,0 +1,88 @@
+---
+id: s3-8
+stage: 3
+order: 8
+title: Radiation and Radbolts
+short: Radiation and Radbolts
+summary: Radiation, added by Spaced Out!, is both a hazard and a resource. Duplicants that absorb too much get sick, but radiation can be collected as Radbolts and used for research, launching cargo, making Diamond and flying rockets.
+pre: s3-6
+time: 50 minutes
+---
+<div class="one">A Radbolt Generator gathers the surrounding ambient radiation into Radbolts (every 10 rads per cycle → 1 per cycle). Radbolt Reflectors then aim them at the buildings that need them: the Materials Study Terminal, Interplanetary Launcher, Diamond Press and Radbolt Engine.</div>
+
+<h2>Where radiation comes from and how strong it is</h2>
+<p>The unit is "rads per cycle", the ambient radiation in one tile per cycle. Some sources (Wiki data):</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Source</th><th>Strength</th><th>Range</th></tr></thead>
+<tbody>
+<tr><td>Exposure to space (depends on the planetoid)</td><td>125 / 187 / 218 / 250 / 375 rads</td><td>Tiles directly exposed</td></tr>
+<tr><td>{{n:ColdBreather}}</td><td>480 rads</td><td>6 tiles</td></tr>
+<tr><td>{{b:RadiationLight}}</td><td>720 rads</td><td>A 16×4 fan in front</td></tr>
+<tr><td>Beeta Hive (while processing Uranium Ore)</td><td>1800–3600 rads</td><td>6 tiles, pulsed</td></tr>
+<tr><td>{{b:NuclearReactor}}</td><td>Very strong</td><td>Large area, see [[s4-2]]</td></tr>
+<tr><td>Radioactive materials such as {{e:UraniumOre}}</td><td>By mass</td><td>—</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Almost every material blocks radiation; even gas blocks a little. <b>Vacuum blocks almost none</b>.</li>
+<li>Open the Radiation overlay to see the radiation strength in each tile.</li>
+</ul>
+
+<h2>The danger to Duplicants</h2>
+<ul>
+<li>Duplicants build up an absorbed rad dose. Too much causes radiation sickness (vomiting and other symptoms). Each vomit removes 20 rads, about 8 times per cycle.</li>
+<li>Protection: {{n:Lead_Suit}} (radiation absorption −66%; Lead Suits use the {{b:LeadSuitLocker}} and {{b:LeadSuitMarker}}, the same changing station as Atmo Suits); eating seafood (Fish Fillet, Cooked Seafood, Smoked Fish, Surf'n'Turf) gives Radiation Resistance for 2 cycles (−20% absorption); a Basic Rad Pill removes 100 rads per cycle.</li>
+<li>{{b:DecontaminationShower}}: uses 100 kg of Water to wash germs off the body (including Radioactive Contaminants "germs").</li>
+<li>When a Bionic Duplicant uses a {{b:GunkEmptier}} to expel Gunk, it also expels part of the absorbed dose (Bionic Booster Pack).</li>
+</ul>
+
+<h2>Radbolts: turning radiation into a resource</h2>
+<card b="HighEnergyParticleSpawner"></card>
+<ul>
+<li><b>Collection rate</b>: every 10 rads per cycle → 1 Radbolt per cycle (rounded down). Exposed to space at 218 rads, one generator makes about 21 per cycle.</li>
+<li><b>Power</b>: 480 W when the collection rate is ≥ 100 per cycle; below that it scales down proportionally.</li>
+<li>It has no overheat temperature, so you can build it right out in space. Collection is highest with its bottom tile in vacuum (matter blocks radiation).</li>
+<li>When it reaches the set amount (default 50, up to 500) it fires a cluster of Radbolts in the direction you set. If it loses power or is disabled, the stored Radbolts slowly drain away.</li>
+<li><b>Cheapest start</b>: plant a few Wheezeworts around the generator (480 rads each, 6-tile range), or just build it where it is exposed to space.</li>
+</ul>
+<p>{{b:ManualHighEnergyParticleSpawner}}: Duplicants make Radbolts by hand from Uranium Ore, with no need for ambient radiation. Good early on.</p>
+
+<h3>Moving Radbolts</h3>
+<ul>
+<li>{{b:HighEnergyParticleRedirector}}: redirects incoming Radbolts. Radbolts decay in flight, so the shorter the route, the better.</li>
+<li>{{b:HEPBridgeTile}}: lets Radbolts pass through walls.</li>
+<li>{{b:HEPBattery}}: stores Radbolts and releases them when needed (since 2025-11, "Radbolts are easier to produce and store").</li>
+<li>{{b:LogicHEPSensor}}: detects passing Radbolts, so you can automate around them.</li>
+</ul>
+
+<h2>Where Radbolts are used</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Building</th><th>Cost</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>{{b:NuclearResearchCenter}}</td><td>10 Radbolts per research point</td><td>Applied Sciences research points (required for mid and late tech)</td></tr>
+<tr><td>{{b:RailGun}}</td><td>10 per hex of distance</td><td>Launches a 200 kg interplanetary payload ([[s3-7]])</td></tr>
+<tr><td>{{b:DiamondPress}}</td><td>1000 + 100 kg Refined Carbon</td><td>100 kg {{e:Diamond}} (Drillcone fuel, and a very good heat conductor)</td></tr>
+<tr><td>{{b:HEPEngine}}</td><td>200 per hex</td><td>Rocket propulsion</td></tr>
+</tbody>
+</table></div>
+<div class="new"><p>2026-11 (U60): the Diamond Press gained a recipe of 40 kg Coquina → 20 kg Pearl (elements from the Aquatic Planet Pack).</p></div>
+
+<h2>Plant mutations (a side note)</h2>
+<p>Long exposure to radiation can turn a plant's seeds into mutant seeds. You only learn which mutation it is after analyzing the seed at a {{b:GeneticAnalysisStation}} (some raise yield, some change requirements). Too much radiation also makes crops wilt (every crop has a radiation limit). If you want to get serious about mutation farming, see the Wiki guide "Mutant agriculture".</p>
+
+<div class="warn">
+<ul>
+<li><b>Radbolt routes through living areas</b>: Radbolts in flight emit radiation themselves, and passing Duplicants absorb it.</li>
+<li><b>The generator loses power</b>: stored Radbolts slowly drain away.</li>
+<li><b>Wheezewort planted next to the bedroom</b>: it is a very strong radiation source (480 rads, 6 tiles) and sleeping Duplicants absorb it the whole time.</li>
+</ul>
+</div>
+
+<quiz>
+<q>A Radbolt Generator has 3 Wheezeworts planted beside it, and its bottom tile totals 1440 rads per cycle. How many Radbolts per cycle does it produce, and how much power does it use?</q>
+<a>1440 ÷ 10 = 144 per cycle. That is ≥ 100, so it runs at full power, 480 W.</a>
+<q>A late tech needs 370 Applied Sciences research points. How many Radbolts does the Materials Study Terminal need, and how many cycles must the generator from the previous question run?</q>
+<a>370 × 10 = 3700 Radbolts; 3700 ÷ 144 ≈ 25.7 cycles (longer in practice once you count decay in flight). So heavy Applied Sciences research usually takes several generators, or the strong radiation of a Research Reactor.</a>
+<q>Why should the bottom of a Radbolt Generator be in vacuum?</q>
+<a>Almost every material (gas included) blocks some radiation. When the bottom tile (where radiation is measured) is surrounded by vacuum, ambient radiation is weakened the least, so the collection rate is highest.</a>
+</quiz>

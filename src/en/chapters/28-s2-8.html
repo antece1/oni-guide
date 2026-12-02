@@ -1,0 +1,95 @@
+---
+id: s2-8
+stage: 2
+order: 8
+title: Ranching basics
+short: Ranching basics
+summary: Critters are living machines that breed on their own. Hatches turn rock into coal, Dreckos grow fiber and plastic, and Pacu and eggs give you meat. Tame, happy and not too crowded means at least 4 times the wild output.
+pre: s2-7
+time: 50 minutes
+---
+<div class="one">Keep critters in a stable with a Grooming Station. Have a rancher groom them and keep them fed, and they become tame, happy and lay more eggs. Use Critter Drop-Offs and Critter Pick-Ups to keep each stable below the crowding limit.</div>
+
+<h2>Learn these four states first</h2>
+<ul>
+<li><b>Wild / tame</b>: a wild critter's metabolism is only 25%, so it eats less and makes less. Tame is 100%: output ×4 (but it also eats ×4, so feed it enough).</li>
+<li><b>Happiness</b>: being groomed, not crowded, well fed and having plenty of room all add Happiness. Since 2026-06 (U59), the threshold for "happy" is +1, and <b>the reproduction bonus is proportional to Happiness</b>: the happier they are, the faster they lay.</li>
+<li><b>Crowded / Cramped</b>: each kind of critter needs a certain amount of space (for example, 12 tiles per Hatch). Room tiles ÷ space per critter = how many you can keep without crowding. Since 2025-11 (U57) this uses each critter's own needs, so large critters are not easily crowded by small ones.</li>
+<li><b>Lifespan</b>: critters die of old age (Hatch 100 cycles, Pacu 25 cycles). The eggs they lay before that keep the population going.</li>
+</ul>
+
+<h2>How to build a stable</h2>
+<ol class="steps">
+<li>Enclose a room (a Stable has a size limit of 96 tiles) and put one {{b:RanchStation}} in it. Duplicants with a Critter Ranching skill come by regularly to groom.</li>
+<li>Place a {{b:CreatureFeeder}} and set which food it dispenses. Since 2026-06 it also lowers Wildness (before, only the Fish Feeder did this).</li>
+<li>Place a {{b:CritterDropOff}} and set how many critters this room should hold (based on space). Move extra eggs and babies out with a {{b:CritterPickUp}}, or send eggs to the {{b:EggCracker}} to become Raw Egg and Egg Shell.</li>
+<li>Use a {{b:LogicCritterCountSensor}} to count them and send the extras to slaughter automatically (by hand is fine in the mid game). For doing this at scale, see [[s3-5]].</li>
+<li>Get the temperature and atmosphere right: every critter has a comfortable temperature range. Outside it, the critter is unhappy or takes damage.</li>
+</ol>
+<bp title="A Hatch stable (side view)" caption="① Grooming Station (2×3) ② Critter Feeder (Sand, Dirt and so on) ③ Critter Drop-Off (1×3): new Hatches are released here. Duplicants or Auto-Sweepers collect the Coal that Hatches excrete. The room is 8×6 = 48 tiles; at 12 tiles each, it holds up to 4 without crowding.">
+grid:
+##########
+#........#
+#........#
+#........#
+#........#
+#........#
+#........#
+##########
+box 1 4 2 3 Grooming\nStation
+box 4 5 1 2 Feed t
+box 6 4 1 3 Drop-\nOff x
+box 2 1 1 1 Hatch k
+box 5 2 1 1 Hatch k
+box 3 3 1 1 Hatch k
+box 7 4 1 1 Hatch k
+mark 1 4 1
+mark 4 5 2
+mark 6 4 3
+</bp>
+
+<h2>The most useful mid-game critters</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Critter</th><th>Eats → makes (tame, per cycle)</th><th>Space each</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>{{n:Hatch}}</td><td>140 kg Sand/Dirt/rock → 70 kg {{e:Carbon}}</td><td>12 tiles</td><td>Turns waste rock into coal; meat</td></tr>
+<tr><td>{{n:HatchMetal}}</td><td>100 kg metal ore → 75 kg refined metal</td><td>12 tiles</td><td>Better refining than the Rock Crusher (50%)</td></tr>
+<tr><td>{{n:HatchVeggie}}</td><td>Dirt, Algae, Polluted Dirt and so on → the same mass of coal</td><td>12 tiles</td><td>Uses up Polluted Dirt</td></tr>
+<tr><td>{{n:Drecko}}</td><td>Eats plants such as Mealwood → Phosphorite; grows scales in <b>Hydrogen</b>, shear them for {{n:BasicFabric}}</td><td>12 tiles</td><td>Fiber without growing reeds</td></tr>
+<tr><td>{{n:DreckoPlastic}}</td><td>Eats Mealwood/Bristle Blossom; in Hydrogen it grows 150 kg of scales every 3 cycles</td><td>12 tiles</td><td><b>About 50 kg of plastic per critter per cycle</b>, with no petroleum</td></tr>
+<tr><td>{{n:Pacu}}</td><td>7.5 kg Algae → 5 kg Polluted Dirt; meat (Fish Fillet)</td><td>8 tiles</td><td>Fish meat; breeds fast but lives only 25 cycles</td></tr>
+<tr><td>{{n:Puft}}</td><td>50 kg Polluted Oxygen → 47.5 kg {{e:SlimeMold}}</td><td>16 tiles</td><td>Cleans up Polluted Oxygen; Slime can be distilled into Algae</td></tr>
+<tr><td>{{n:Crab}}</td><td>70 kg Polluted Dirt → 35 kg Sand; drops 60 kg Pokeshell Molt (Lime) on death</td><td>12 tiles</td><td>Sand and Lime</td></tr>
+<tr><td>{{n:Squirrel}}</td><td>Nibbles Arbor Trees and others → Dirt; plants seeds for you</td><td>12 tiles</td><td>Spreads Arbor Trees (Wood)</td></tr>
+<tr><td>{{n:Moo}}</td><td>Eats {{n:GasGrass}} → Natural Gas; milk it for {{e:Milk}}</td><td>16 tiles</td><td>Natural Gas + Brackene; Moos lay no eggs, you have to "summon" them</td></tr>
+<tr><td>{{n:Oilfloater}}</td><td>Carbon Dioxide → Crude Oil (50%)</td><td>12 tiles</td><td>Uses up Carbon Dioxide from generators</td></tr>
+</tbody>
+</table></div>
+<p class="tip">You get variants (such as Smooth Hatch and Glossy Drecko) by <b>feeding specific foods</b>, which raises the chance of laying a variant egg. For example, feeding a Hatch metal ore makes Smooth Hatch eggs more likely. The critter's info panel shows the exact chances.</p>
+
+<div class="new">
+<ul>
+<li><b>Pacu were nerfed</b> (2026-06, all versions): less meat, smaller eggs, and cracking eggs no longer gives Lime. The Fish Feeder lowers Wildness less and no longer adds Happiness. New: the {{b:FishPickUp}}, an Aquatic Grooming Station (in all versions since 2026-11), and the Pacu Treat (made from seeds at the Microbe Musher, raises Pacu Happiness).</li>
+<li><b>Husky Moo</b> (2025-11, all versions): {{n:DieselMoo}} is a variant of the Gassy Moo that gives {{e:RefinedLipid}} (a burnable fuel) when milked. Feeding Moos {{n:PlantFiber}} raises the chance of summoning one. Plant Husk comes from crops harvested by Duplicants with the Crop Tending skill (Gas Grass gives the most).</li>
+<li>Since 2025-11, critters in the Miserable state have a scale growth penalty, and drops from a dead critter have the same temperature as its body.</li>
+<li>Since 2026-11, critters and plants have an extra line under their name saying what they are for.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>Tame but underfed</b>: tame critters eat 4 times as much. When the feeder runs empty they go hungry, get unhappy and stop producing.</li>
+<li><b>Overfull stable</b>: eggs keep hatching and nobody removes the young. Soon they are Crowded, Happiness collapses and breeding stops.</li>
+<li><b>Dreckos somewhere without Hydrogen</b>: both Dreckos and Glossy Dreckos only grow scales in Hydrogen.</li>
+<li><b>Thinking Pacu are still the best by default</b>: the "Pacu farm" from old guides pays far less since 2026.</li>
+</ul>
+</div>
+
+<quiz>
+<q>You have a 96-tile stable and want tame, happy Hatches. How many can you keep without crowding? How much sand do they turn into how much coal per cycle?</q>
+<a>96 ÷ 12 = 8. Each tame Hatch eats 140 kg and makes 70 kg of coal per cycle, so 8 eat 1120 kg of sand and make 560 kg of coal. That runs a Coal Generator (1 kg/s) for 560 seconds, almost one cycle.</a>
+<q>4 Glossy Dreckos, in Hydrogen and well fed. About how much plastic per cycle? How many Polymer Presses is that?</q>
+<a>Each gives 150 kg every 3 cycles, about 50 kg/cycle, so 4 give about 200 kg/cycle. One Polymer Press at full load makes 300 kg/cycle, so 4 Dreckos equal 2/3 of a Polymer Press, with no petroleum used and no heat.</a>
+<q>Why is taming not always a good thing?</q>
+<a>Tame critters have ×4 metabolism, so they also eat ×4. Without a steady feed supply, taming only makes them starve sooner. Make sure the feeders have enough food coming in before you tame on a large scale.</a>
+</quiz>

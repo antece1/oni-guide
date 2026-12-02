@@ -1,0 +1,165 @@
+---
+id: d3
+stage: D
+order: 3
+title: Prehistoric Planet Pack: shoot down Demolior, raise the dinosaurs
+short: Prehistoric Planet Pack
+summary: On Relica an asteroid called Demolior is heading straight for you from the start, and by default it hits after 200 cycles. This chapter covers how to stockpile 100 Intracosmic Blastshot, and the whole new economy behind it: Peat, Lumbs and Rhexes.
+pre: s2-8
+time: 45 min
+---
+<div class="one">The main goal is to break up Demolior with 100 {{n:MissileLongRange}} before it hits. The economy that carries it is "{{n:Stego}}s eat {{n:VineFruit}}s and drop {{e:Peat}}": Peat generates power, smokes meat and makes ammunition.</div>
+
+<h2>What this asteroid looks like</h2>
+<p>Starting asteroids: Relica in the base game; Relica Asteroid and Relica Minor in Spaced Out!; The Lab also has a version where you cannot change the Demolior difficulty. There are three new biomes:</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Biome</th><th>Environment</th><th>Residents</th><th>Special resources</th></tr></thead>
+<tbody>
+<tr><td>Garden (start)</td><td>Mild</td><td>{{n:Stego}}, {{n:Butterfly}}, {{n:VineMother}}, {{n:GardenFoodPlant}}</td><td>{{e:Peat}}</td></tr>
+<tr><td>Feather</td><td>Cold</td><td>{{n:Raptor}}, {{n:Chameleon}}, {{n:DewDripperPlant}}, {{n:Dinofern}}</td><td>{{e:BleachStone}}, {{e:IronOre}}</td></tr>
+<tr><td>Wetlands</td><td>Hot, lots of Polluted Water</td><td>{{n:PrehistoricPacu}}, {{n:Mosquito}}, {{n:KelpPlant}}, {{n:FlyTrapPlant}}</td><td>{{e:PhytoOil}}</td></tr>
+</tbody>
+</table></div>
+
+<h2>Job number one: destroy Demolior</h2>
+<p>When you create a world, Demolior Impact can be set to 100 / 150 / 200 (default) / 300 / 500 cycles, or disabled (then you cannot earn the achievement). Demolior has 1000 health and each Intracosmic Blastshot does 10, so <b>you need 100 shots in total</b>.</p>
+<card b="MissileFabricator"></card>
+<card b="MissileLauncher"></card>
+<ul>
+<li>Both are in the {{n:Missiles}} tech (prerequisite: {{n:SkyDetectors}}). The data card shows the recipe for ordinary {{n:MissileBasic}}; the Intracosmic Blastshot recipe is in the table below.</li>
+<li>Operating the Blastshot Maker requires <b>Pyrotechnics</b>: it is in the Tidying skill line, after Improved Strength → Plumbing.</li>
+<li>The Meteor Blaster must see open space (No Line of Sight or Limited Line of Sight means it is blocked). Choose the ammunition and the long-range target in the side panel. After each Intracosmic Blastshot it needs a moment of Reloading.</li>
+</ul>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Intracosmic Blastshot</th><th>Per shot</th><th>100 shots</th><th>Accepts</th></tr></thead>
+<tbody>
+<tr><td>Refined Metal</td><td>50 kg</td><td>5,000 kg</td><td>Copper, Aluminum, Iron, Cobalt, {{e:Nickel}}, Zinc</td></tr>
+<tr><td>Fertilizer type</td><td>100 kg</td><td>10,000 kg</td><td>{{e:Fertilizer}} or {{e:Peat}}</td></tr>
+<tr><td>Fuel</td><td>200 kg</td><td>20,000 kg</td><td>{{e:Petroleum}} or {{e:RefinedLipid}} (the Blastshot Maker has a liquid input)</td></tr>
+<tr><td>Time</td><td>80 s</td><td>≈ 13.3 cycles</td><td>Higher Machinery is faster</td></tr>
+</tbody>
+</table></div>
+<div class="tip"><p>The 20 tonnes of Petroleum are the big item, so dig down to the oil biome early ([[s1-4]], [[s1-5]]). Biodiesel is the substitute: a {{b:ChemicalRefinery}} turns 160 kg {{e:PhytoOil}} + 40 kg {{e:BleachStone}} into 200 kg, exactly one shot. The Wetlands supply Phyto Oil and Dartles drop Bleach Stone.</p></div>
+<ul class="checklist">
+<li>First 30 cycles: feed the colony with Sweatcorn + a Smoker, and pen Lumbs to stockpile Peat (10 tonnes = what one Lumb drops in 50 cycles).</li>
+<li>Around cycle 100: research Missiles, get Petroleum or Biodiesel running, train one Duplicant with Pyrotechnics + high Machinery, and start building as you stockpile. 13.3 cycles is the ideal figure if materials never run out. Deliveries make it much longer, so consider building several Blastshot Makers.</li>
+<li>Build Meteor Blasters on the surface and keep a shaft open to the sky. An Explosives Locker found on the map holds 1 ready-made Intracosmic Blastshot.</li>
+</ul>
+<p><b>If you destroy it</b>: you get the achievement Blast Line of Defense, a keepsake and a one-time Iridium meteor shower. The base game star map gains 3 Demolior debris destinations; Spaced Out! creates harvestable debris POIs (Iridium, Gold, Molten Iridium, Liquid Oxygen, Liquid Hydrogen and more, see [[s3-6]]). The Wiki guide suggests waiting until it is close before firing the last few shots, so that the debris ends up near home. <b>If it hits</b>: terrain and buildings in the impact zone are destroyed, and vents are shaken open and erupt. It does not wipe out everything (the achievement for The Lab version is surviving 100 cycles after the impact), but the damage is heavy.</p>
+
+<h2>The Peat economy: Lumbs + Ovagro</h2>
+<p>A {{n:Stego}} eats 1300 kcal per cycle of {{n:VineFruit}}, {{n:PrickleFruit}} or {{n:SwampFruit}} and drops 200 / 200 / 300 kg of Peat. It walks up to ripe crops and <b>stomps</b>, and every crop its 2×2 body touches falls off (once per 60 s), so it is also a free harvester. Each one needs 16 tiles and is comfortable at 20–70 °C.</p>
+<p>A {{n:VineMother}} can be planted in a {{b:HydroponicFarm}}. It grows up to 12 {{n:VineBranch}}s on each side, creeping along floors, walls and ceilings (they need a tile or door to cling to, and their tile must hold no liquid, other plant or building). Each vine matures in 3 cycles and then bears 1 Ovagro Fig (325 kcal) every 3 cycles. <b>The node uses a fixed 90 kg of water per cycle no matter how many vines it has.</b> With all 24 vines it yields 8 figs per cycle, enough for 2 Lumbs (4 each). It likes 25–45 °C.</p>
+<bp title="Lumb Peat ranch (side view, sketch)" h="6" w="24" caption="① Grooming Station 2×3, so this end is 3 tiles high ② Node planted in a Hydroponic Farm tile, with water from below ③ 12 vines on each side along the ceiling and floor; the corridor is only 2 tiles high, so every vine is within reach of a Lumb's body ④ Lumbs walk back and forth, stomp, eat the figs and drop Peat on the floor ⑤ Carry the Peat out through the door to the burners. The inside is 38 tiles, enough for 2 Lumbs.">
+grid:
+####
+#..#################
+#..................D
+#..................D
+##########F#########
+box 1 1 2 3 Grooming\nStation m
+box 10 2 1 2 Node k
+box 4 2 6 1 Ovagro Vine k
+box 4 3 6 1 Ovagro Vine k
+box 11 2 6 1 Ovagro Vine k
+box 11 3 6 1 Ovagro Vine k
+box 17 2 2 2 Lumb k
+pipe liquid 2,5 10,5 10,4
+flow 19,3 21,3
+text 20.2 2.3 Peat → Burner small
+text 0.2 5.8 Water in small
+mark 1 0 1
+mark 10 1 2
+mark 6 1 3
+mark 17 1 4
+mark 19 1 5
+</bp>
+<card b="PeatGenerator"></card>
+<ul>
+<li>1 kg of Peat per second = 600 kg/cycle = 3 Lumbs. 3 nodes + 6 Lumbs ≈ 2 burners, 960 W.</li>
+<li>It makes only half the heat of a {{b:Generator}}, but each one puts out 200 g/s of Polluted Water. The 240 kg/cycle from 2 burners, run through a {{b:WaterPurifier}}, nearly covers the 270 kg/cycle that 3 nodes need.</li>
+<li>Peat also works as Smoker fuel, turns into {{e:RefinedCarbon}} in a {{b:Kiln}} (300 kg makes 100 kg), and fertilizes Sweatcorn.</li>
+</ul>
+<p><b>Blum Lumb</b> (new morph, 2025-11): an {{n:AlgaeStego}} drops {{e:Algae}}, 132 kg/cycle on Ovagro Figs. Through a {{b:MineralDeoxidizer}} that is 120 kg of oxygen, enough for 2 Duplicants. Lumbs are more likely to lay Blum Lumb eggs in {{e:CarbonDioxide}} (normally 2%).</p>
+
+<h2>Farming in 360 degrees</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Plant</th><th>Where it grows</th><th>What it needs</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>{{n:VineMother}}</td><td>Vines climb walls and ceilings</td><td>Water 90 kg/cycle</td><td>{{n:VineFruit}}</td></tr>
+<tr><td>{{n:DewDripperPlant}}</td><td>Hangs upside down</td><td>{{e:BrineIce}} 10 kg/cycle; −35 to 5 °C; pressure 0.25–2 kg</td><td>1 {{n:DewDrip}} per 2 cycles</td></tr>
+<tr><td>{{n:KelpPlant}}</td><td>Hangs upside down, submerged</td><td>{{e:ToxicSand}} 10 kg/cycle</td><td>50 kg {{n:Kelp}} per 5 cycles (feed to Pacu, press for Phyto Oil)</td></tr>
+<tr><td>{{n:FlyTrapPlant}}</td><td>Hangs upside down</td><td>Eats one flying critter per growth (Gnit, Mimika, etc.)</td><td>264 kg {{e:Amber}} per 12 cycles</td></tr>
+<tr><td>{{n:GardenFoodPlant}}</td><td>Floor</td><td>Peat 10 kg/cycle, <b>must be pollinated</b></td><td>800 kcal per 3 cycles</td></tr>
+<tr><td>{{n:ButterflyPlant}}</td><td>Floor</td><td>{{e:Dirt}} 10 kg/cycle</td><td>Releases 1 {{n:Butterfly}} per 5 cycles</td></tr>
+<tr><td>{{n:Dinofern}} (3×3)</td><td>Floor</td><td>{{e:ChlorineGas}} atmosphere, absorbs 54 kg/cycle; −45 to 15 °C</td><td>36 {{n:FernFood}} per 9 cycles</td></tr>
+</tbody>
+</table></div>
+<p>Mimikas pollinate nearby plants (growth +25%, 1 cycle), and Sweatcorn will not grow without them. A Mimika finally dries into a {{n:ButterflyPlantSeed}}, which you can replant or toast into 1500 kcal of {{n:ButterflyFood}}. Megafrond Grain can replace {{n:ColdWheatSeed}} in recipes.</p>
+
+<h2>Carnivores and prey</h2>
+<h3>Rhex: Feather Fiber + Brine Ice</h3>
+<ul>
+<li>A {{n:Raptor}} needs 800 kcal per cycle. Eating 0.5 kg of {{n:Meat}} or {{n:DinosaurMeat}} gives 64 kg of {{e:BrineIce}}. <b>Hunting live prey</b> in the same room gives the same calories but doubles the Brine Ice to 128 kg.</li>
+<li>Prey is almost every ground critter ({{n:Hatch}}, {{n:Squirrel}}, {{n:Drecko}}, {{n:Mole}}, {{n:Chameleon}} and so on) plus the babies of Lumbs and {{n:IceBelly}}s. Critters standing in a door tile are not targeted.</li>
+<li>A tame Rhex's hunting success rises from 40% to 100% with the age of the prey. A wild one only chases prey past 82.5% of its lifespan. After a miss it waits 45 s before trying again.</li>
+<li>When well fed it gets Growing Feathers and is fully feathered in 4 cycles; shear it at a {{b:ShearingStation}} for 4 {{n:FeatherFabric}}. It is comfortable at −50 to 15 °C, needs 16 tiles, and drops 5 kg of Tough Meat when it dies.</li>
+</ul>
+<h3>The best partners: Dartles + Dew Drippers</h3>
+<p>A {{n:Chameleon}} eats 1 Dewdrip per cycle (= 2 Dew Drippers), drops 10 kg of {{e:BleachStone}}, and below 2 kg of pressure also gives off 10 kg/cycle of chlorine. It is worth exactly 800 kcal, one meal for a Rhex. Larger prey overfeeds the Rhex: the extra calories drop on the floor as meat, and you do not get the double Brine Ice. One Rhex eats 1 Dartle per cycle, and the 128 kg of Brine Ice it drops feeds 12.8 Dew Drippers. A happy Dartle lays about one egg every 3 cycles, so you need 3 or more laying Dartles (each takes only 4 tiles). All three can live in a cold room at −35 to 5 °C.</p>
+<h3>Jawbo: eats Pacu, drops Rust</h3>
+<p>A {{n:PrehistoricPacu}} eats live {{n:Pacu}} (it never misses), or Fish Fillet or Cooked Seafood from a {{b:FishFeeder}} (1000 kcal per cycle). It drops 60 kg of {{e:Rust}} and is tamed by feeding. 60 kg Rust + 20 kg salt in a {{b:RustDeoxidizer}} = 45.6 kg of oxygen + 32 kg of {{e:IronOre}}, a renewable source of Iron Ore. It drops 12 {{n:PrehistoricPacuFillet}} when it dies.</p>
+<p><b>From 2026-11</b>, Rhexes and Jawbos that feel crowded enter Overcrowded: Culling and kill critters of <b>other species</b> in the area. That adds an extra limiter to mixed ranches, but if one shares a room with your Hatch ranch and it gets crowded, it attacks even when it is not hungry.</p>
+<p><b>The pest {{n:Mosquito}}</b>: a bite gives Stress +10%/cycle, sneezing and Athletics −1 for 1 cycle, and each bite speeds up its breeding. Its larvae must be in liquid, so keep open water away from living areas. Duplicants in an {{n:Atmo_Suit}} are not bitten; an {{n:Oxygen_Mask}} does not help. Lura Plants that eat them also give Amber.</p>
+
+<h2>Smoker: the only way to eat Tough Meat</h2>
+<card b="Smoker"></card>
+<p>It uses no power and runs by itself once supplied: 600 s per batch, using 100 kg of Lumber or Peat. When it is done, a Duplicant with Grilling has to collect the food. Carbon dioxide leaves through the gas output, so you can pipe it away.</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Ingredients per batch</th><th>Product</th><th>Calories</th><th>Shelf life</th></tr></thead>
+<tbody>
+<tr><td>6 kg {{n:DinosaurMeat}} (inedible raw)</td><td>{{n:SmokedDinosaurMeat}}, quality +3</td><td>16,000 kcal</td><td>8 cycles</td></tr>
+<tr><td>6 {{n:FishMeat}} or Jawbo Fillet (6,000 kcal)</td><td>{{n:SmokedFish}}, quality +3</td><td>11,200 kcal</td><td>32 cycles</td></tr>
+<tr><td>7 {{n:GardenFoodPlantFood}} or similar (5,600 kcal)</td><td>{{n:SmokedVegetables}}, quality +2</td><td>About 11,450 kcal</td><td>16 cycles</td></tr>
+</tbody>
+</table></div>
+<p>The 12 kg of Tough Meat from one dead Lumb = 2 batches = 32,000 kcal.</p>
+
+<h2>New elements and materials</h2>
+<ul>
+<li>{{e:Iridium}}: a refined metal, thermal conductivity 170 (Steel 54), <b>overheat temperature +500 °C</b> (Steel +200 °C). A {{b:LiquidConditioner}} built from it overheats at 625 °C instead of 125 °C ([[s3-1]]). All known sources are tied to Demolior (Iridium meteor shower, debris), so save it for the machines that overheat most easily.</li>
+<li>{{e:Nickel}}: a new refined metal (refined from {{e:NickelOre}}), thermal conductivity 91 (Copper 60). It works for Atmo Suits and Blastshot, and Smooth Hatches eat Nickel Ore.</li>
+<li>{{e:Amber}}: above 95 °C it melts into {{e:NaturalResin}} and leaves {{e:Fossil}}. Resin can go into a {{b:Polymerizer}} to make plastic ([[s2-4]]). {{e:Shale}} is a new ordinary building material.</li>
+<li>{{n:FeatherFabric}}: fully interchangeable with Reed Fiber (Atmo Suits, Jet Suits, clothing, Insulite). Once you keep Rhexes you do not need to grow Thimble Reed ([[s1-3]]).</li>
+<li>{{b:FossilSculpture}} / {{b:CeilingFossilSculpture}} (hangs from the ceiling): 400 kg of Fossil or Amber, Decor +35, radius 6. A Duplicant with Masterworks has to carve it.</li>
+<li>{{n:GeyserGeneric_chlorine_gas_cool}}: vents chlorine at 5 °C (the ordinary one is 60 °C), exactly what Megafrond needs.</li>
+</ul>
+
+<div class="new">
+<ul>
+<li>2025-06 (U56): the Prehistoric Planet Pack released. Intracosmic Blastshot also came to Spaced Out!: even without this pack you can intercept meteor showers on the star map, and one shot removes a whole shower.</li>
+<li>2025-11 (U57): Blum Lumb added; the Meteor Blaster and Blastshot Maker moved to the new Missiles tech; Jet Suits need fiber (Feather Fiber works too); crowding is now calculated from each critter's own space, so small critters no longer easily crowd out big dinosaurs.</li>
+<li>2026-06 (U59): the {{b:WaterTrap}} lure attracts Jawbos; Jawbo Fillet gives radiation resistance; Amber counts as a Glassy building material; Seakomb can live in Polluted Brine.</li>
+<li>2026-11 (U60): Rhexes and Jawbos cull other species when crowded; the well-fed status was renamed Growing Feathers; in clusters that do not support Demolior, Demolior Impact shows N/A. See [[d5]] for more.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>Leaving the ammunition to the end</b>: crafting 100 shots alone takes 13+ cycles, plus 20 tonnes of Petroleum. With the default 200 cycles you should start around cycle 100.</li>
+<li><b>Ovagro Vines grown too high</b>: a Lumb only harvests crops its 2×2 body touches. Vines more than 2 tiles off the floor need a Duplicant to pick them.</li>
+<li><b>Rhexes connected to another ranch</b>: Hatches, Pips, Dreckos and baby Lumbs are all prey. Separate them with doors.</li>
+<li><b>Dew Dripper room above 2 kg of pressure</b>: growth stops outright.</li>
+<li><b>Nobody has Grilling</b>: nobody collects the finished food from the Smoker, and Tough Meat cannot be eaten raw.</li>
+<li><b>Ignoring the burners' Polluted Water</b>: each one makes 200 g/s, and the build-up will flood machines.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Demolior has 1000 health. How much material does it take to destroy it in total? How long does one Blastshot Maker take running non-stop?</q>
+<a>10 per shot, so 100 shots: 5 tonnes of Refined Metal, 10 tonnes of Peat or Fertilizer, 20 tonnes of Petroleum or Biodiesel. 80 s each, so 100 shots = 8,000 s ≈ 13.3 cycles. That is the ideal figure with zero Machinery and materials that never run out, so start well ahead of time.</a>
+<q>How many Lumbs and how many Ovagro Nodes does one Peat Burner at full load need?</q>
+<a>600 kg/cycle ÷ 200 kg = 3 Lumbs. Each eats 4 figs per cycle (1300 ÷ 325), and a fully grown node only makes 8 figs per cycle, enough for 2. So the usual ratio is 3 nodes + 6 Lumbs → 2 burners, 960 W.</a>
+<q>Why pair Rhexes with Dartles rather than Hatches?</q>
+<a>A Dartle is exactly 800 kcal. Hunted live it gives double Brine Ice (128 kg/cycle) without overfeeding the Rhex. The Brine Ice feeds Dew Drippers, the Dewdrips feed Dartles, and the loop closes. A Hatch is 3,200 kcal: one overfeeds the Rhex, the extra turns into meat on the floor, and you do not get the double Brine Ice.</a>
+</quiz>

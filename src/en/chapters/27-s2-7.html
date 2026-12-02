@@ -1,0 +1,110 @@
+---
+id: s2-7
+stage: 2
+order: 7
+title: Farming and better food
+short: Farming and food
+summary: Mid-game food has two goals: steady output (1000 kcal per Duplicant per cycle, never interrupted) and high quality (Morale). Learn to work out how many plants each Duplicant needs, then turn your crops into high-quality dishes.
+pre: s2-5
+time: 45 minutes
+---
+<div class="one">First get steady output from Mealwood and Bristle Blossom. Then upgrade them into high-quality dishes, an important source of Morale. Finally, use cold, sterile storage so food never spoils.</div>
+
+<h2>The basic math of farming</h2>
+<ul>
+<li><b>Domesticated</b> crops (planted in a Farm Tile, Planter Box or Hydroponic Farm and looked after) grow at normal speed; <b>wild</b> ones grow at only 1/4 speed. The table below assumes domesticated speed throughout.</li>
+<li>A crop only grows with a <b>suitable temperature</b>, a <b>suitable atmosphere</b> (mostly Oxygen, Polluted Oxygen or Carbon Dioxide, at a pressure that is not too low), the light or darkness it needs, and its irrigation and fertilizer. If any one of these is missing, growth stops (the plant does not die right away).</li>
+<li>Since 2026-03 (U58), domesticated crops <b>no longer use fertilizer while growth is stopped</b>.</li>
+</ul>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Crop</th><th>Yield</th><th>Per plant per cycle</th><th>Plants per Duplicant*</th><th>Needs</th><th>Suitable temperature</th></tr></thead>
+<tbody>
+<tr><td>{{n:BasicSingleHarvestPlant}}</td><td>1 Meal Lice (600 kcal) every 3 cycles</td><td>200 kcal</td><td>5</td><td>10 kg Dirt/cycle</td><td>10–30 °C</td></tr>
+<tr><td>{{n:PrickleFlower}}</td><td>1 berry (1600 kcal) every 6 cycles</td><td>267 kcal</td><td>3.75</td><td>20 kg Water/cycle; light ≥ 200 lux</td><td>5–30 °C</td></tr>
+<tr><td>{{n:MushroomPlant}}</td><td>1 Mushroom (2400 kcal) every 7.5 cycles</td><td>320 kcal</td><td>3.1</td><td>4 kg Slime/cycle; only in Carbon Dioxide; needs darkness</td><td>5–35 °C</td></tr>
+<tr><td>{{n:SwampHarvestPlant}} (Spaced Out!)</td><td>1 (1840 kcal) every 6.6 cycles</td><td>279 kcal</td><td>3.6</td><td>40 kg Polluted Water/cycle; needs darkness</td><td>10–30 °C</td></tr>
+<tr><td>{{n:ColdWheat}}</td><td>18 grains every 18 cycles</td><td>1 grain (about 400 kcal as Frost Bun)</td><td>—</td><td>20 kg Water + 5 kg Dirt/cycle</td><td>−55–5 °C</td></tr>
+<tr><td>{{n:SpiceVine}}</td><td>4 peppernuts every 8 cycles</td><td>0.5 peppernut</td><td>—</td><td>35 kg Polluted Water + 1 kg Phosphorite/cycle</td><td>35–85 °C</td></tr>
+<tr><td>{{n:SeaLettuce}}</td><td>12 Lettuce (400 kcal each) every 12 cycles</td><td>400 kcal</td><td>2.5</td><td>20 kg Salt Water/cycle; must be submerged in Water, Salt Water or Brine</td><td>22–65 °C</td></tr>
+<tr><td>{{n:BeanPlant}}</td><td>12 beans every 21 cycles</td><td>0.57 bean</td><td>—</td><td>20 kg Ethanol + 5 kg Dirt/cycle; in Carbon Dioxide</td><td>−25–0 °C</td></tr>
+</tbody>
+</table></div>
+<p style="font-size:13px;color:var(--ink3)">* 1000 kcal per Duplicant per cycle, eaten raw. Cooking usually raises the calories (see below). The numbers in this table come from the game's crop data.</p>
+
+<h2>Farm buildings</h2>
+<ul>
+<li>{{b:FarmTile}}: one plant per tile, with fertilizer and water delivered by hand.</li>
+<li>{{b:HydroponicFarm}}: <b>a liquid pipe feeds it directly for irrigation</b>, so it suits crops that need Water or Polluted Water (Bristle Blossom, Thimble Reed, Bog Bucket).</li>
+<li>{{b:FarmStation}}: in a Greenhouse room, a Duplicant with a Farming skill turns fertilizer into Micronutrient Fertilizer, which makes crops grow faster when applied.</li>
+<li>{{b:FertilizerMaker}} and {{b:Compost}}: make fertilizer, and turn rot into Dirt.</li>
+<li>Since 2026-11 (U60), the build menu has a new Farming category. Most farming buildings moved there from the Food category.</li>
+</ul>
+<bp title="Bristle Blossom hydroponic farm (side view)" caption="① A row of Hydroponic Farm tiles with the crops planted on top ② A liquid pipe runs through the bottom of the Hydroponic Farm tiles and irrigates them automatically ③ Lamps above keep the light at 200 lux or more (Bristle Blossom needs light) ④ Keep the whole farm at about 20 °C and away from the industrial area.">
+grid:
+###############
+#.............#
+#.............#
+#.............#
+#FFFFFFFFFFFFF#
+###############
+box 1 2 1 2 Crop k
+box 3 2 1 2 Crop k
+box 5 2 1 2 Crop k
+box 7 2 1 2 Crop k
+box 9 2 1 2 Crop k
+box 11 2 1 2 Crop k
+box 13 2 1 2 Crop k
+box 4 1 1 1 Light p
+box 10 1 1 1 Light p
+pipe liquid 0,4.6 14,4.6
+mark 1 4 1
+mark 7 5 2
+mark 4 1 3
+</bp>
+
+<h2>Cook your crops: more food and more Morale</h2>
+<p>The same ingredients often give more calories and higher quality once cooked. Quality (−1 to 6) directly affects Duplicant Morale ([[s2-9]]). The mid-game upgrade path:</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Dish</th><th>How to make it</th><th>kcal</th><th>Quality</th></tr></thead>
+<tbody>
+<tr><td>{{n:MushBar}}</td><td>{{b:MicrobeMusher}}: 75 kg Dirt + 75 kg Water</td><td>800</td><td>−1 (emergency only)</td></tr>
+<tr><td>Liceloaf</td><td>Microbe Musher: 2 Meal Lice + 50 kg Water</td><td>1700</td><td>0</td></tr>
+<tr><td>Gristle Berry</td><td>{{b:CookingStation}}: 1 Bristle Berry</td><td>2000</td><td>1</td></tr>
+<tr><td>Fried Mushroom</td><td>Electric Grill: 1 Mushroom</td><td>2800</td><td>1</td></tr>
+<tr><td>Barbeque</td><td>Electric Grill: 2 Meat</td><td>4000</td><td>3</td></tr>
+<tr><td>Pepper Bread</td><td>{{b:GourmetCookingStation}}: 10 Sleet Wheat Grain + 1 Pincha Peppernut</td><td>4000</td><td>5</td></tr>
+<tr><td>Frost Burger</td><td>Gas Range: Frost Bun + Lettuce + Barbeque</td><td>6000</td><td><b>6</b></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The Gas Range burns Natural Gas (0.1 kg/s) and gives off Carbon Dioxide.</li>
+<li>The {{b:SpiceGrinder}} adds spices to dishes for extra effects (such as less Stress or more Strength).</li>
+<li>Since 2026-06 (U59), the cooking skills have a third level, Fine Dining. The old Grilling II was renamed Enhanced Seasoning. Advanced cooking buildings such as the Gas Range need this level.</li>
+<li>The {{b:KitchenTools}} added in 2026-11 (U60) make kitchen equipment 15% faster ([[s2-4]]).</li>
+</ul>
+
+<h2>How to keep food from spoiling</h2>
+<ul>
+<li>{{b:Refrigerator}}: cools to 1 °C and greatly slows spoiling. It uses 120 W and holds 100 kg.</li>
+<li><b>Deep Freeze + sterile</b>: if the food (or the gas around it) is below −18 °C and sits in a Sterile Atmosphere (no Oxygen or Polluted Oxygen: for example Carbon Dioxide, Chlorine or vacuum), the food <b>does not spoil at all</b>.</li>
+<li>The easiest mid-game setup: put a {{b:RationBox}} or a storage bin in the Carbon Dioxide pit at the bottom of your base. Carbon Dioxide is already a Sterile Atmosphere, so you only need to find a way to make the spot colder.</li>
+<li>Freshly cooked dishes drop on the floor at 95 °C. Get them into cold storage quickly.</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Bristle Blossom in the dark, or Dusk Cap in the light</b>: one needs light and the other needs darkness. Swap them and neither grows.</li>
+<li><b>Farm next to the industrial area</b>: above 30 °C, all Mealwood and Bristle Blossom stop growing.</li>
+<li><b>Sleet Wheat Grain left lying in Oxygen</b>: after ripe grain drops, it rots in Oxygen if nobody collects it in time.</li>
+<li><b>Looking only at yield per plant and ignoring water</b>: one Thimble Reed takes 160 kg of Polluted Water per cycle, so 10 plants need 1.6 tonnes.</li>
+</ul>
+</div>
+
+<quiz>
+<q>10 standard Duplicants live only on raw food from domesticated Bristle Blossom. What is the minimum number of plants? How much water per cycle?</q>
+<a>10 × 1000 ÷ 267 ≈ 37.5, so at least 38 plants; water is 38 × 20 = 760 kg/cycle. If you cook the berries into Gristle Berry (1 berry → 2000 kcal, about 333 kcal per plant per cycle), 10000 ÷ 333 ≈ 30 plants. That is about 8 fewer, and quality rises from 0 to 1. This is why you should cook your crops.</a>
+<q>Why is a Carbon Dioxide pit a good food store?</q>
+<a>Carbon Dioxide is a Sterile Atmosphere, so food in it does not spoil because of the atmosphere. If you also cool the spot below −18 °C (Deep Freeze), the food never spoils, with no Refrigerator and no power.</a>
+<q>Which production lines does a Frost Burger need? List them.</q>
+<a>Frost Bun (grain from Sleet Wheat) + Lettuce (from Waterweed) + Barbeque (Meat from ranching, for example surplus {{n:Hatch}}es you slaughter). You make it at the Gas Range, which needs Natural Gas. It is one of the highest-quality (6) mid-game dishes, and it needs farming, ranching and Natural Gas all running.</a>
+</quiz>

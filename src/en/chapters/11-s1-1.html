@@ -1,0 +1,161 @@
+---
+id: s1-1
+stage: 1
+order: 1
+title: Required physics: heat, specific heat, conductivity, pressure and phase changes
+short: Required physics
+summary: The world of Oxygen Not Included follows only two rules: mass is conserved, and heat is conserved. Master this chapter and you can work out every later "why is it overheating" and "why is no gas coming out" by yourself.
+pre: s1-0
+time: 40 minutes (worth it)
+---
+<div class="one">In Oxygen Not Included, heat almost never disappears. It only moves from one place to another, and so does mass. Every design is a way of giving heat and mass somewhere to go.</div>
+
+<h2>Heat and temperature are not the same thing</h2>
+<p>Temperature is "how hot it is". Heat is "how much heat is stored in it". The game measures heat in <b>DTU</b> (Duplicant Thermal Units), and usually in thousands of them, <b>kDTU</b>. The number that links the two is <b>specific heat</b> (SHC, Specific Heat Capacity, in DTU/g/°C).</p>
+<p style="text-align:center;font-size:19px"><b>Heat = mass (g) × specific heat × temperature change (°C)</b></p>
+<p>The higher the specific heat, the less the same amount of heat raises the temperature. A few comparisons (all values come from the game's data tables):</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Substance</th><th>Specific heat</th><th>Conductivity</th><th>Where you will use it</th></tr></thead>
+<tbody>
+<tr><td>{{e:Water}}</td><td>4.179</td><td>0.609</td><td>The most common liquid for cooling and storing heat</td></tr>
+<tr><td>{{e:DirtyWater}}</td><td>4.179</td><td>0.58</td><td>Absorbs heat as well as water, but only freezes at −20.6 °C, so it suits low-temperature cooling</td></tr>
+<tr><td>{{e:CrudeOil}}</td><td>1.69</td><td>2</td><td>Only 40% of water's specific heat, so the Oily Biome heats up quickly</td></tr>
+<tr><td>{{e:Petroleum}}</td><td>1.76</td><td>2</td><td>Only boils at 539 °C; common in high-temperature cooling loops</td></tr>
+<tr><td>{{e:SuperCoolant}}</td><td>8.44</td><td>9.46</td><td>The king of endgame coolants, see [[s4-1]]</td></tr>
+<tr><td>{{e:Oxygen}}</td><td>1.005</td><td>0.024</td><td>Gases have low specific heat and very poor conductivity; almost useless for moving heat</td></tr>
+<tr><td>{{e:Hydrogen}}</td><td>2.4</td><td>0.168</td><td>One of the best conductors among gases; used as a cooling gas in space</td></tr>
+<tr><td>{{e:Copper}}</td><td>0.385</td><td>60</td><td>Good conductivity, low specific heat: heats up fast and passes heat on fast</td></tr>
+<tr><td>{{e:Steel}}</td><td>0.49</td><td>54</td><td>Overheat temperature +200 °C; the standard material for hot machines</td></tr>
+<tr><td>{{e:IgneousRock}}</td><td>1.0</td><td>2</td><td>First choice for ordinary insulated tiles (cheap, high specific heat)</td></tr>
+<tr><td>{{e:Ceramic}}</td><td>0.84</td><td>0.62</td><td>A better insulated tile material, fired in a {{b:Kiln}}</td></tr>
+<tr><td>{{e:Katairite}}</td><td>4.0</td><td>0.00001</td><td>A perfect natural insulator; digging it needs an advanced digging skill</td></tr>
+</tbody>
+</table></div>
+
+<h3>Work it out: why is oxygen from an Electrolyzer so hot?</h3>
+<p>An {{b:Electrolyzer}} makes 888 g of Oxygen per second at 70 °C or hotter. If your base is at 25 °C, the heat this oxygen brings in every second is:</p>
+<p>888 g × 1.005 × (70 − 25) ≈ <b>40,200 DTU/s = 40 kDTU/s</b>.</p>
+<p>That sounds like a lot, but oxygen has low specific heat and poor conductivity, so the heat spreads slowly and evenly through the whole base. The Electrolyzer itself adds another 1.25 kDTU/s while running. For comparison, one {{b:LiquidConditioner}} (the main mid-game cooler) at full load takes 10 kg × 4.179 × 14 °C ≈ <b>585 kDTU/s</b> out of water. So the heat from electrolysis is not a big problem in the mid game. Petroleum and metal refining are the big ones.</p>
+
+<calc type="heat"></calc>
+
+<h2>Conduction: where heat goes and how fast</h2>
+<ul>
+<li>Heat only passes between tiles that are <b>directly above, below, left or right</b> of each other. It <b>does not pass diagonally</b>.</li>
+<li>The speed of heat transfer between two things uses the <b>lower of their two conductivities</b> (pipes and buildings are exceptions). So when a tile of oxygen touches a piece of copper, the speed is held back by oxygen's 0.024.</li>
+<li><b>Vacuum does not conduct heat</b>. It is the best insulation in the game, see [[s4-4]].</li>
+<li>A building exchanges heat with its surroundings on every tile it covers, but most buildings do so very slowly. The heat a machine generates mostly goes straight into the tiles it occupies.</li>
+</ul>
+<bp title="Heat only moves up, down, left and right" caption="The magma in the middle tile only heats the four tiles beside it (arrows). The four diagonal tiles have to wait until those neighbors warm up.">
+grid:
+.....
+.....
+..m..
+.....
+.....
+flow 2,2 2,0.6
+flow 2,2 2,3.4
+flow 2,2 0.6,2
+flow 2,2 3.4,2
+text 0.15 0.75 No diagonal transfer small
+</bp>
+
+<h3>Why insulated tiles work so well</h3>
+<p>An {{b:InsulationTile}} cuts the conductivity of its material to (2/255)² ≈ 0.006% of the original (the game shows "reduced to 1/100", but it is really lower). Igneous Rock has a conductivity of 2; as an insulated tile only about 0.000123 is left. So:</p>
+<ul>
+<li>For insulated tiles <b>choose materials with high specific heat and low conductivity</b>: {{e:IgneousRock}} (cheap) → {{e:Ceramic}} (better) → {{e:SuperInsulator}} (endgame, almost perfect).</li>
+<li>With an ordinary {{b:Tile}} made of Granite or similar, heat seeps through day after day. Always use insulated tiles for the outer walls in the Oily Biome and magma areas.</li>
+</ul>
+<bp title="Same heat source, two kinds of wall" caption="On the left is an ordinary tile wall: heat seeps into the next room bit by bit. On the right is an insulated tile wall: the next room is barely affected.">
+grid:
+#########IIIIIIIIII
+#mmmm#...ImmmmI...I
+#mmmm#...ImmmmI...I
+#mmmm#...ImmmmI...I
+#########IIIIIIIIII
+text 1 1.0 Heat source small
+text 6 1.0 Warms slowly small
+text 10 1.0 Heat source small
+text 15 1.0 Barely warms small
+</bp>
+<p class="tip">The vertical insulated tile in the middle of the diagram only separates the two examples. When you build this for real, <b>all four walls, the floor and the ceiling</b> of the hot room must be insulated tiles, and pipes that pass through the walls must be insulated pipes.</p>
+
+<h2>Pressure: one tile holds only one thing</h2>
+<ul>
+<li>The main layer of each tile can only hold <b>one</b> substance: one gas, one liquid, one solid, or vacuum. There is no "mixed gas".</li>
+<li>Gases form layers by molecular weight: light ones rise, heavy ones sink. {{e:Hydrogen}} is at the top, {{e:CarbonDioxide}} at the bottom, {{e:Oxygen}} in between.</li>
+<li>The mass in a tile is its "pressure". Where pressure is too high, Duplicants get Popped Eardrums (which adds Stress).</li>
+<li>Many buildings have a <b>shut-off pressure</b>: once the surrounding pressure reaches it, they stop putting out gas. {{b:Electrolyzer}} 1.8 kg, {{b:GasVent}} 2 kg, {{b:GasVentHighPressure}} 20 kg.</li>
+</ul>
+<bp title="Gas layers in a closed room" caption="The oxygen and hydrogen from an Electrolyzer separate by themselves: hydrogen floats to the top, Carbon Dioxide sinks to the bottom. The self-powered oxygen machine in the next chapter uses exactly this.">
+grid:
+############
+#hhhhhhhhhh#
+#hhhhhhhhhh#
+#oooooooooo#
+#oooooooooo#
+#oooooooooo#
+#oooooooooo#
+#cccccccccc#
+############
+text 7.2 1.8 H2 (lightest) small
+text 7.2 4.3 Oxygen small
+text 6.2 8.0 CO2 (heaviest) small
+</bp>
+
+<h3>Liquids push things away too</h3>
+<p>Liquid is heavier than gas and pushes gas aside. The mass of liquid in one tile also has a limit (about 1000 kg for water; more than that spills upward). When you pour liquid into a room, the gas is squeezed into the remaining space and its pressure rises. This is used in the "liquid lock": a small U-shaped stretch of liquid stops gas from passing, yet Duplicants can walk through it, see [[s1-4]].</p>
+
+<h2>Phase changes: there is no latent heat in this game</h2>
+<p>Every substance turns into another one at a certain temperature. Here are the phase changes you will run into in the mid game:</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Substance</th><th>When cold</th><th>When hot</th><th>How it can hurt you</th></tr></thead>
+<tbody>
+<tr><td>{{e:Water}}</td><td>Freezes at −0.6 °C</td><td>Becomes {{e:Steam}} at 99.4 °C</td><td>Water freezing or boiling inside a pipe breaks the pipe</td></tr>
+<tr><td>{{e:DirtyWater}}</td><td>−20.6 °C</td><td>119.4 °C</td><td>Polluted Water boils into Steam plus a little Dirt</td></tr>
+<tr><td>{{e:CrudeOil}}</td><td>−40.1 °C</td><td>Becomes {{e:Petroleum}} at 399.9 °C</td><td>This is how the petroleum boiler in [[s3-3]] works</td></tr>
+<tr><td>{{e:Petroleum}}</td><td>−57.1 °C</td><td>Becomes {{e:SourGas}} at 538.9 °C</td><td>The upper limit for high-temperature loops</td></tr>
+<tr><td>{{e:Polypropylene}}</td><td>—</td><td>Melts at 159.9 °C</td><td>Don't put plastic things in hot areas</td></tr>
+<tr><td>{{e:Lead}}</td><td>—</td><td>Melts at 327.5 °C</td><td>Lead is only good for wires and automation parts</td></tr>
+</tbody>
+</table></div>
+<p>In real life, boiling water absorbs a lot of heat of vaporization. <b>In Oxygen Not Included it absorbs none</b>. During a phase change the temperature carries straight over and only the substance changes. If the two substances have different specific heats, some heat is created or lost out of nowhere. Experts build heat-creating and heat-deleting devices from this. In the mid game you only need to remember two things:</p>
+<ul>
+<li>If the contents of a pipe change phase, the pipe gets damaged (since the 2026-11 version, a damaged pipe shows the reason).</li>
+<li>To move a liquid safely, keep its temperature well away from both phase-change points.</li>
+</ul>
+
+<h2>Overheating: buildings have a temperature limit too</h2>
+<p>Most machines overheat at 75 °C by default. Past that they start taking damage, and in the end they break and stop. The overheat temperature depends on the <b>construction material</b>:</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Material</th><th>Change in overheat temperature</th></tr></thead>
+<tbody>
+<tr><td>{{e:TempConductorSolid}}, {{e:HardPolypropylene}}</td><td>+900 °C</td></tr>
+<tr><td>{{e:Iridium}}, {{e:Niobium}}</td><td>+500 °C</td></tr>
+<tr><td>{{e:Steel}}, {{e:Ceramic}}, {{e:Diamond}}</td><td>+200 °C</td></tr>
+<tr><td>{{e:Copper}}, {{e:Iron}}, {{e:Gold}}, {{e:Tungsten}}, Gold Amalgam, Basalt</td><td>+50 °C</td></tr>
+<tr><td>{{e:Granite}}, {{e:IgneousRock}}, {{e:Obsidian}}</td><td>+15 °C</td></tr>
+<tr><td>Dirt</td><td>−10 °C</td></tr>
+<tr><td>{{e:Lead}}</td><td>−20 °C</td></tr>
+</tbody>
+</table></div>
+<p>So choosing a material is not decoration; it is an engineering decision. A Liquid Pump in a hot area should be steel or Gold Amalgam; in a cold area anything will do. Take an extra look at the material list when you build.</p>
+
+<h2>Very few things really delete heat</h2>
+<p>As said above, heat only moves around. In the whole game, the ways to make heat truly disappear can be counted on your fingers. Remember them and you know where heat should go in the end:</p>
+<ul>
+<li>{{b:SteamTurbine2}}: turns steam above 125 °C into 95 °C water. Most of the heat it takes out disappears (and it generates power). <b>The workhorse of the mid to late game</b>, see [[s3-1]].</li>
+<li>{{n:ColdBreather}} (a plant): keeps cooling its surroundings.</li>
+<li>{{b:MassiveHeatSink}}: a ruin building found on the map; it eats hydrogen and deletes heat.</li>
+<li>Getting rid of the substance itself: let hot things go into space or be consumed by a machine (many machines output at a fixed temperature).</li>
+</ul>
+<p>Every other "cooling" device ({{b:LiquidConditioner}}, {{b:AirConditioner}}, {{b:IceCooledFan}}) only moves heat from one place to another, and makes extra heat of its own. Wherever you move it, there has to be a way out in the end.</p>
+
+<quiz>
+<q>Heating from 20 °C to 90 °C, which needs more heat: 1 tonne of {{e:Water}} or 1 tonne of {{e:CrudeOil}}? By what factor?</q>
+<a>Heat = mass × specific heat × temperature difference. The mass and the difference are the same, so compare specific heats: water 4.179, Crude Oil 1.69. Water needs about 2.5 times as much heat. Put the other way: with the same heat, Crude Oil heats up 2.5 times as fast. That is one reason the Oily Biome is so hot.</a>
+<q>You run an ordinary copper gas pipe carrying 20 °C Oxygen through a 90 °C room. Will the oxygen heat up quickly? Why?</q>
+<a>Not very quickly. Heat transfer uses the lower of the two conductivities. Oxygen's is only 0.024, far below copper's 60, so the exchange is held back by the oxygen. What really exchanges heat fast is liquid (especially a liquid with good conductivity) in radiant pipes.</a>
+<q>There is an Electrolyzer in a room. It sits idle and puts out no gas, even though people in the room are breathing oxygen. What is the most likely cause?</q>
+<a>The pressure around the Electrolyzer has reached the 1.8 kg shut-off. Common causes: hydrogen is not being pumped away and has filled up the top, or the room is too small. Either use gas pumps to take away the hydrogen and the oxygen separately, or make the room bigger.</a>
+</quiz>

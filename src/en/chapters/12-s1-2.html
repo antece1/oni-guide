@@ -1,0 +1,130 @@
+---
+id: s1-2
+stage: 1
+order: 2
+title: Electrolysis and the SPOM self-powered oxygen machine
+short: Electrolysis and SPOM
+summary: Turn water into oxygen, then burn the hydrogen by-product for power to run the whole machine. This is your first closed "input → process → output" loop.
+pre: s1-1
+time: 1 hour (including building one in your save)
+---
+<div class="one">One Electrolyzer + two Gas Pumps + one Gas Filter + one Hydrogen Generator turn 1 kg/s of water into enough oxygen for 8 people, with almost no outside power.</div>
+
+<h2>Why switch from Algae to electrolysis</h2>
+<ul>
+<li>A {{b:MineralDeoxidizer}} eats 550 g of Algae per second to make 500 g of Oxygen. On most maps the Algae is gone once you have dug it all out. 8 people need 800 g/s of oxygen, so you would burn 880 g of Algae per second, about 528 kg per cycle.</li>
+<li>An {{b:Electrolyzer}} uses <b>water</b>. Water can be recycled (toilets → Water Sieve → water), and later you can tame geysers. It makes 888 g/s of oxygen, 1.8 times as much as the diffuser.</li>
+<li>The by-product, 112 g/s of hydrogen, is fuel: one {{b:HydrogenGenerator}} burns 100 g/s and makes 800 W.</li>
+</ul>
+<card b="Electrolyzer"></card>
+<card b="HydrogenGenerator"></card>
+
+<h2>The principle: separate the two gases first</h2>
+<p>The Electrolyzer releases oxygen and hydrogen together into the room. If you do nothing, it stops as soon as the room reaches 1.8 kg of pressure. So the core problem is to <b>pump the two gases away and separate them</b>:</p>
+<ol>
+<li>Enclose the Electrolyzer in a small sealed room with two {{b:GasPump}}s (500 g/s each, so two just keep up with the 1 kg/s of gas).</li>
+<li>Join both pump outputs into one gas pipe that enters a {{b:GasFilter}} set to "Hydrogen".</li>
+<li>The filtered hydrogen goes to the Hydrogen Generator. The rest (oxygen) goes to {{b:GasVent}}s in the base.</li>
+</ol>
+<p>You can also use "hydrogen floats up": put the hydrogen pump high in the room and skip the filter (the Wiki calls this a SPOM with an environmental gas filter). That uses less power but needs pressure sensors to keep it balanced, and you have to clear out the mixed gas at start-up. <b>Build your first one with a filter</b>; it is stable.</p>
+
+<bp h="8" title="Basic SPOM (side view)" caption="① Electrolyzer ② two Gas Pumps ③ Gas Filter (set to Hydrogen) ④ Hydrogen Generator. Water enters the Electrolyzer from below. The outputs of both pumps join into one pipe that enters the filter; hydrogen goes down into the generator and oxygen goes right to the base. Ordinary tiles are fine for the room, but insulate it if it is next to living areas.">
+grid:
+#########..............
+#hhhhhhh#..............
+#hhhhhhh#..............
+#ooooooo#..............
+#ooooooo#..............
+#ooooooo#..............
+#######################
+box 1 4 2 2 Electro-\nlyzer
+box 3 4 2 2 Gas\nPump
+box 5 4 2 2 Gas\nPump
+box 10 1 3 1 Gas Filter
+box 14 3 4 3 Hydrogen\nGenerator p
+pipe liquid 2,7 2,5
+pipe gas 4,4 4,0.4 9,0.4 9,1 10,1
+pipe gas 6,4 6,0.4
+pipe gas 11,1 11,2 15,2 15,3
+pipe gas 12,1 22,1
+text 19.2 0.8 Oxygen → base small
+text 1.2 1.5 Hydrogen floats on top small
+text 1.2 3.4 Oxygen small
+text 2.5 7.6 Water in 1 kg/s small
+mark 1 4 1
+mark 3 4 2
+mark 10 1 3
+mark 14 3 4
+</bp>
+
+<h2>Work it out: can it really power itself?</h2>
+<table class="num">
+<thead><tr><th>Item</th><th>Number</th></tr></thead>
+<tbody>
+<tr><td>Electrolyzer power use</td><td>120 W</td></tr>
+<tr><td>2 Gas Pumps (240 W each, pumping 1 kg/s at full load)</td><td>480 W</td></tr>
+<tr><td>Gas Filter</td><td>120 W</td></tr>
+<tr><td><b>Total use</b></td><td><b>720 W</b></td></tr>
+<tr><td>Hydrogen Generator (burning 100 g/s of hydrogen)</td><td>+800 W</td></tr>
+<tr><td><b>Net surplus</b></td><td><b>+80 W</b></td></tr>
+<tr><td>Leftover hydrogen</td><td>112 − 100 = 12 g/s</td></tr>
+<tr><td>Duplicants supported</td><td>888 ÷ 100 ≈ 8 (theoretical limit)</td></tr>
+</tbody>
+</table>
+<p>Two things to watch:</p>
+<ul>
+<li><b>The leftover 12 g/s of hydrogen needs somewhere to go</b>. After the hydrogen pipe passes the generator's input, continue it to a {{b:GasVent}} in a sealed "hydrogen storage room" (or connect a second generator). Otherwise hydrogen builds up, the pipe clogs, the filter clogs with it, and the whole machine stops. The rules for "who gets served first" in a pipe are in [[s2-2]].</li>
+<li><b>The generator burns hydrogen whether or not anyone is using the power</b>. So people usually add a {{b:BatterySmart}} that stops the generator when the battery is full. But once the generator stops, hydrogen piles up. The simplest way: leave the generator on all the time and send the extra power to the base. Once you know automation ([[s2-3]]), build the "run the generator only when the hydrogen storage is full" control.</li>
+</ul>
+
+<calc type="spom"></calc>
+
+<h2>Build one in the game</h2>
+<ol class="steps">
+<li><b>Research and skills:</b> {{n:ImprovedOxygen}} (Electrolyzer), {{n:GasPiping}} (Gas Pump, Gas Vent), {{n:AdvancedFiltration}} (Gas Filter), {{n:AdvancedPowerRegulation}} (Hydrogen Generator). (The Electrical Engineering skill is not required to build the generator. It is used to give generators a Tune-Up for extra output and to make Microchips; you only need it later, to build Steam Turbines and Heavi-Watt Conductive Wire.)</li>
+<li><b>Location:</b> near a water source and not far from the living area (the shorter the oxygen pipe the better). The room is about 7 wide × 5 tall inside, with a flat floor.</li>
+<li><b>Materials:</b> for the Electrolyzer, Gas Pumps and generator, prefer <b>Gold Amalgam</b> (overheat temperature +50 °C, so it only overheats at 125 °C). Oxygen leaves the Electrolyzer at 70 °C and the room slowly heats up; ordinary Copper Ore ones overheat at 75 °C.</li>
+<li><b>Water:</b> one liquid pipe from the storage pool to the Electrolyzer. A liquid pipe carries 10 kg per second, enough to feed 10 Electrolyzers. Use a {{b:LiquidPump}}, and you can add a {{b:LiquidLogicValve}} to the intake pipe for easier control later.</li>
+<li><b>Gas:</b> join both Gas Pump outputs into one gas pipe → filter (select it and choose "Hydrogen" in the panel on the right). Hydrogen comes out of the middle port, other gases out of the end port.</li>
+<li><b>Oxygen:</b> run the oxygen pipe to the base and branch off several {{b:GasVent}}s along the way to spread the oxygen evenly. A vent stops by itself at 2 kg of surrounding pressure, so you don't need to worry about over-filling.</li>
+<li><b>Start-up:</b> kick-start it with a battery or another generator. Once the Electrolyzer begins to put out gas, the pumps and the generator come online one after another. For the first minute or two there will be mixed gas in the pipes; that is normal.</li>
+</ol>
+
+<h2>Heat: the SPOM's chronic illness</h2>
+<p>Oxygen comes out at 70 °C or hotter, and the Hydrogen Generator adds 4 kDTU of heat every second. If you ignore it, the whole machine and the base will heat up after a few dozen cycles. Three mid-game methods, from simple to hard:</p>
+<ul>
+<li><b>Run the oxygen pipe through somewhere cold before it enters the base</b>: for example, use ordinary pipe instead of {{b:InsulatedGasConduit}} through an icy area or a pool of cold water. Gas conducts poorly, so the effect is limited, but it will do for a while.</li>
+<li><b>Plant {{n:ColdBreather}}s</b>: a few in or next to the SPOM room cool it continuously (details in [[s2-5]]).</li>
+<li><b>Active cooling</b>: once you have {{b:LiquidConditioner}}s and {{b:SteamTurbine2}}s, connect a cooling loop. This is the final solution ([[s3-1]]).</li>
+</ul>
+
+<h2>Other ways to make oxygen, and when to use them</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Building</th><th>Input → output</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>{{b:MineralDeoxidizer}}</td><td>550 g/s Algae → 500 g/s Oxygen, 120 W</td><td>Getting through the start</td></tr>
+<tr><td>{{b:AlgaeHabitat}}</td><td>30 g/s Algae + 300 g/s Water → 40 g/s Oxygen (44 with light), also consumes a little Carbon Dioxide</td><td>A small top-up that needs no power</td></tr>
+<tr><td>{{b:RustDeoxidizer}}</td><td>750 g/s Rust + 250 g/s Salt → 570 g/s Oxygen + 30 g/s Chlorine Gas + 400 g/s Iron Ore, 60 W</td><td>Near a Rust Biome; the chlorine has to be dealt with</td></tr>
+<tr><td>{{b:SublimationStation}} (Spaced Out!)</td><td>1000 g/s Polluted Dirt → 660 g/s Polluted Oxygen, 60 W</td><td>When you have too much Polluted Dirt</td></tr>
+<tr><td>{{b:AirFilter}}</td><td>100 g/s Polluted Oxygen + 133 g/s Sand → 90 g/s Oxygen</td><td>Cleaning up Polluted Oxygen, not a main source</td></tr>
+<tr><td>{{b:Electrolyzer}}</td><td>1 kg/s Water → 888 g/s Oxygen + 112 g/s Hydrogen, 120 W</td><td><b>The main source from the mid game on</b></td></tr>
+</tbody>
+</table></div>
+
+<div class="warn">
+<ul>
+<li><b>Only one pump</b>: one pump at 500 g/s cannot keep up with 1 kg/s of gas, so the Electrolyzer keeps stopping on pressure.</li>
+<li><b>No overflow for the hydrogen</b>: the battery fills up and the generator stops, hydrogen clogs the filter, and the oxygen stops too. This is the number one reason SPOMs shut down.</li>
+<li><b>The filter is set the wrong way round</b>: it filters out oxygen and sends it to the generator. A generator fed the wrong gas gets damaged. When you finish building, open the Ventilation Overlay (<kbd>F7</kbd>) and check what is flowing in the pipes.</li>
+<li><b>Feeding the Electrolyzer Polluted Water or Salt Water</b>: it only takes clean Water. Run Polluted Water through a {{b:WaterPurifier}} first, and Salt Water through a {{b:Desalinator}}.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Your base has 14 standard Duplicants and will rely on SPOMs for all its oxygen. Allowing one SPOM per 7 people for a margin, how many Electrolyzers do you need, and how much water per cycle?</q>
+<a>2 Electrolyzers (888 g/s each, 1776 g/s for two; 14 people need 1400 g/s, leaving a 27% margin). Water: 2 kg/s × 600 = 1200 kg/cycle. That is the figure at full load; in practice the Electrolyzers stop when the base is full of oxygen, so you use a bit less.</a>
+<q>Two Electrolyzers share one big room with 4 Gas Pumps and 2 Hydrogen Generators. Estimate the total power use and output (ignore the filter).</q>
+<a>Use: 2 × 120 + 4 × 240 = 1200 W. Hydrogen is 224 g/s; the 2 generators burn 100 g/s each and make 1600 W. The net surplus is about 400 W, with 24 g/s of hydrogen left to overflow.</a>
+<q>Why should the hydrogen pipe reach the generator input first and the overflow vent second, not the other way round?</q>
+<a>Packets in a pipe go first into the first building they meet that can still accept them. With the generator first, hydrogen fills the generator and only the rest goes to overflow. The other way round, all the hydrogen is dumped into the storage room and the generator starves. (The more exact "bridge priority" rules are in [[s2-2]].)</a>
+</quiz>

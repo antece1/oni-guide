@@ -1,6 +1,8 @@
 /* 导航、深浅色、搜索、学习进度、表格筛选。不连外部服务。 */
 (function () {
   var REL = document.body.getAttribute('data-rel') || '';
+  var EN = document.documentElement.lang === 'en';
+  function L(zh, en) { return EN ? en : zh; }
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
   }
@@ -32,7 +34,7 @@
     if (ticks.length) {
       var n = 0; ticks.forEach(function (t) { if (done[t.dataset.id]) n++; });
       var bar = document.querySelector('.progress i'); if (bar) bar.style.width = (100 * n / ticks.length).toFixed(1) + '%';
-      var txt = document.querySelector('.progress-txt'); if (txt) txt.textContent = '已学会 ' + n + ' / ' + ticks.length + ' 章';
+      var txt = document.querySelector('.progress-txt'); if (txt) txt.textContent = L('已学会 ' + n + ' / ' + ticks.length + ' 章', n + ' / ' + ticks.length + ' chapters learned');
     }
   }
   document.querySelectorAll('input.done').forEach(function (cb) {
@@ -82,7 +84,7 @@
   var idx = null, sel = -1;
   function load(cb) {
     if (idx) return cb();
-    fetch(REL + 'assets/search.json').then(function (r) { return r.json(); }).then(function (j) { idx = j; cb(); }).catch(function () { res.innerHTML = '<a>搜索索引读不到（本地直接双击打开时会这样，用 GitHub 网页版或本地服务器打开）</a>'; res.classList.add('on'); });
+    fetch(REL + 'search.json').then(function (r) { return r.json(); }).then(function (j) { idx = j; cb(); }).catch(function () { res.innerHTML = L('<a>搜索索引读不到（本地直接双击打开时会这样，用 GitHub 网页版或本地服务器打开）</a>', '<a>The search index could not be loaded. Opening the file directly does this; use the website or a local server.</a>'); res.classList.add('on'); });
   }
   function escH(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hl(s, q) { var i = s.toLowerCase().indexOf(q); if (i < 0) return escH(s); return escH(s.slice(0, i)) + '<mark>' + escH(s.slice(i, i + q.length)) + '</mark>' + escH(s.slice(i + q.length)); }
@@ -102,7 +104,7 @@
       });
       out.sort(function (a, b) { return b[0] - a[0]; });
       sel = -1;
-      res.innerHTML = out.slice(0, 14).map(function (o) { return '<a href="' + REL + o[1].u + '">' + hl(o[1].t, q) + (o[2] ? '<small>' + hl(o[2], q) + '</small>' : '') + '</a>'; }).join('') || '<a>没找到。试试英文名或更短的词。</a>';
+      res.innerHTML = out.slice(0, 14).map(function (o) { return '<a href="' + REL + o[1].u + '">' + hl(o[1].t, q) + (o[2] ? '<small>' + hl(o[2], q) + '</small>' : '') + '</a>'; }).join('') || L('<a>没找到。试试英文名或更短的词。</a>', '<a>Nothing found. Try a shorter word.</a>');
       res.classList.add('on');
     });
   }

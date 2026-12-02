@@ -336,3 +336,17 @@ table.data thead th { position: sticky; top: 54px; z-index: 2; }
   .wrap { display: block; }
   details.qz { break-inside: avoid; }
 }
+
+/* 语言切换 + 英文界面的固定小标题 */
+.lang-btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; height: 34px; padding: 0 10px; font-size: 14px; display: inline-flex; align-items: center; white-space: nowrap; }
+.lang-btn:hover { border-color: var(--acc); text-decoration: none; }
+html[lang="en"] .one::before { content: "In one line"; letter-spacing: .5px; }
+html[lang="en"] .tip::before { content: "Tip"; }
+html[lang="en"] .warn::before { content: "Common mistakes"; }
+html[lang="en"] .new::before { content: "Changed in 2025–2026 (older guides are often wrong here)"; }
+html[lang="en"] .why::before { content: "Why"; }
+html[lang="en"] details.qz summary::after { content: "Show answer"; }
+html[lang="en"] details.qz[open] summary::after { content: "Hide"; }
+html[lang="en"] .road-stage .tick.on::after { content: "✓ Learned"; }
+html[lang="en"] .card th { white-space: normal; width: 92px; }
+@media (max-width: 820px) { .chapter > table { display: block; overflow-x: auto; } }

@@ -1,0 +1,119 @@
+---
+id: s1-3
+stage: 1
+order: 3
+title: The complete Atmo Suit setup: forge, docks, checkpoint
+short: Atmo Suit setup
+summary: The Atmo Suit is a Duplicant's pass into hot, airless and toxic areas. Learn to make suits, build a suit station and supply oxygen to it. Only then can you go down into the Oily Biome.
+pre: s1-2
+time: 40 minutes
+---
+<div class="one">A working suit system = an Exosuit Forge to make suits + a row of Atmo Suit Docks (with an oxygen pipe and power) + an Atmo Suit Checkpoint that marks "a suit is required from here on".</div>
+
+<h2>Why you must wear one</h2>
+<ul>
+<li><b>Scalding</b>: an ordinary Duplicant loses health when touching liquid or gas hotter than about 72 °C. Crude Oil and Natural Gas in the Oily Biome are often above 90 °C. The Atmo Suit raises the scalding threshold to about 1072 °C.</li>
+<li><b>No oxygen</b>: the Oily Biome is mostly Carbon Dioxide and Natural Gas. The Atmo Suit carries a 75 kg oxygen tank, which lasts 750 seconds (1.25 cycles) at 100 g/s.</li>
+<li><b>Sporechids</b>: {{n:EvilFlower}}s, common in the Oily Biome, spread Zombie Spores. In an Atmo Suit you don't breathe in germs from the surroundings directly.</li>
+<li><b>Bonus</b>: wearing one gives Excavation +10 and immunity to a pile of small troubles: Soggy Feet, Sopping Wet, Eye Irritation, Popped Eardrums, discomfort from cold and heat, and more.</li>
+<li><b>Cost</b>: Athletics −6 (slower walking). The Exosuit Training skill removes this penalty.</li>
+</ul>
+
+<h2>The three pieces</h2>
+<card b="SuitFabricator"></card>
+<card b="SuitLocker"></card>
+<card b="SuitMarker"></card>
+
+<h3>What one Atmo Suit takes</h3>
+<ul>
+<li><b>300 kg of refined metal</b>: {{e:Copper}}, {{e:Iron}}, {{e:Aluminum}}, or the DLC metals {{e:Cobalt}} (Spaced Out!), {{e:Nickel}} (Prehistoric Planet Pack) and {{e:Zinc}} (Aquatic Planet Pack). Refined metal comes from a {{b:MetalRefinery}}; early on you can get part of it by crushing ore in a {{b:RockCrusher}}.</li>
+<li><b>2 units of fiber</b>: {{n:BasicFabric}} (grow {{n:BasicFabricPlant}}, irrigated with Polluted Water) or {{n:FeatherFabric}} (sheared from the {{n:Raptor}} of the Prehistoric Planet Pack).</li>
+<li>The forge needs an operator, 40 seconds per suit.</li>
+</ul>
+<div class="tip"><p>Thimble Reed is where many players get stuck. Plant 4–6 Thimble Reeds at the same time as you start building the forge, irrigate them with {{b:FarmTile}}s + Polluted Water, and save up 10 units of fiber before making suits in bulk.</p></div>
+
+<h3>Durability</h3>
+<p>In Spaced Out!, Atmo Suits wear out by default: they lose 10% durability per cycle while worn. At 0 the suit becomes a Worn Atmo Suit, and after it is taken off it must go back to the forge to be repaired with <b>1 unit of fiber</b>. In the base game suits don't wear out by default (you can change this when you create a world). So fiber is not a one-time need but a continuous cost. Keep the reed farm going.</p>
+
+<h2>How to lay out a suit station</h2>
+<p>There are only two rules: <b>a dock must be right next to the checkpoint</b> (or right next to another dock that is already next to the checkpoint), and <b>the side the checkpoint's arrow points to is the "suit required" area</b>, with the docks on the opposite side of the arrow.</p>
+<bp title="A typical suit station (side view)" caption="① Three docks side by side ② Checkpoint, arrow pointing right (the dangerous area that needs suits is on the right) ③ Mechanized Airlock, which keeps the gases of the dangerous area out. The oxygen pipe (pure oxygen only) feeds each dock from above, and the wire runs under the floor. Duplicants walking from left to right put on a suit at the checkpoint, and hang it back in a dock when they return.">
+grid:
+#################
+#.........#aaaaa#
+#..........aaaaa#
+#..........aaaaa#
+#################
+box 4 1 1 3 Dock t
+box 5 1 1 3 Dock t
+box 6 1 1 3 Dock t
+box 7 1 1 3 Chk\n→ s
+box 10 2 1 2 Air-\nlock d
+pipe gas 0,0 6,0
+pipe gas 4,0 4,1
+pipe gas 5,0 5,1
+pipe gas 6,0 6,1
+pipe power 0,4 6,4
+text 0.3 2.6 ← Base (no suit) small
+text 11.2 2.6 Danger zone → small
+mark 4 3 1
+mark 7 3 2
+mark 10 1 3
+</bp>
+
+<h3>Supplying oxygen to the docks</h3>
+<ul>
+<li>Each dock stores 200 kg of oxygen. Charging a suit uses 120 W, at up to 1 kg/s. At 100 g/s per Duplicant and 1 kg/s charging, one suited Duplicant averages only about 12 W.</li>
+<li><b>Connect pure oxygen only</b>. Other gases mixed into the pipe will damage the docks. The safest way is a branch from the SPOM's oxygen pipe (after the filter).</li>
+<li>Number of docks = number of people who regularly work outside + 1. With too few, people coming back have no empty dock to hang their suit in.</li>
+</ul>
+
+<h3>Two settings on the checkpoint</h3>
+<ul>
+<li><b>Clearance</b>: the default is "Clearance: Always". If there is no empty dock on the way back, the Duplicant drops the suit on the floor and walks in anyway. Switching to "Clearance: Vacancy" makes sure suits are not left lying around, but it may trap people outside.</li>
+<li><b>Automation input</b>: a green signal = suits required, red = not required. Combined with a {{b:LogicTemperatureSensor}} or {{b:LogicElementSensorGas}}, you can make it "no suit needed when it is safe outside". You can ignore this in the mid game.</li>
+</ul>
+
+<h2>What a suit brings back with it</h2>
+<p>The Carbon Dioxide a Duplicant exhales in the suit, the Polluted Water from peeing and the Natural Gas from flatulence are all stored in the suit and <b>released at the checkpoint tile when the suit is taken off</b>. So:</p>
+<ul>
+<li>There will be a small cloud of Carbon Dioxide near the checkpoint. Make a small pit at the bottom, or just accept it and let it sink slowly.</li>
+<li>Don't build the checkpoint right against a liquid lock or a vacuum area: the released liquid or gas will ruin the lock or break the vacuum (for liquid locks see [[s1-4]]).</li>
+</ul>
+
+<h2>The other three kinds of suit</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Equipment</th><th>How to make it</th><th>Features</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td>{{n:Oxygen_Mask}}</td><td>{{b:CraftingTable}}: 50 kg metal ore</td><td>20 kg oxygen, Athletics −2, <b>no scald protection</b></td><td>Early trips to places without oxygen that are not hot</td></tr>
+<tr><td>{{n:Atmo_Suit}}</td><td>Forge: 300 kg refined metal + 2 fiber</td><td>75 kg oxygen, scald protection, Excavation +10</td><td>The mid-game standard</td></tr>
+<tr><td>{{n:Jet_Suit}}</td><td>Forge: 200 kg {{e:Steel}} + 2 fiber; filled with any combustible liquid at a {{b:JetSuitLocker}}</td><td>Can fly, very fast</td><td>Late-game travel on big maps, see [[s3-2]]</td></tr>
+<tr><td>{{n:Lead_Suit}} (Spaced Out!)</td><td>Forge: 200 kg {{e:Lead}} + 10 units of Glassy material</td><td>Radiation resistance +66%, 40 kg oxygen</td><td>Radioactive areas and nuclear reactors, see [[s3-8]]</td></tr>
+</tbody>
+</table></div>
+
+<div class="new">
+<ul>
+<li>2025-11 (U57): a major rework of the <b>Jet Suit</b>: much faster, uses more fuel; making one needs fiber; petroleum is no longer an ingredient, but the suit must be fueled in a Jet Suit Dock before first use; any combustible liquid works as fuel.</li>
+<li>2026-11 (U60): Lead Suits can use any "Glassy" material (U59 first merged the "Transparent" and "Glass" categories into "Glassy"): {{e:Glass}}, {{e:Diamond}}, Amber and {{e:Pearl}} all work.</li>
+<li>2026-11 (U60): docks got a "Copy Settings" button; the Skills screen got a "Suit Wearing" category.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>A dock without power or oxygen</b>: the suit hangs there without charging, the next person goes out in an empty suit, and cannot breathe outside.</li>
+<li><b>The checkpoint faces the wrong way</b>: suits are required inside the base and not outside. Press <kbd>O</kbd> to rotate before building and check the arrow.</li>
+<li><b>Reed supply runs out</b>: with durability on, suits wear out one by one, and without fiber they can't be repaired.</li>
+<li><b>Thinking an Atmo Suit protects from everything</b>: it does not stop radiation (you need a Lead Suit), and it does not let anyone work in magma. Above 1072 °C you still get scalded.</li>
+</ul>
+</div>
+
+<quiz>
+<q>You have 5 Duplicants taking turns working in the Oily Biome, with at most 3 outside at the same time. How many docks should you build?</q>
+<a>Number outside at the same time + 1 = 4. The extra one is so that people coming back can always find an empty dock. If you set the checkpoint to "Clearance: Vacancy", too few docks will block people outside.</a>
+<q>A Duplicant leaves in an Atmo Suit full of oxygen, spends 100 seconds on the way, and never comes back while working. About how long until they run short of oxygen?</q>
+<a>75 kg ÷ 0.1 kg/s = 750 seconds. Minus the travel time, they can work outside for about 650 seconds in a row (a little over one cycle). In practice Duplicants come back to refill by themselves when oxygen is low, so the closer the suit station is to the work area, the better.</a>
+<q>Why is it best to branch the docks' oxygen pipe off after the SPOM filter, instead of connecting a pipe that pumps air from a room?</q>
+<a>Docks only accept pure oxygen; Carbon Dioxide, hydrogen and so on will damage them. After the filter, the oxygen pipe has had its hydrogen removed. Air pumped straight from a room may be a mix of gases. To be even safer, add an element sensor + shutoff valve before the dock branch so only oxygen gets through.</a>
+</quiz>

@@ -215,7 +215,7 @@ for k, d in B.items():
         'mat': [[x['amount'], x['name'], mat_name(x['name'])] for x in (d.get('ingredients') or [])],
         'tech': [tech, nm(tech)] if tech else None,
         'dlc': [DLC.get(x, x) for x in (d.get('requiredDlcIds') or [])],
-        'cat': cat[0], 'sub': sub[0],
+        'cat': cat[0], 'sub': sub[0], 'caten': cat[1], 'suben': sub[1],
         'rec': rec,
         'bat': (d.get('battery') or {}).get('capacity'),
         'batLeak': (d.get('battery') or {}).get('joulesLostPerSecond'),

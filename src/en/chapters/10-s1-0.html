@@ -1,0 +1,70 @@
+---
+id: s1-0
+stage: 1
+order: 0
+title: Before you set out: early-game checklist
+short: Pre-departure check
+summary: Before the mid game, your base has to run by itself. Use this checklist to fix the weak spots, then memorize a dozen numbers you will use every day from now on.
+time: 15 minutes
+---
+<div class="one">The mid game is the shift from "I watch every Duplicant so nobody dies" to "the systems I designed run themselves". For those systems to be stable, the early-game foundations have to be complete first.</div>
+
+<h2>Fix these seven things first</h2>
+<p>You already have the early-game basics. If your save still cannot do one of the items below, stop at this chapter and fix it first. Once you are down in the Oily Biome nobody is watching the base, and any missing item will go wrong when you are busiest.</p>
+<table>
+<thead><tr><th>System</th><th>What it should look like at the start of the mid game</th><th>Why you need it now</th></tr></thead>
+<tbody>
+<tr><td>Food</td><td>A steady 1000 kcal per cycle for each standard Duplicant, with more than 10 cycles in stock; a {{b:Refrigerator}} or cold / Carbon Dioxide storage</td><td>Oil and construction pull people away; the stock is your buffer</td></tr>
+<tr><td>Water</td><td>Toilets → Polluted Water → {{b:WaterPurifier}} → Water, as a closed loop; several tonnes of water in the storage pool</td><td>Each Electrolyzer uses 1 kg of water per second, 600 kg per cycle</td></tr>
+<tr><td>Power</td><td>No manual generation; a {{b:Generator}} or hydrogen power, switched automatically by a {{b:BatterySmart}}</td><td>A single mid-game machine (Electrolyzer, Liquid Pump, refinery) takes hundreds of watts</td></tr>
+<tr><td>Oxygen</td><td>Enough for your current population at least (100 g/s each); the next chapter moves all of it to electrolysis</td><td>The {{b:MineralDeoxidizer}} eats Algae, and it stops when the Algae is dug out</td></tr>
+<tr><td>Carbon Dioxide</td><td>A "Carbon Dioxide pit" at the very bottom of the base, or a {{b:CO2Scrubber}}</td><td>Carbon Dioxide is heavier than Oxygen, so it sinks to the lowest point and smothers the lower work areas</td></tr>
+<tr><td>Research</td><td>A {{b:ResearchCenter}} producing research points all the time, and at least one Duplicant with a research interest or skill</td><td>Electrolyzers, Atmo Suits, petroleum and plastic all need research</td></tr>
+<tr><td>Morale</td><td>A bed for everyone (ideally in Barracks), a Great Hall, a bathroom, and time for recreation</td><td>A Duplicant whose Stress maxes out smashes things, vomits or binge-eats</td></tr>
+</tbody>
+</table>
+
+<div class="new">
+<p>Since June 2026 (the Aquatic Planet Pack update, which changed every version), Duplicants <b>no longer die at once from suffocation</b>. They collapse and become Incapacitated, and other Duplicants carry them somewhere with oxygen and perform CPR. This makes mid-game accidents far more forgiving, but don't rely on it: the rescue takes up a worker, and the rescued Duplicant comes back with the Near-Death Experience status.</p>
+</div>
+
+<h2>Numbers you will use every day</h2>
+<p>Memorize these. Every later design is arithmetic with them.</p>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Thing</th><th>Number</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>One cycle</td><td>600 seconds</td><td>In the game, "per second" × 600 = "per cycle"</td></tr>
+<tr><td>Standard Duplicant, oxygen</td><td>100 g/s</td><td>= 60 kg/cycle; exhales 2 g/s of Carbon Dioxide</td></tr>
+<tr><td>Standard Duplicant, food</td><td>1000 kcal/cycle</td><td>The Bottomless Stomach trait adds 500 more</td></tr>
+<tr><td>Bionic Duplicant</td><td>Does not eat or sleep; 240 kg oxygen tank, also 100 g/s</td><td>Uses Power Banks (1 per cycle), see [[d2]]</td></tr>
+<tr><td>{{b:Electrolyzer}}</td><td>1 kg/s Water → 888 g/s Oxygen + 112 g/s Hydrogen</td><td>120 W, outputs at 70 °C or hotter</td></tr>
+<tr><td>{{b:HydrogenGenerator}}</td><td>100 g/s Hydrogen → 800 W</td><td>The hydrogen from one Electrolyzer feeds 1.12 of them</td></tr>
+<tr><td>Gas pipe</td><td>At most 1 kg per tile per second</td><td>Liquid pipe: at most 10 kg per second</td></tr>
+<tr><td>{{b:GasPump}}</td><td>500 g/s, 240 W</td><td>{{b:LiquidPump}}: 10 kg/s, 240 W</td></tr>
+<tr><td>Wire capacity</td><td>{{b:Wire}} 1 kW · {{b:WireRefined}} 2 kW · {{b:WireRubber}} 4 kW · {{b:HighWattageWire}} 20 kW · {{b:WireRefinedHighWattage}} 50 kW</td><td>Go over it and the wire burns, see [[s2-1]]</td></tr>
+<tr><td>{{b:Electrolyzer}} shut-off pressure</td><td>Surrounding pressure ≥ 1.8 kg</td><td>So you need pumps next to the Electrolyzer to take the gas away</td></tr>
+<tr><td>{{b:GasVent}} shut-off pressure</td><td>2 kg</td><td>{{b:GasVentHighPressure}}: 20 kg</td></tr>
+</tbody>
+</table></div>
+
+<h2>How to think in the mid game: input → process → output</h2>
+<p>In the early game you solve problems one at a time. From the mid game on, every system has to answer three questions:</p>
+<ol>
+<li><b>Where does the input come from, is there enough, and can it run out?</b> (water, power, ore, labor)</li>
+<li><b>What by-products does it make?</b> (heat, Carbon Dioxide, Polluted Water, Natural Gas) If a by-product has nowhere to go, the system will stop sooner or later.</li>
+<li><b>What stops it when something goes wrong?</b> (automation: a sensor plus a shutoff valve or power shutoff)</li>
+</ol>
+<p>For example, a {{b:PetroleumGenerator}} takes in 2 kg/s of Petroleum and puts out 2000 W of power. Its by-products are 500 g/s of Carbon Dioxide and 750 g/s of Polluted Water, plus 20 kDTU/s of heat from the machine itself. If you build it thinking only of "2000 W", a few cycles later you have an overheated generator sitting in hot dirty water and wrapped in Carbon Dioxide.</p>
+
+<div class="warn">
+<p>The most common way a mid-game base collapses: <b>heat is not dealt with → a machine overheats and stops → power fails in a chain → oxygen production stops</b>. That is why Stage 1 includes a "required physics" chapter: it explains heat first.</p>
+</div>
+
+<quiz>
+<q>You have 8 standard Duplicants and all oxygen comes from electrolysis. How many {{b:Electrolyzer}}s do you need at minimum? How much water per cycle?</q>
+<a>8 × 100 g/s = 800 g/s of Oxygen. One Electrolyzer makes 888 g/s, so in theory 1 is just enough. In practice you have pressure shut-offs, oxygen leaking elsewhere, and people in Atmo Suits coming back to refill. Plan on one per 6–7 people for a margin and <b>build 2</b>. Water: 2 × 1 kg/s × 600 = 1200 kg/cycle (at full load).</a>
+<q>Why does Carbon Dioxide smother the lower levels of the base instead of spreading out evenly?</q>
+<a>Every gas in the game has a molecular weight, and heavy gases sink. Carbon Dioxide has a higher molecular weight than Oxygen, so it collects in the lowest connected space. Either leave a sealed pit at the bottom of the base for it to sink into, or use a {{b:CO2Scrubber}} or plants to consume it.</a>
+<q>A {{b:PetroleumGenerator}} makes 2000 W. Why is building one with only the power output in mind bound to go wrong?</q>
+<a>It also makes 500 g/s of Carbon Dioxide, 750 g/s of Polluted Water and a lot of heat (20 kDTU/s). If the by-products have no way out, the machine gets flooded, smothered and overheated, and finally stops. For any mid-game system, plan where the by-products go first.</a>
+</quiz>

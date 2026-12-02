@@ -1,0 +1,111 @@
+---
+id: s3-3
+stage: 3
+order: 3
+title: Advanced oil: petroleum boiler, Sour Gas and Natural Gas
+short: Advanced oil
+summary: Crude Oil heated to about 400 °C turns straight into Petroleum 1:1, twice what the refinery gives (2:1). With good counterflow heat exchange, this boiler costs almost no heat and turns the whole oil line from short of water into a water producer.
+pre: s3-1
+time: 1.5 hours
+---
+<div class="one">Petroleum boiler = an insulated hot chamber + a counterflow heat exchanger. The cold Crude Oil coming in is preheated by the hot Petroleum going out, and magma or another heat source makes up the last bit of temperature. The Crude Oil becomes Petroleum at 400 °C with no loss of mass.</div>
+
+<h2>Why it is worth doing</h2>
+<table class="num">
+<thead><tr><th>3 Oil Wells (10 kg/s Crude Oil)</th><th>Oil Refinery</th><th>Petroleum boiler</th></tr></thead>
+<tbody>
+<tr><td>Petroleum</td><td>5 kg/s</td><td><b>10 kg/s</b></td></tr>
+<tr><td>Petroleum Generators it can run</td><td>2.5 (5 kW)</td><td><b>5 (10 kW)</b></td></tr>
+<tr><td>Polluted Water recovered vs water the wells use (3 kg/s)</td><td>about 1.9 kg/s, loses water</td><td><b>3.75 kg/s, makes water</b></td></tr>
+<tr><td>Labor</td><td>One Duplicant operating it all the time</td><td>None</td></tr>
+<tr><td>Natural Gas byproduct</td><td>90 g/s</td><td>None</td></tr>
+</tbody>
+</table>
+<p>In the oil chain calculator in [[a1]], switch "Crude Oil → Petroleum" to "petroleum boiler" to see how the net power and the water balance change for the same 3 wells.</p>
+
+<h2>How it works: why it costs almost no heat</h2>
+<ul>
+<li>{{e:CrudeOil}} turns into {{e:Petroleum}} at 399.9 °C. Phase changes in Oxygen Not Included have no latent heat ([[s1-1]]), so the temperature simply carries over.</li>
+<li>Heating 1 kg of Crude Oil from 92 °C to 400 °C takes 1.69 × 308 ≈ 520 kDTU. Cooling 1 kg of Petroleum from 400 °C back to 92 °C releases 1.76 × 308 ≈ 542 kDTU. <b>It releases more than it took in</b> (Petroleum has a higher specific heat).</li>
+<li>So if the hot Petroleum going out and the cold Crude Oil coming in <b>flow in opposite directions through the same heat exchanger</b>, the Crude Oil can be preheated to almost 400 °C. Only the last few degrees need some outside heat.</li>
+<li>The Wiki classes this as a kind of heat generation through phase change: the system as a whole ends up with extra heat, so the final Petroleum outlet needs cooling (hand it to a Steam Turbine, [[s3-1]]).</li>
+</ul>
+
+<bp title="Petroleum boiler (concept)" caption="① Crude Oil comes in from the left through the lower radiant pipe of the heat exchanger ② Petroleum leaves the boiling chamber through the upper radiant pipe, flowing opposite to the Crude Oil and giving its heat to it ③ Boiling chamber: walled with Metal Tiles or diamond Window Tiles, with a heat source (magma pool) against the outside; a Steel Mechanized Airlock controls how much heat gets in ④ Thermo Sensor: opens the door to let heat in only when the chamber is below about 405 °C ⑤ The Petroleum at the outlet has already been cooled by the Crude Oil; cool it a little more, then send it to generators or storage. Separate each section of the long heat exchanger with vacuum or Insulated Tiles so heat does not run back along the pipes.">
+grid:
+IIIIIIIIIIIIIIIIIIIIII
+IvvvvvvvvvvvvvvvvIMMMI
+IvvvvvvvvvvvvvvvvMuuuI
+IvvvvvvvvvvvvvvvvMuuuI
+IIIIIIIIIIIIIIIIIIDDII
+mmmmmmmmmmmmmmmmmmmmmm
+pipe rad 0,3 15,3 15,2.6 17,2.6
+pipe rad 17.6,2 15.5,2 15.5,1.4 1,1.4 1,0.6 0,0.6
+box 19 1 1 1 Temp s
+pipe auto 19.5,2 19.5,4.6 18.5,4.6
+text 0.2 3.75 Crude → small
+text 0.2 2.1 ← Petroleum small
+text 18 2.6 400 °C small
+text 6 5.6 Magma (heat source) small
+mark 2 3 1
+mark 4 1 2
+mark 19 2 3
+mark 19 1 4
+mark 0 0 5
+</bp>
+
+<h3>Choosing a heat source</h3>
+<ul>
+<li><b>Magma</b>: the magma layer at the bottom of the map, or a volcano ([[s3-4]]). Magma is above 1400 °C. Use a {{b:PressureDoor}} (made of Steel) as a "heat switch": closed it insulates, open it lets heat through. This is the most common choice.</li>
+<li>Molten metal from a <b>metal volcano</b> works the same way.</li>
+<li>With no natural heat source, you can have an Aquatuner "pump" heat from elsewhere into the boiling chamber (its heat ultimately comes from power), but this is inefficient.</li>
+</ul>
+
+<h3>Building tips</h3>
+<ol class="steps">
+<li>First clear an area next to the heat source and <b>pump it to vacuum</b> (vacuum conducts no heat and is the best insulation, [[s4-4]]).</li>
+<li>Build the boiling chamber from Metal Tiles or diamond Window Tiles (good conduction, high heat tolerance), with a Steel Mechanized Airlock between it and the heat source.</li>
+<li>Heat exchanger: two radiant liquid pipes (gold or diamond… materials that conduct well and tolerate heat) back to back, with Crude Oil and Petroleum flowing in opposite directions. The longer, the better.</li>
+<li>All building and pipe materials must survive above 400 °C: Plastic, Lead and the like are out.</li>
+<li>Put a temperature sensor + shutoff on the Petroleum outlet: only let through what has already become Petroleum (or use a Liquid Element Sensor to check that it is Petroleum).</li>
+<li>On the first start you have to heat up the whole system, which may take several cycles.</li>
+</ol>
+<div class="warn"><p>The community considers the "volcano-powered petroleum boiler" example on the Wiki outdated, with several ways to fail. This chapter covers only the principle and the key points. If you copy a specific design, pick a recent one (2024 or later) and try it in Sandbox Mode first.</p></div>
+
+<h2>One step further: the sour gas boiler (very late game)</h2>
+<ul>
+<li>Petroleum heated further to 538.9 °C becomes {{e:SourGas}}.</li>
+<li>Sour Gas cooled below −161.5 °C becomes Liquid Methane (that is, liquid natural gas) and drops 33% as {{e:Sulfur}}. Warm the Liquid Methane and you get {{e:Methane}}.</li>
+<li>Why bother: a Natural Gas Generator makes 800 W from just 90 g/s, so <b>each kg of Natural Gas gives about 9 times the power of each kg of Petroleum</b>. Crude Oil → 67% Natural Gas, and you get several times the power you would from burning Petroleum.</li>
+<li>The price: cooling gas below −160 °C takes a great deal of cooling capacity and counterflow heat exchange (the same principle in reverse). This is a very late-game project, after Super Coolant; see [[s4-3]].</li>
+</ul>
+
+<h2>The five sources of Natural Gas, summed up</h2>
+<table>
+<thead><tr><th>Source</th><th>Scale</th><th>What to do with it</th></tr></thead>
+<tbody>
+<tr><td>Gas released by Oil Wells</td><td>33 g/s each, 300 °C</td><td>Pump it away, cool it and make power ([[s1-5]])</td></tr>
+<tr><td>Oil Refinery byproduct</td><td>90 g/s each</td><td>Straight into a Natural Gas Generator</td></tr>
+<tr><td>{{n:GeyserGeneric_methane}}</td><td>Long-term average 73–142 g/s, 150 °C</td><td>Tame it ([[s2-6]])</td></tr>
+<tr><td>Sour gas boiler</td><td>67% of the Crude Oil mass</td><td>Very late game</td></tr>
+<tr><td>{{n:Moo}}</td><td>Eats Gas Grass, releases Natural Gas</td><td>Ranching ([[s2-8]])</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<ul>
+<li><b>Water gets into the petroleum boiler</b>: in a 400 °C chamber, water instantly becomes hot Steam, and both the pressure and the heat cause trouble. Use an element sensor to make sure only Crude Oil goes in.</li>
+<li><b>The heat exchange sections are not separated</b>: heat runs along the radiant pipe all the way back to the intake. Crude Oil turns into Petroleum inside the pipe and the pipe breaks.</li>
+<li><b>The Petroleum at the outlet is too hot</b>: send it straight to generators and they overheat. The outlet needs cooling.</li>
+<li><b>Too much heat</b>: if the chamber passes 539 °C, the Petroleum turns on into Sour Gas and you get the wrong product. Control the heat source with a Thermo Sensor.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Why does a petroleum boiler need almost no extra heat once it is running?</q>
+<a>Because Petroleum's specific heat (1.76) is higher than Crude Oil's (1.69). Cooling Petroleum from 400 °C to the intake temperature releases more heat than the Crude Oil takes in while warming up. A counterflow heat exchanger passes the outgoing Petroleum's heat to the incoming Crude Oil, which is preheated to almost 400 °C, so only a little heat is needed to cross the last gap.</a>
+<q>3 Oil Wells + a petroleum boiler + 5 Petroleum Generators: what is the water balance?</q>
+<a>The wells use 3 kg/s of water and make 10 kg/s of Crude Oil → 10 kg/s of Petroleum → 5 generators, each giving 0.75 kg/s of Polluted Water, 3.75 kg/s in total. Purify it and feed the wells, and 0.75 kg/s is left over. The system makes water.</a>
+<q>Where does the power advantage of the sour gas boiler come from?</q>
+<a>A Natural Gas Generator makes 800 W from 90 g/s, about 8.9 kW per kg/s. A Petroleum Generator makes 2000 W from 2 kg/s, 1 kW per kg/s. With Crude Oil turned into 67% Natural Gas, the same Crude Oil gives several times the power of burning Petroleum. The price is cooling gas below −161.5 °C.</a>
+</quiz>

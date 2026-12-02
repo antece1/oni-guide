@@ -1,0 +1,188 @@
+---
+id: d2
+stage: D
+order: 2
+title: Bionic Booster Pack: Bionic Duplicant upkeep and boosters
+short: Bionic Booster Pack
+summary: Bionic Duplicants do not eat, sleep or exhale carbon dioxide. In return they need four kinds of upkeep: Power Banks, oxygen canisters, Gear Oil and Gunk removal. Their skills come from booster slots. This chapter works out how much of each supply they use, builds a service area, then covers Flydos, remote work and the Robo-Pilot.
+pre: s2-9
+time: 50 min
+---
+<div class="one">Each cycle a Bionic Duplicant eats 1 Power Bank, uses 60 kg of oxygen and 20 kg of Gear Oil, and expels about 20 kg of Gunk. Put chargers, a Gunk Extractor, a Lubrication Station and a Canister Filler in one service area and they are less work than standard Duplicants: no farming, no toilet water, no carbon dioxide.</div>
+
+<h2>How they differ from standard Duplicants</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th></th><th>Standard Duplicant</th><th>Bionic Duplicant</th></tr></thead>
+<tbody>
+<tr><td>Food</td><td>Calories</td><td>Power Banks: draws 200 W, exactly 1 per cycle (120 kJ)</td></tr>
+<tr><td>Breathing</td><td>Breathes the surrounding air, exhales carbon dioxide</td><td>Built-in 240 kg oxygen tank, 100 g/s, a full tank lasts 4 cycles; <b>exhales no carbon dioxide</b></td></tr>
+<tr><td>Toilet</td><td>Bladder</td><td>Gunk, expelled at a {{b:GunkEmptier}}</td></tr>
+<tr><td>Sleep</td><td>Stamina</td><td>No Stamina; they Defragment during Bedtime and make free Microchips</td></tr>
+<tr><td>Growth</td><td>Attributes rise with work; has interests</td><td>Attributes <b>never rise on their own</b>, everything comes from boosters; separate skill tree, no interests, every skill counts its full Morale requirement</td></tr>
+<tr><td>Morale</td><td>Food quality, Shower, Hot Tub</td><td>None of those three; relies on Decor, recreation and rooms</td></tr>
+</tbody>
+</table></div>
+<p>Each Bionic Duplicant the Printing Pod delivers (with one booster of their own) comes with 5 Metal Power Banks and 1 {{n:LubricationStick}}.</p>
+
+<h2>Power: Power Banks are meals</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Power Bank (all hold 120 kJ)</th><th>How to make it</th><th>After it runs out</th></tr></thead>
+<tbody>
+<tr><td>Metal Power Bank</td><td>{{b:CraftingTable}}: 200 kg of any Metal Ore, 60 s</td><td>Gone, and so is the ore</td></tr>
+<tr><td>Uranium Ore Power Bank (Spaced Out!)</td><td>Crafting Station: 10 kg {{e:UraniumOre}}, 60 s</td><td>Gone</td></tr>
+<tr><td>{{n:Electrobank}}</td><td>{{b:AdvancedCraftingTable}}: 200 kg {{e:Katairite}} → {{n:EmptyElectrobank}}, 60 s</td><td>Turns back into an empty bank; recharge and reuse it</td></tr>
+<tr><td>{{n:SelfChargingElectrobank}} (Spaced Out!)</td><td>{{b:SupermaterialRefinery}}: 10 kg {{e:EnrichedUranium}}, 80 s</td><td>Self-charges at 60 W, lasts 150 cycles, then turns into nuclear waste. <b>Bionic Duplicants do not eat it</b>; only dischargers and Flydos use it</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>They carry 4 by default (the Power Banking skill adds 2). During <b>Downtime</b> they fill up in one go; during Work they only stop to take 1 when they start on their last one.</li>
+<li>They take the <b>nearest</b> bank and do not care which kind. Set the allowed banks for each Duplicant on the Consumables screen.</li>
+<li>A Bionic Duplicant with no power collapses on the spot and waits for someone to bring a bank. They keep using oxygen while down.</li>
+<li>A charged bank sitting in a water-type liquid explodes and its remaining charge turns into heat. It is safe in a {{b:StorageLocker}} or on a conveyor rail, and empty Eco Power Banks do not mind water. An Eco Power Bank that explodes leaves {{n:GarbageElectrobank}}, which the {{b:RockCrusher}} turns back into 100 kg of Abyssalite.</li>
+</ul>
+<card b="ElectrobankCharger"></card>
+<p>A charger draws 480 W but only 400 W goes into the bank. One bank takes 300 s, so a charger fills at most 2 per cycle. Allowing for loading gaps, <b>chargers = Bionic Duplicants ÷ 2 + 1</b>. On the grid that averages 240 W per Bionic Duplicant, so 8 of them use up almost one {{b:PetroleumGenerator}} (2000 W).</p>
+
+<h3>Dischargers: Power Banks as off-grid batteries</h3>
+<p>The {{b:SmallElectrobankDischarger}} (1×1, 60 W, can go on a wall) and the {{b:LargeElectrobankDischarger}} (2×2, 480 W, floor only) each hold 1 bank. They can run a distant pump or a few lights without a long wire. With nothing connected they idle without making heat, so you do not need a Smart Battery. An Atomic Power Bank self-charges at 60 W, which is just enough to run one Compact Discharger for 150 cycles, but it gives off 120 rads/cycle in the 4 tiles around it, and when it expires it blows out 10 kg of nuclear waste at about 2727 °C.</p>
+
+<h2>Oxygen: the 240 kg built-in tank</h2>
+<ul>
+<li>They use oxygen at the same rate as standard Duplicants (130 g/s with Yucky Lungs). Breath only starts dropping once the tank is empty; at 0 they suffocate.</li>
+<li>To refill they <b>take canisters first</b> (filled at a {{b:GasBottler}}). Only when there are none do they breathe in {{e:Oxygen}} or {{e:ContaminatedOxygen}} from the air. During Downtime they refill whenever the tank is below 204 kg. One refill from the air takes tens of kilograms and can empty a small room.</li>
+<li>They can work for several cycles in carbon dioxide or airless areas without an Atmo Suit. Their heat tolerance is the same as anyone's, so hot areas still need an Atmo Suit ([[s1-3]]).</li>
+</ul>
+
+<h2>Gear Oil and Gunk</h2>
+<h3>Gear Oil: 20 kg per cycle</h3>
+<ul>
+<li>They hold up to 200 kg, enough for 10 cycles. Once they drop to 40 kg they go to refill no matter what the schedule says.</li>
+<li>{{b:OilChanger}}: pipe in {{e:CrudeOil}} or {{e:PhytoOil}}. <b>They only use it once it holds 200 kg</b> (it stores up to 400 kg). It refills them fully in one go and gives the Fresh Oil Morale bonus: Crude Oil +3, Phyto Oil +2.</li>
+<li>{{n:LubricationStick}}: the {{b:Apothecary}} makes 1 from 80 kg {{e:LiquidGunk}} + 200 kg water (and gives 200 kg Polluted Water). It restores 80 kg of oil.</li>
+<li>Out of oil → Grinding Gears: Athletics −8, Stress +30%/cycle. The Improved Gears I skill halves it.</li>
+</ul>
+<card b="OilChanger"></card>
+<p>No oil biome? Use a {{b:MilkPress}}: 100 kg {{e:SlimeMold}} gives 70 kg of Phyto Oil, so one Bionic Duplicant needs about 29 kg of Slime per cycle. Phyto Oil turns into carbon dioxide above 75 °C, so do not run the oil pipe through a hot area.</p>
+
+<h3>Gunk: the Bionic Duplicant's toilet</h3>
+<ul>
+<li>At default difficulty Gunk rises 25% per cycle (about 80 kg when full), so roughly 20 kg per Duplicant per cycle. During Downtime they go to expel it at 60%. During Work, at 90% they start gaining Stress and stop work to go. At 100% they spew it all over the floor (or inside the suit, if they are wearing an Atmo Suit).</li>
+<li>With no extractor they use an {{b:Outhouse}} or {{b:FlushToilet}} and clog it, and someone has to clean it out.</li>
+<li>Gunk carries Food Poisoning germs. Store it in a {{b:LiquidReservoir}}. Heat it above 447.9 °C to get {{e:Petroleum}} (plus a little sulfur), or send it to the Apothecary for Gear Balm. It freezes at −8.1 °C, so pipes in cold areas will clog.</li>
+</ul>
+<card b="GunkEmptier"></card>
+<p>The extractor counts as a flush toilet. Put a {{b:HandSanitizer}} or {{b:WashSink}} next to it and the room is a Washroom, so expelling Gunk gives +2 Morale.</p>
+
+<h2>Build a bionic service area</h2>
+<bp title="Bionic service area (side view)" h="7" caption="① Gunk Extractor, Gunk goes by liquid pipe to a Liquid Reservoir ② Lubrication Station, fed with Crude Oil or Phyto Oil ③ Hand Sanitizer, which together with the extractor makes the left room a Washroom ④ Doors: chargers carry the Industrial Machinery tag, and putting one in the Washroom breaks the room ⑤ Two chargers, enough for 2 Bionic Duplicants ⑥ Storage Bin set to Eco Power Banks only ⑦ Canister Filler on a pure oxygen pipe">
+grid:
+######################
+#.........#..........#
+#.........D..........D
+#.........D..........D
+######################
+box 1 1 3 3 Gunk\nExtractor
+box 4 1 3 3 Lubrication\nStation
+box 8 1 1 3 Hand\nSani-\ntizer x
+box 11 2 2 2 Charger p
+box 13 2 2 2 Charger p
+box 15 2 1 2 Bin t
+box 17 2 3 2 Canister\nFiller
+pipe liquid 0,0 5,0 5,1
+pipe liquid 2,3 2,5 0,5
+pipe gas 21,0 18,0 18,2
+pipe power 5,4 5,5 13,5 13,4
+pipe power 11,5 11,4
+text 0.2 6.6 Gunk → Reservoir small
+mark 1 1 1
+mark 4 1 2
+mark 8 3 3
+mark 10 1 4
+mark 12.5 1 5
+mark 15 1 6
+mark 17 1 7
+</bp>
+
+<h2>Defragmenting: free Microchips during Bedtime</h2>
+<ul>
+<li>During Bedtime they Defragment in their own bed: 1 {{n:PowerStationTools}} every 150 s, Stress goes down, and the room gives Morale for 3 cycles (Barracks +1, Luxury Barracks +2, Private Bedroom +3).</li>
+<li>Defragmenting gives off 1800 lux (radius 3 tiles) and wakes standard Duplicants sleeping nearby (except those with Loud Sleeper or Nyctophobic). <b>Keep Bionic beds separate from the normal Barracks.</b></li>
+<li>Their default schedule repeats every 3 cycles, and the first two are all Work. If you have enough Microchips, you can keep just one Bedtime block for the room bonus.</li>
+</ul>
+
+<h2>Boosters: skills go in slots</h2>
+<p>Digging Abyssalite, ranching, using the Soldering Station: Bionic Duplicants get all of these from boosters. They start with 2 slots, skills raise that to at most 8, and you can install and remove boosters at any time. Two of the same booster stack their attributes, but <b>a booster only gives the abilities it lists</b>: the Extreme Digging Booster lets them dig Abyssalite, but for Very Firm materials they also need the Digging Booster.</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Made at</th><th>Cost</th><th>Boosters</th></tr></thead>
+<tbody>
+<tr><td>{{b:CraftingTable}} (anyone can use it)</td><td>2 Microchips, 60 s</td><td>Digging, Construction, Strength, Researching, Advanced Medical</td></tr>
+<tr><td>{{b:AdvancedCraftingTable}} (needs Electrical Engineering, or the Bionic skill Schematics)</td><td>8 Microchips, 30 s</td><td>Extreme Digging, Crop Tending, Ranching, Grilling, Masterworks Art, Astronomy, Applied Sciences, Piloting, Suit Training, Tidying, Engineering, Advanced Construction</td></tr>
+<tr><td>Soldering Station</td><td>Suit Training Booster + 4 Microchips</td><td>Swim Hack (research {{n:ArtificialFriends}})</td></tr>
+</tbody>
+</table></div>
+<card b="AdvancedCraftingTable"></card>
+<p>Microchips come from the {{b:PowerControlStation}} (5 kg Refined Metal each, needs the Electrical Engineering skill or the Engineering Booster), or free from Defragmenting.</p>
+<h3>The Bionic skill tree</h3>
+<ul>
+<li><b>Booster Processing I → II → Complex Processing</b>: +1 slot / +1 slot, +2 Athletics / +2 slots, smaller exosuit penalty.</li>
+<li><b>Improved Gears I → II</b>: halves Grinding Gears / +1 slot, +2 Athletics.</li>
+<li><b>Schematics → Advanced Schematics</b>: can use the Soldering Station, +2 Athletics / +1 slot, +2 Athletics.</li>
+<li><b>Power Banking</b> (needs Improved Gears II + Advanced Schematics): carry 2 more Power Banks.</li>
+<li><b>Improved Hardware → Climate Control</b> (added 2025-11): immune to Popped Eardrums and eye irritation / immune to Chilly Surroundings and Toasty Surroundings (they can still get scalded or frostbitten).</li>
+</ul>
+
+<h2>Afraid of water: Liquid Exposure</h2>
+<p>Standing in {{e:Water}}, {{e:DirtyWater}}, {{e:SaltWater}} or {{e:Brine}} causes Liquid Exposure, and Stress climbs extremely fast (the Wiki lists +200%/cycle; a standard Duplicant who is Sopping Wet only gets +20%). {{e:Milk}}, {{e:SugarWater}}, {{e:Mercury}} and {{e:MoltenSalt}} do not count. With the Aquatic Planet Pack, the {{b:ClothingFabricator}} can make two kinds of protection (research {{n:Smelting}}; they do not stack): {{n:RubberBoots}} (50 kg {{e:Rubber}}) work where the liquid is no deeper than 10% of its default tile mass, and {{n:DrySuit}} (100 kg Rubber + 2 Fibers) works up to 35%. The Swim Hack Booster lets Bionic Duplicants swim, but it <b>does not stop Liquid Exposure</b> and adds +10% Stress/cycle.</p>
+
+<h2>Flydo, remote work and the Robo-Pilot</h2>
+<p><b>Flydo</b>: made at the Soldering Station from 200 kg {{e:Polypropylene}} or {{e:HardPolypropylene}}. It flies, holds 1 Power Bank of any kind (50 W, 4 cycles per bank), carries 400 kg at a time and only hauls and supplies. When its charge is low someone has to swap its bank, and it drowns if it falls into liquid. (The Biobot comes from the story trait {{b:MorbRoverMaker}} and is not part of this pack.)</p>
+<card b="RemoteWorkerDock"></card>
+<p><b>Remote work</b>: build the {{b:RemoteWorkerDock}} within range of the target buildings. Its remote worker takes orders from a {{b:RemoteWorkTerminal}}. The operator sits in the base and the remote worker runs buildings that need an operator for them, such as the {{b:MetalRefinery}}, {{b:SupermaterialRefinery}} and {{b:RanchStation}}, using the operator's attributes and skills. It does not haul, and it can only link to docks on the same planetoid. A running dock uses 33.33 g/s of Gear Oil. A controller in constant use eats 8 {{n:OrbitalResearchDatabank}}s per cycle. A {{b:DataMiner}} (1000 W, 5 kg Plastic each) makes 3 per cycle at about 25 °C and one every 69 s or so at −100 °C, so one always-on controller needs 3 room-temperature miners, or one chilled to −100 °C.</p>
+<card b="RoboPilotModule"></card>
+<p><b>Robo-Pilot Module</b> (Spaced Out!): flies without an astronaut or a {{b:RocketControlStation}}. It uses 2 Data Banks per hex and holds at most 100. Run out halfway and the rocket is stranded in space. With round trip ticked it asks for enough banks to go there and back. Used together with a pilot in a {{b:HabitatModuleMedium}}, it gives +50% speed. The base game equivalent is the 5×5 {{b:RoboPilotCommandModule|Robo-Pilot Capsule (base game)}}.</p>
+
+<h2>How many to keep and how to supply them</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Per Duplicant per cycle</th><th>Amount</th><th>How to supply it</th></tr></thead>
+<tbody>
+<tr><td>Power</td><td>1 Power Bank, 240 W average on the grid</td><td>Eco Power Banks + chargers (headcount ÷ 2 + 1)</td></tr>
+<tr><td>Oxygen</td><td>60 kg</td><td>Canister Filler on the SPOM oxygen pipe ([[s1-2]])</td></tr>
+<tr><td>Gear Oil</td><td>20 kg</td><td>Lubrication Station on Crude Oil, or a Plant Pulverizer</td></tr>
+<tr><td>Gunk (output)</td><td>About 20 kg</td><td>Extractor → Liquid Reservoir → cook into Petroleum or make Gear Balm</td></tr>
+</tbody>
+</table></div>
+<ul class="checklist">
+<li>With only Metal Power Banks, each Duplicant eats 200 kg of Metal Ore per cycle. You can afford 2–3. For more, set up the Soldering Station + Abyssalite first.</li>
+<li>Keep 5–6 Eco Power Banks per Duplicant (4 carried + spares in rotation), at 200 kg of Abyssalite each.</li>
+<li>A Bionic Duplicant with full power and oxygen can leave the base for about 4 cycles (Gunk fills up at around the same time), which suits distant mining and building outposts. They have few Morale sources, so keep Decor up ([[s2-9]]).</li>
+</ul>
+
+<div class="new">
+<ul>
+<li>2025-03 (U55): Bionic Duplicants can get sick; boosters can be installed and removed on the skills screen.</li>
+<li>2025-06 (U56): they can eat Power Banks at a dining table; if an oxygen canister is too far away they breathe the surrounding air instead; dischargers no longer make heat with no load.</li>
+<li>2025-11 (U57): new skill branch Improved Hardware → Climate Control; door permissions can set Flydos, Rovers and Biobots separately.</li>
+<li>2026-06 (U59, Aquatic Planet Pack): Rubber Boots, Swimwear, Swim Hack Booster.</li>
+<li>2026-11 (U60): Bionic Duplicants can also recover health on Bed Rest. The old Electrical Engineering Booster is now the <b>Engineering Booster</b> and can no longer build Heavi-Watt Wire or Steam Turbines. The old Mechatronics Engineering Booster is now the <b>Advanced Construction Booster</b>: it can build {{b:WireRefinedHighWattage}} and {{b:SteamTurbine2}}, and its bonus changed from +5 Machinery to +5 Construction. The Swim Hack Booster no longer needs the Aquatic Planet Pack. You can set a priority for fetching the materials a Remote Worker Dock needs to rebuild its worker.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>No Gunk Extractor</b>: Bionic Duplicants clog every normal toilet. Build the extractor first and assign the normal toilets to standard Duplicants.</li>
+<li><b>A water-type liquid lock on a Bionic route</b>: every trip through causes Liquid Exposure. Change the route or give them Rubber Boots or Swimwear.</li>
+<li><b>No limit on Power Bank types</b>: Metal Power Banks get eaten as meals, at 200 kg of ore each.</li>
+<li><b>Charger inside the Washroom</b>: the Industrial Machinery tag breaks the Washroom.</li>
+<li><b>Feeding Atomic Power Banks to Bionic Duplicants</b>: they do not eat them. If you put one in a discharger, plan for the radiation and for the nuclear waste when it expires.</li>
+<li><b>Nobody can build Steam Turbines after updating to U60</b>: Bionic Duplicants now need the Advanced Construction Booster; the Engineering Booster no longer covers it.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Your colony has 6 Bionic Duplicants, all on Eco Power Banks. How many chargers do you need? How much average load does that add to the grid?</q>
+<a>6 ÷ 2 + 1 = 4 chargers. Each Duplicant averages 240 W, so 6 come to about 1.44 kW. With all four charging at once the peak is 4 × 480 = 1.92 kW, almost a whole Petroleum Generator (2 kW); the 1.44 kW average is about three quarters of one.</a>
+<q>A Bionic Duplicant with the Extreme Digging Booster can dig Abyssalite but not a Very Firm rock. Why?</q>
+<a>A booster only gives the abilities it lists. Extreme Digging only covers the Abyssalite, Diamond and Obsidian tier. Very Firm materials belong to the Digging Booster. You need both installed, which takes two slots.</a>
+<q>With no Crude Oil, can Bionic Duplicants cover their own Gear Oil with just the Gunk they expel? What does it cost?</q>
+<a>In theory, yes. Each Duplicant makes about 20 kg of Gunk and uses 20 kg of Gear Oil per cycle. The Apothecary turns 80 kg Gunk + 200 kg water into 1 Gear Balm (restores 80 kg of oil), so 1/4 of one per cycle is just enough. The cost: about 50 kg of water per Duplicant per cycle becomes Polluted Water, someone has to run the Apothecary, and Gear Balm gives no Fresh Oil Morale.</a>
+</quiz>

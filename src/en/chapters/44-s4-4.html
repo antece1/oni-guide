@@ -1,0 +1,99 @@
+---
+id: s4-4
+stage: 4
+order: 4
+title: Extreme temperatures: vacuum, Tungsten and magma
+short: Extreme temperatures
+summary: The more extreme the temperature, the less insulated tiles can do. Late game you have three weapons: vacuum (perfect insulation), heat-resistant materials (Obsidian, Tungsten, Thermium, Insulite) and ultra-cold technology (Liquid Hydrogen, Liquid Oxygen).
+pre: s4-1
+time: 50 minutes
+---
+<div class="one">Vacuum conducts no heat, leaks no gas and costs no simulation time. Wrap what you want isolated in "a ring of vacuum", add materials that can take the temperature, and magma at thousands of degrees or Liquid Hydrogen at over two hundred below zero can sit safely in your base.</div>
+
+<h2>Vacuum: the best insulation</h2>
+<ul>
+<li>A vacuum is a tile with nothing in it. It exchanges heat with nothing ([[s1-1]]), so <b>heat cannot cross a vacuum</b>.</li>
+<li>Liquid Reservoirs and Gas Reservoirs placed in vacuum exchange almost no heat with the outside. A pipe surrounded by vacuum only exchanges heat with what is inside it.</li>
+<li>Exception: items lying on a solid tile, and the bottom of buildings, still exchange heat with the solid tile under them. For complete isolation there must be no solid tile below either (use Mesh Tiles, or have vacuum below too).</li>
+<li>A bonus: vacuum areas take no part in gas and heat calculations, so evacuating large areas can <b>improve game performance</b> ([[s4-5]]).</li>
+</ul>
+<h3>How to make a vacuum</h3>
+<ol class="steps">
+<li><b>Pumping</b>: seal the area completely, put a {{b:GasPump}} inside and keep pumping until it reports there is no gas. The last little bit gets pumped away by itself.</li>
+<li><b>Tile filling</b>: fill the whole area with tiles (they push the gas out), then, with no way for gas to flow in, take the tiles down. What is left is vacuum.</li>
+<li><b>Getting in and out</b>: put a Gas Pump between two airlocks and empty the small room before passing through (how real airlocks work), or use two liquid locks.</li>
+<li>Duplicants only exhale Carbon Dioxide when they breathe in Oxygen, so a Duplicant without an Oxygen Mask can enter a vacuum without spoiling it. A Duplicant in an Oxygen Mask will spoil it, as will one with the Flatulent trait who is not wearing an Atmo Suit.</li>
+</ol>
+
+<bp title="Vacuum-jacket insulation (side view)" caption="In the middle is the hot zone (such as a magma pool or a petroleum boiler room). Around it goes a ring of heat-resistant material, then a ring of vacuum, and only then the base. Heat can only travel through the wall as far as the vacuum. If pipes or wires have to pass through, use insulated pipe and keep them as few as possible.">
+grid:
+#################
+#vvvvvvvvvvvvvvv#
+#vIIIIIIIIIIIIIv#
+#vImmmmmmmmmmmIv#
+#vImmmmmmmmmmmIv#
+#vIIIIIIIIIIIIIv#
+#vvvvvvvvvvvvvvv#
+#################
+text 4.5 3.9 Hot zone (magma) small
+text 0.2 0.8 Vacuum layer small
+</bp>
+
+<h2>Heat-resistant materials</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Material</th><th>Melting point</th><th>Overheat bonus</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>{{e:Lead}}</td><td>327.5 °C</td><td>−20 °C</td><td>Keep it out of hot areas</td></tr>
+<tr><td>{{e:Copper}}</td><td>1083.8 °C</td><td>+50 °C</td><td>Moderate heat</td></tr>
+<tr><td>{{e:IgneousRock}}</td><td>1409.8 °C (turns to Magma)</td><td>+15 °C</td><td>Insulated tiles; cannot touch magma directly</td></tr>
+<tr><td>{{e:Steel}}</td><td>2426.8 °C</td><td>+200 °C</td><td>Machines in hot areas</td></tr>
+<tr><td>{{e:Obsidian}}</td><td>2726.8 °C</td><td>+15 °C</td><td><b>Standard wall material for magma pools</b> (insulated tiles)</td></tr>
+<tr><td>{{e:TempConductorSolid}}</td><td>2676.8 °C</td><td>+900 °C</td><td>Heat exchangers, Thermo Aquatuners</td></tr>
+<tr><td>{{e:Tungsten}}</td><td>3421.8 °C</td><td>+50 °C</td><td>Pipes/tiles for extreme heat</td></tr>
+<tr><td>{{e:SuperInsulator}}</td><td>3621.8 °C</td><td>—</td><td>The ultimate insulated tile</td></tr>
+<tr><td>{{e:Diamond}}</td><td>3926.8 °C</td><td>+200 °C</td><td>Window Tile, Tempshift Plate: TC 80, heat-resistant</td></tr>
+</tbody>
+</table></div>
+<p>Remember: <b>Magma solidifies into Igneous Rock below 1409.8 °C</b>, so the magma pool has to stay very hot, and the walls have to handle magma above 1700 °C → Obsidian insulated tiles + a ring of vacuum outside.</p>
+
+<h2>Ultra-cold: Liquid Hydrogen and Liquid Oxygen</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Substance</th><th>Liquefies at</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>{{e:LiquidOxygen}}</td><td>−183 °C</td><td>The best rocket oxidizer (1 kg goes with 4 kg of fuel)</td></tr>
+<tr><td>{{e:LiquidHydrogen}}</td><td>−252.1 °C</td><td>Fuel for the Hydrogen Engine ([[s3-6]])</td></tr>
+<tr><td>Liquid Methane</td><td>−161.5 °C</td><td>Sour gas boiler ([[s3-3]])</td></tr>
+<tr><td>Liquid Carbon Dioxide</td><td>−48.1 °C</td><td>Compact storage for Carbon Dioxide</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>To reach these temperatures the only coolant that works is {{e:SuperCoolant}} (it freezes only at −271 °C). A Thermo Aquatuner lowers the temperature by 14 °C per pass, so you need several in series or a long time circulating.</li>
+<li><b>Counter-flow exchange</b>: the very cold outgoing liquid pre-cools the incoming gas first, so the Thermo Aquatuner only has to cover the last stretch of temperature. It uses far less power. This is the same principle as the petroleum boiler, used in reverse.</li>
+<li>Liquid Hydrogen and Liquid Oxygen tanks must sit in vacuum, and all pipes must be insulated pipe wrapped in vacuum. Otherwise the liquid soaks up heat along the way, turns back into gas and bursts the pipe.</li>
+<li>The Thermo Aquatuner itself gets very cold from this extreme cold. Its heat still has to end up in a steam room to be deleted ([[s3-1]]).</li>
+</ul>
+
+<h2>Space: another kind of "insulation"</h2>
+<ul>
+<li>In tiles exposed to space, liquid is lost at 100 kg per second and gas at 100 g per second (Space Biome). That is both a danger (whatever leaks out of the base into space is gone) and a "trash can": unwanted gas sent to a space-exposed spot disappears.</li>
+<li>Backwalls such as {{b:ExteriorWall}} block space exposure (since 2026-11 backwalls can be built behind ordinary tiles).</li>
+<li>Farming and ranching in space: the surroundings are vacuum, so insulation comes for free (but you must handle airtightness and light).</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Igneous Rock insulated tiles for a magma pool</b>: they melt at 1409.8 °C, turn back into Magma, and the pool leaks.</li>
+<li><b>Thinking vacuum "cools"</b>: vacuum neither absorbs nor gives off heat, it only separates. Something hot placed in vacuum cannot lose its heat and keeps heating up (especially buildings that produce their own heat).</li>
+<li><b>A solid floor inside the vacuum area</b>: items and buildings still exchange heat with the tile under them, so the insulation is incomplete.</li>
+<li><b>Ordinary pipe for Liquid Hydrogen</b>: it picks up heat along the way, boils, and damages the pipe.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Why should the walls of a magma pool be Obsidian and not Igneous Rock?</q>
+<a>Magma turns into Igneous Rock when it cools to 1409.8 °C, and the reverse is also true: Igneous Rock heated to that temperature melts into Magma. A magma pool is usually around 1700 °C, so Igneous Rock walls melt. Obsidian melts only at 2726.8 °C and holds.</a>
+<q>A building that produces its own heat (a Liquid Pump, for example) is placed in a complete vacuum. What happens?</q>
+<a>Its heat cannot get out (vacuum exchanges no heat), so its temperature keeps rising until it overheats and takes damage. So vacuum insulates "environment from environment"; a machine that needs to shed heat cannot be left on its own in vacuum.</a>
+<q>Why use counter-flow exchange when making Liquid Oxygen?</q>
+<a>The Oxygen has to be cooled from room temperature to −183 °C, a difference of over 200 degrees, and a Thermo Aquatuner only lowers it by 14 °C per pass while using a lot of power. Let the very cold fresh Liquid Oxygen pre-cool the incoming Oxygen: heat exchange covers most of the difference, and the Thermo Aquatuner handles only the last stretch. Power use and heat both drop a lot.</a>
+</quiz>

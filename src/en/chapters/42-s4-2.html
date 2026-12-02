@@ -1,0 +1,98 @@
+---
+id: s4-2
+stage: 4
+order: 2
+title: The Research Reactor and nuclear power
+short: Nuclear power
+summary: A Research Reactor burns only 10 kg of Enriched Uranium per cycle, yet gives off close to 9000 kDTU/s of heat and 12000 rads of radiation. Run it well and you get ten turbines of power and endless Radbolts. Run it badly and it melts down.
+pre: s3-8
+time: 1 hour
+---
+<div class="one">Reactor = Enriched Uranium + water as the coolant. Inside, the coolant is heated to 400 °C and leaves from the bottom as Steam (to feed Steam Turbines), along with a lot of hot Nuclear Waste. Lose the coolant and the core heats up to 2727 °C and melts down.</div>
+
+<card b="NuclearReactor"></card>
+
+<h2>Key numbers (Wiki data)</h2>
+<table class="num">
+<tbody>
+<tr><td>Fuel</td><td>Enriched Uranium 10 kg per cycle (16.7 g/s); 1000 kg burns for 100 cycles</td></tr>
+<tr><td>Storage</td><td>Enriched Uranium 180 kg (+60 kg in use), coolant 90 kg (+30 kg in use), Nuclear Waste 100 kg</td></tr>
+<tr><td>Coolant</td><td>Water, Polluted Water, Salt Water, Brine</td></tr>
+<tr><td>Nuclear Waste</td><td>1000 kg per cycle (100 times the fuel mass), same temperature as the fuel inside, SHC 7.44</td></tr>
+<tr><td>Radiation</td><td>12000 rads while running, radius 25 tiles; doubled in a meltdown</td></tr>
+<tr><td>Total heat</td><td>Cooling the Nuclear Waste to 125 °C releases about 2852 kDTU/s, about 32% of the total → about 9000 kDTU/s in all</td></tr>
+<tr><td>Meltdown</td><td>Fuel inside reaches 2727 °C</td></tr>
+</tbody>
+</table>
+<p>To put 9000 kDTU/s in perspective: one Steam Turbine at full load deletes only 878 kDTU/s. A reactor on full fuel needs ten or so turbines to swallow it, generating about 8–9 kW.</p>
+
+<h2>Where Enriched Uranium comes from</h2>
+<ul>
+<li>{{b:UraniumCentrifuge}}: 10 kg {{e:UraniumOre}} → 2 kg {{e:EnrichedUranium}} + 8 kg Liquid Uranium, 480 W (since 2026-06 it needs 2 Gaskets to build).</li>
+<li>So 10 kg of Enriched Uranium per cycle for the reactor = 50 kg of Uranium Ore per cycle. Uranium Ore is found in the radioactive biome, on some planetoids and in space resource fields.</li>
+<li>The Liquid Uranium from the centrifuge is very hot and needs somewhere to cool. Uranium Ore is radioactive itself, so keep the centrifuge away from living areas.</li>
+</ul>
+
+<h2>The classic layout</h2>
+<bp title="Reactor power plant (side view, simplified)" caption="① Research Reactor, with coolant and fuel brought in by pipe/rail ② Steam chamber below the reactor: the 400 °C coolant and hot Nuclear Waste land here, and the coolant turns to Steam at once ③ A row of Steam Turbines above the steam chamber (only two are drawn here; add more to match the heat) ④ Nuclear Waste collects at the bottom, where it stores heat or is pumped off for processing. Everything in Insulated Tiles; shield the control room from the reactor radiation.">
+grid:
+IIIIIIIIIIIIIIIIIIIII
+I...................I
+I...................I
+I...................I
+I...................I
+I...................I
+I...................I
+IIIIIIIIIIIIIIIIIIIII
+IssssssssssssssssssI.
+IssssssssssssssssssI.
+IssssssssssssssssssI.
+IllllllllllllllllllI.
+IIIIIIIIIIIIIIIIIIII.
+box 8 1 5 6 Reactor
+box 1 4 5 3 Steam Turbine p
+box 14 4 5 3 Steam Turbine p
+text 1.3 11.7 Nuclear Waste small
+mark 8 1 1
+mark 1 9 2
+mark 1 4 3
+mark 6 11 4
+</bp>
+<p class="tip">The diagram is conceptual. It leaves out the turbine cooling loop and the reactor's fuel feed. In reality the reactor sits on a platform above the steam chamber, and the coolant and Nuclear Waste drop from its bottom into the steam chamber below. For a real build, find a complete design and try it in Sandbox mode first.</p>
+
+<h2>Controlling it: three switches</h2>
+<ul>
+<li><b>Coolant supply</b>: the moment coolant stops, it heats up until it melts down. Give the coolant pipes a buffer (Liquid Reservoir), monitor the level with automation, and raise an alarm when coolant runs low ({{b:LogicAlarm}}).</li>
+<li><b>Fuel supply</b>: the reactor's heat output depends on how much fuel it has. Limiting fuel (for example, using a Conveyor Meter to feed only a little) cuts total heat. Use this when you do not have enough turbines, or only want the radiation.</li>
+<li><b>Pressure at the outlet</b>: once the tile below the reactor reaches 150 kg of pressure, coolant and Nuclear Waste can no longer get out, and that also makes it heat up. The steam chamber's turbines must use up the Steam in time.</li>
+</ul>
+
+<h2>What happens in a meltdown</h2>
+<ul>
+<li>Lots of highly radioactive Corium fragments fly everywhere, doing damage like meteors. Radiation doubles to 24000 rads, then drops off slowly over about 5 cycles.</li>
+<li>The reactor itself is destroyed, and the area is covered in Nuclear Waste and Radioactive Contaminants.</li>
+<li>So: <b>build your first reactor far from the main base</b>, with insulation + vacuum on all sides, and finish the control wiring before adding fuel.</li>
+</ul>
+
+<h2>Is it worth building</h2>
+<div class="cols">
+<div><h4>Worth it</h4><ul><li>You need a lot of steady power (over 8 kW)</li><li>You need a lot of Radbolts (12000 rads within 25 tiles)</li><li>You want plant mutations</li><li>You have enough Uranium Ore</li></ul></div>
+<div><h4>Not worth it</h4><ul><li>Little Uranium Ore</li><li>No reliable Steam Turbine cooling yet</li><li>No isolated space near the main base</li></ul></div>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>One broken tile of coolant pipe that nobody noticed</b>: it heats up and melts down within tens of seconds. Always have a level alarm.</li>
+<li><b>Too few turbines</b>: the steam chamber gets hotter and hotter, the turbines get baked past 100 °C and stop, even less heat gets out, and it becomes a vicious circle.</li>
+<li><b>The control room is inside the radiation radius</b>: the operator absorbs a lot of radiation. Within 25 tiles of the reactor it is all 12000 rads.</li>
+</ul>
+</div>
+
+<quiz>
+<q>A reactor runs at full load for 100 cycles. How much Enriched Uranium does it need, and how much Uranium Ore is that?</q>
+<a>10 kg per cycle × 100 = 1000 kg of Enriched Uranium. The centrifuge makes 2 kg of Enriched Uranium from 10 kg of ore, so you need 5000 kg of Uranium Ore.</a>
+<q>Why is "coolant cut off" far more dangerous than "fuel cut off"?</q>
+<a>If fuel runs out, the reactor simply stops producing heat. If coolant runs out, the fuel is still there, the core keeps heating with nowhere for the heat to go, and the temperature climbs all the way to 2727 °C and a meltdown.</a>
+<q>You only want radiation to drive Radbolt Generators and do not want to deal with so much heat. What do you do?</q>
+<a>Limit the fuel supply. The Wiki says that as long as there is any Enriched Uranium in the reactor, radiation and Nuclear Waste output do not change, while heat depends on how much fuel there is. Use a meter to feed only a little fuel: heat drops sharply and radiation stays at 12000 rads.</a>
+</quiz>

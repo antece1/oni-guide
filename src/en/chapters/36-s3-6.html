@@ -1,0 +1,122 @@
+---
+id: s3-6
+stage: 3
+order: 6
+title: Space, part 1: the Starmap, the Telescope and your first rocket
+short: Space, part 1
+summary: In Spaced Out!, resources are spread over several planetoids, so rockets are a required course. First learn to read the Starmap and a rocket's three numbers (speed, range, height), then launch your first rocket with a Steam Engine.
+pre: s3-1
+time: 1.5 hours
+---
+<div class="one">A rocket = Rocket Platform + engine (bottom) + fuel/oxidizer + command module + nosecone (top). Speed = Engine Power ÷ total Burden, range = fuel ÷ fuel per hex, and the engine decides how tall you can build.</div>
+
+<h2>Reading the Starmap</h2>
+<ul>
+<li>The Spaced Out! Starmap is a grid of hexes. Each planetoid takes up one hex, and between them are <b>space points of interest (POIs)</b>: resource fields you can mine, wrecks where you can pick up artifacts, and so on.</li>
+<li>At first almost all of it is fog. Use the {{b:ClusterTelescope}} (operated by a Duplicant with the Astronomy skill, with open space overhead) to reveal it bit by bit. The later {{b:ClusterTelescopeEnclosed}} does not need open sky and reaches 4 hexes.</li>
+<li>The Starmap shows which geysers and biomes each planetoid has. Pick a target that is close to home and has a resource you lack.</li>
+</ul>
+
+<h2>Choosing an engine</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Engine</th><th>Engine Power</th><th>Own Burden</th><th>Max rocket height</th><th>Fuel per hex</th><th>Range (hexes)</th><th>Fuel</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>{{b:CO2Engine}}</td><td>23</td><td>3</td><td>10</td><td>16.7 kg</td><td>6</td><td>Carbon Dioxide</td><td>500 kg metal ore</td></tr>
+<tr><td>{{b:SugarEngine}}</td><td>16</td><td>1</td><td>16</td><td>75 kg</td><td>6</td><td>Sucrose + oxidizer</td><td>500 kg metal ore</td></tr>
+<tr><td>{{b:SteamEngineCluster}}</td><td>27</td><td>15</td><td>25</td><td>15 kg</td><td>10</td><td>Steam</td><td>200 kg refined metal</td></tr>
+<tr><td>{{b:KeroseneEngineClusterSmall}}</td><td>31</td><td>5</td><td>20</td><td>45 kg</td><td>10 / 30 / 40 (0–2 fuel tanks)</td><td>Petroleum + oxidizer</td><td>200 kg refined metal</td></tr>
+<tr><td>{{b:KeroseneEngineCluster}}</td><td>48</td><td>6</td><td>35</td><td>90 kg</td><td>10–40 (1–4 fuel tanks)</td><td>Petroleum + oxidizer</td><td>200 kg Steel</td></tr>
+<tr><td>{{b:BiodieselEngineCluster}}</td><td>31</td><td>7</td><td>35</td><td>69.2 kg</td><td>13–52</td><td>Biodiesel + oxidizer</td><td>200 kg Steel</td></tr>
+<tr><td>{{b:HEPEngine}}</td><td>34</td><td>5</td><td>20</td><td>200 Radbolts</td><td>20</td><td>Radbolts</td><td>500 kg Steel</td></tr>
+<tr><td>{{b:HydrogenEngineCluster}}</td><td>55</td><td>7</td><td>35</td><td>56.25 kg</td><td>16–64</td><td>Liquid Hydrogen + oxidizer</td><td>500 kg Steel</td></tr>
+</tbody>
+</table></div>
+<p style="font-size:13px;color:var(--ink3)">Data from the Wiki page "Rocketry (Spaced Out)". The {{b:LiquidFuelTankCluster}} holds 900 kg each.</p>
+<ul>
+<li><b>Use the Steam Engine for your first rocket</b>: the fuel is just Steam (you already know how to make it from [[s3-1]]), it needs no oxidizer, and a range of 10 hexes is enough to reach the nearest planetoids and come back. The drawback is its Burden of 15, so it is slow.</li>
+<li>The Petroleum and Hydrogen Engines are the mid- and late-game workhorses. They need an <b>oxidizer</b>: for every 1 kg of fuel, 1 kg of Fertilizer, or 0.5 kg of Oxylite, or 0.25 kg of Liquid Oxygen (Liquid Oxygen is the most economical).</li>
+<li>The Carbon Dioxide Engine is the cheapest and suits small short-haul rockets within 6 hexes.</li>
+</ul>
+
+<h2>How to work out the three numbers</h2>
+<ul>
+<li><b>Speed (hexes per cycle) = Engine Power ÷ the total Burden of all modules</b>. More modules means slower, but does not affect range.</li>
+<li><b>Range = burnable fuel ÷ fuel per hex</b>. A round trip counts twice (unless you can refuel at the destination).</li>
+<li><b>Height</b>: every module has a height, and the sum cannot exceed the engine's max rocket height.</li>
+</ul>
+
+<h2>Two choices of command module</h2>
+<table>
+<thead><tr><th>Combination</th><th>Interior</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>{{b:HabitatModuleSmall}} (has its own nosecone)</td><td>28 tiles, seats only 1</td><td>First rocket, short trips</td></tr>
+<tr><td>{{b:HabitatModuleMedium}} + {{b:NoseconeBasic}} or {{b:NoseconeHarvest}}</td><td>10 × 8, room for several people and quite a few facilities</td><td>Colonizing, long trips, mining</td></tr>
+</tbody>
+</table>
+<p>The command module must contain a {{b:RocketControlStation}}, operated by a Duplicant with the Rocket Piloting skill. The {{b:RoboPilotModule}} from the Bionic Booster Pack flies without a crew (it uses 2 Data Banks per hex). The whole game (all planetoids combined) allows at most 16 command modules at a time.</p>
+
+<bp title="Your first rocket (side view)" caption="① Rocket Platform 7×2, built on the ground, with a clear path to space above it ② Steam Engine 7×5 ③ Cargo Bay 3×3 (optional, to bring resources home) ④ Solo Spacefarer Nosecone 3×3, with the Rocket Control Station inside. The Rocket Port Loader next to it touches the platform; use it to fill the rocket with Steam (fuel) and to load cargo.">
+grid:
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+.................
+###################
+box 7 0 3 3 Solo\nSpacefarer\nNosecone
+box 7 3 3 3 Cargo Bay t
+box 5 6 7 5 Steam Engine p
+box 5 11 7 2 Rocket Platform x
+box 13 11 2 2 Port x
+text 0.3 0.8 Open to space above small
+mark 5 11 1
+mark 5 6 2
+mark 7 3 3
+mark 7 0 4
+</bp>
+
+<h2>Steps for your first launch</h2>
+<ol class="steps">
+<li><b>Research</b>: Space Program (Rocket Platform, Rocket Control Station, Solo Spacefarer Nosecone, Orbital Cargo Module) and Renewable Energy (Steam Engine, the same tech as the Steam Turbine).</li>
+<li><b>Pick a site</b>: there must be no tiles at all between the Rocket Platform and space (the rocket flies straight up). The easiest place is at the top of the map, next to the Space Biome.</li>
+<li><b>Build the rocket</b>: select the Rocket Platform and add the engine, cargo bay and nosecone in order from its panel (every module is chosen in the platform panel).</li>
+<li><b>Fuel it</b>: the Steam Engine takes Steam straight from a Rocket Port (the Steam has to be at or above a certain temperature; the engine panel tells you). The simplest way is to connect a Gas Rocket Port Loader to your steam room.</li>
+<li><b>Prepare the interior</b>: put the Rocket Control Station in the Solo Spacefarer Nosecone. For a long trip, bring Oxygen and food (the interior has "fittings" that connect to pipes or storage).</li>
+<li><b>Assign a pilot</b>: a Duplicant with the Rocket Piloting skill. Select the control station to set the destination, click the target planetoid on the Starmap, confirm and launch.</li>
+<li><b>Landing</b>: if the destination has no Rocket Platform, you can only land one Duplicant with a {{b:PioneerModule}}, or airdrop supplies with an {{b:OrbitalCargoModule}}. So the first trip is usually Trailblazer Module + Orbital Cargo Module, bringing a person and supplies to build a second platform.</li>
+</ol>
+
+<div class="new">
+<ul>
+<li>2025-11 (U57): added the {{b:ResearchClusterModule}} (collects Data Banks from space POIs; Data Banks are not renewable) and the {{b:BiodieselEngineCluster}}. Drillcone mining and collecting are now separate: mined resources float in that hex first, then a rocket with the right cargo bay goes to collect them.</li>
+<li>2026-06 (U59): the {{b:NoseconeHarvest}} now uses 4 Gaskets (it used to take 200 kg of Plastic).</li>
+<li>2026-11 (U60): storage fittings inside a rocket are insulated from their surroundings; equipment such as Atmo Suits can only be assigned to Duplicants on the same planetoid.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>Tiles above the platform</b>: the rocket cannot fly out.</li>
+<li><b>Counting fuel for one way only</b>: you reach the destination, cannot come back, and the pilot is stranded in space.</li>
+<li><b>The pilot lacks the skill</b>: the Rocket Control Station needs the Rocket Piloting skill.</li>
+<li><b>No Oxygen inside</b>: the pilot suffocates on a long trip. The Solo Spacefarer Nosecone is small, so bring Oxygen canisters or an Oxygen Diffuser.</li>
+</ul>
+</div>
+
+<quiz>
+<q>Steam Engine (Engine Power 27, Burden 15) + Cargo Bay (Burden 4) + Solo Spacefarer Nosecone (Burden 3). What is the speed in hexes per cycle?</q>
+<a>Total Burden 15 + 4 + 3 = 22, so speed = 27 ÷ 22 ≈ 1.23 hexes per cycle. A planetoid 5 hexes away takes about 4 cycles one way.</a>
+<q>A Petroleum Engine burns 90 kg of Petroleum per hex. You fit 2 fuel tanks (1800 kg) and use Liquid Oxygen as the oxidizer. What is the range, and how much Liquid Oxygen do you need?</q>
+<a>Range 1800 ÷ 90 = 20 hexes. 1 kg of Liquid Oxygen goes with 4 kg of fuel, so you need 450 kg of Liquid Oxygen (kept in a Liquid Oxidizer Tank).</a>
+<q>The destination planetoid has no Rocket Platform yet. How do you get the first person and the building materials there?</q>
+<a>Add a Trailblazer Module (lands one Duplicant directly) and an Orbital Cargo Module (drops up to 6000 kg of supplies from orbit in 200 kg packages) to the rocket. Once on the ground, the Duplicant builds a Rocket Platform from the dropped materials, and later rockets can land normally.</a>
+</quiz>

@@ -1,0 +1,125 @@
+---
+id: s2-1
+stage: 2
+order: 1
+title: The power grid: wires, transformers, Smart Batteries
+short: Power grid
+summary: The thinnest piece of wire decides how much power a circuit can carry. Learn the structure of a Heavi-Watt backbone plus transformer zones and you will never burn a wire again.
+pre: s1-6
+time: 40 minutes
+---
+<div class="one">Generators and batteries hang on a Heavi-Watt Wire backbone, and each zone is fed from it through a transformer; the total draw of each zone never exceeds the capacity of its own wire. That is the whole secret of power grids in ONI.</div>
+
+<h2>Five kinds of wire: remember the capacities</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Wire</th><th>Capacity</th><th>Material</th><th>Decor</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>{{b:Wire}}</td><td>1 kW</td><td>25 kg Metal Ore</td><td>−5</td><td>Early game</td></tr>
+<tr><td>{{b:WireRefined}}</td><td>2 kW</td><td>25 kg Refined Metal</td><td>0</td><td>Standard mid-game branch wire</td></tr>
+<tr><td>{{b:WireRubber}}</td><td>4 kW</td><td>25 kg Refined Metal + 10 kg Rubber <b>or Plastic</b></td><td><b>0</b></td><td>Added in 2026, available in all versions; the first choice for living areas</td></tr>
+<tr><td>{{b:HighWattageWire}}</td><td>20 kW</td><td>100 kg Metal Ore</td><td>−25 (radius 6)</td><td>Backbone; cannot pass through tiles, use a joint plate</td></tr>
+<tr><td>{{b:WireRefinedHighWattage}}</td><td>50 kW</td><td>100 kg Refined Metal</td><td>−20 (radius 4)</td><td>Large backbone; building it requires the Electrical Engineering skill</td></tr>
+</tbody>
+</table></div>
+<div class="new"><p>Since 2026-06 (U59) there is the {{b:WireRubber}} and its bridge, with a capacity of 4 kW and 0 decor. All versions can build it; without the Aquatic Planet Pack you can use <b>Plastic</b> instead of Rubber. It mostly removes the old problem of using Conductive Wire in living areas and worrying about going over 2 kW.</p></div>
+
+<h3>How wires burn</h3>
+<p>On one connected circuit (with no transformer in between), if the total power of all consumers running at the same time exceeds the capacity of <b>the weakest piece of wire in that circuit</b>, the wire overloads; after a while it is damaged and breaks. Note that a circuit includes all wires that are connected. If you connect a generator with Heavi-Watt Wire and a lamp with ordinary Wire, they are the same circuit as long as they are joined, and the ordinary Wire is the weak link.</p>
+<calc type="wire"></calc>
+
+<h2>The right structure: backbone + transformers + zones</h2>
+<bp title="A mid-game power grid (schematic)" caption="① Generators and batteries all hang on the Heavi-Watt Wire backbone ② The backbone feeds each zone through a transformer ③ Inside a zone use Conductive Wire or Insulated Conductive Wire, drawing no more than 2 kW / 4 kW ④ The signal from the Smart Battery switches the generators on and off. Thick lines are Heavi-Watt Wire, thin lines are ordinary wire, green dashed lines are Automation Wire.">
+grid:
+.......................
+.......................
+.......................
+.......................
+.......................
+.......................
+.......................
+box 0 1 3 3 Generator p
+box 0 4 3 3 Generator p
+box 5 1 2 2 Smart\nBattery p
+box 9 1 3 2 Large\nTransformer p
+box 9 4 3 2 Large\nTransformer p
+box 15 0 3 2 Zone A
+box 15 3 3 2 Zone B
+box 19 0 4 2 Electrolyzers\netc.
+box 19 3 4 2 Pumps,\nlights etc.
+pipe hpower 1.5,3.5 4,3.5 4,1.5 9,1.5
+pipe hpower 4,3.5 4,4.5 9,4.5
+pipe hpower 5,1.5 5,1.8
+pipe power 11,1.5 14,1.5 14,0.5 15,0.5
+pipe power 11,4.5 14,4.5 14,3.5 15,3.5
+pipe power 17,0.5 19,0.5
+pipe power 17,3.5 19,3.5
+pipe auto 6,2 6,6.2 2.5,6.2 2.5,5.5
+pipe auto 2.5,5.5 2.5,6.2 1,6.2 1,3
+mark 1 1 1
+mark 10 1 2
+mark 16 2 3
+mark 6 3 4
+</bp>
+<ul>
+<li>A <b>transformer</b> is a one-way current limiter: the input side connects to the backbone, the output side to the branch, and it passes on at most its rated power. {{b:PowerTransformerSmall}}: 1 kW. {{b:PowerTransformer}}: 4 kW. However many consumers are on the branch, they cannot pull the backbone over its limit; if they want more, the branch side browns out in turns, but <b>no wire burns</b>.</li>
+<li><b>Put batteries in front of the transformers</b> (on the backbone side), so the stored power can reach every zone.</li>
+<li>A zone's transformer capacity must be ≤ the capacity of the wire in that zone. After a Large Power Transformer (4 kW) use Insulated Conductive Wire (4 kW) or Heavi-Watt Wire; after a small transformer (1 kW) any wire works.</li>
+<li>Heavi-Watt Wire cannot pass directly through tiles. To get through a wall use a {{b:WireBridgeHighWattage}} (it is a tile itself, and it slows Duplicants walking over it by 50%).</li>
+</ul>
+
+<h2>Batteries and Smart Batteries</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Battery</th><th>Capacity</th><th>Charge loss</th><th>Features</th></tr></thead>
+<tbody>
+<tr><td>{{b:Battery}}</td><td>10 kJ</td><td>1 kJ/cycle</td><td>Cheap</td></tr>
+<tr><td>{{b:BatteryMedium}}</td><td>40 kJ</td><td>2 kJ/cycle</td><td>Largest capacity, gives off heat</td></tr>
+<tr><td>{{b:BatterySmart}}</td><td>20 kJ</td><td>0.4 kJ/cycle</td><td><b>Has an automation output</b>, so it can control generators by charge level</td></tr>
+</tbody>
+</table></div>
+<p>The two sliders on a Smart Battery are "send Green below X%" and "send Red above Y%"; in between it keeps its last state (this is called hysteresis). A typical setting is 20% / 90%: start the generators when power is running out, stop them when it is nearly full. <b>Every fuel generator (coal, petroleum, natural gas, wood, peat) should be wired this way</b>; Hydrogen Generators in a SPOM are a separate case ([[s1-2]]).</p>
+
+<div class="tip"><p>Order of supply: the grid first uses the power the generators are making right now, and only draws from the batteries when that is not enough. So the real job of batteries is to <b>absorb peaks</b>: for example, they step in at the moment when 4 Electrolyzers and several pumps start at once.</p></div>
+
+<h2>Power sources at a glance (what you can use in the mid game)</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Generator</th><th>Power</th><th>Fuel / condition</th><th>By-products</th></tr></thead>
+<tbody>
+<tr><td>{{b:ManualGenerator}}</td><td>400 W</td><td>A running Duplicant</td><td>Labor, stress</td></tr>
+<tr><td>{{b:Generator}}</td><td>600 W</td><td>1 kg/s coal</td><td>20 g/s carbon dioxide</td></tr>
+<tr><td>{{b:WoodGasGenerator}}</td><td>300 W</td><td>1.2 kg/s wood</td><td>170 g/s carbon dioxide</td></tr>
+<tr><td>{{b:HydrogenGenerator}}</td><td>800 W</td><td>100 g/s hydrogen</td><td>None</td></tr>
+<tr><td>{{b:MethaneGenerator}}</td><td>800 W</td><td>90 g/s natural gas</td><td>Carbon dioxide, polluted water</td></tr>
+<tr><td>{{b:PetroleumGenerator}}</td><td>2000 W</td><td>2 kg/s petroleum/ethanol/biodiesel</td><td>Carbon dioxide, polluted water</td></tr>
+<tr><td>{{b:SolarPanel}}</td><td>Up to 380 W</td><td>Sunlight from above</td><td>None (7×3, needs glass)</td></tr>
+<tr><td>{{b:SteamTurbine2}}</td><td>Up to 850 W</td><td>Steam above 125 °C</td><td>Deletes heat! See [[s3-1]]</td></tr>
+<tr><td>{{b:PeatGenerator}} (Prehistoric)</td><td>480 W</td><td>1 kg/s peat</td><td>Carbon dioxide, polluted water</td></tr>
+<tr><td>{{b:ReefGenerator}} (Aquatic)</td><td>300 W</td><td>Tidal Spring</td><td>None</td></tr>
+<tr><td>{{b:StaterpillarGenerator}} (Spaced Out!)</td><td>1600 W</td><td>The Plug Slug critter</td><td>None</td></tr>
+</tbody>
+</table></div>
+
+<h2>Other power components</h2>
+<ul>
+<li>{{b:Switch}}: a manual switch. {{b:LogicPowerRelay}}: a switch controlled by a signal; with automation it can cut power to a whole zone.</li>
+<li>{{b:LogicWattageSensor}}: measures the power on a piece of circuit and raises an alarm when it is too high.</li>
+<li>{{b:PowerControlStation}}: in a Power Plant room, a Duplicant who can do tune-ups uses Refined Metal to make <b>Microchips</b>, then uses them to tune up generators, which raises generator output for a while. Only generators in a room that counts as a Power Plant get this bonus; see [[s2-9]].</li>
+<li>The <b>Power Banks</b> and dischargers of the Bionic Booster Pack let you pack power into portable batteries and carry it to places the grid cannot reach; see [[d2]].</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Battery behind the transformer</b>: it can only serve that one zone and cannot help when the backbone is short of power.</li>
+<li><b>Transformer the wrong way round</b>: with input and output swapped, the zone gets no power. Check the input/output markings when you build it.</li>
+<li><b>Thinking generators can overload a wire</b>: wire load counts <b>consumers</b> only. However much your generators make, they never overload a wire (Wiki, "Power Circuits" guide). What actually burns wires is too many consumers running at once on one circuit.</li>
+<li><b>Heavi-Watt Wire through living areas</b>: −25 decor over a radius of 6 tiles makes Duplicant morale drop fast. Use Insulated Conductive Wire (0 decor) in living areas.</li>
+</ul>
+</div>
+
+<quiz>
+<q>A zone has 4 Electrolyzers (120 W each), 8 Gas Pumps (240 W each) and 1 Gas Filter (120 W). Is Conductive Wire (2 kW) enough? Which transformer should you use?</q>
+<a>The total draw is 480 + 1920 + 120 = 2520 W, which is over the 2 kW of Conductive Wire, so it will burn. Use a Large Power Transformer (4 kW) + Insulated Conductive Wire (4 kW) or Heavi-Watt Wire. Or split it into two zones with a small transformer each… but note that a small transformer is only 1 kW, so even two give just 2 kW, which is not enough. Here you want the Large Power Transformer.</a>
+<q>Why should batteries go in front of the transformers?</q>
+<a>A transformer works one way: backbone → zone. A battery on the backbone can supply any zone that runs short. A battery inside one zone serves only that zone: other zones cannot use it when they run short, and surplus generator power on the backbone cannot be stored in it either (the far side of the transformer has a capacity limit).</a>
+<q>A Smart Battery is set to "on below 20%, off above 90%". While the charge slowly drops from 100% to 50%, what state are the generators in?</q>
+<a>Off. Above 90% it sends Red (off), and between 20% and 90% it keeps the last state (off) until the charge drops below 20%; only then does it turn Green and start them. Once started, they run until the charge is above 90%. This hysteresis stops the generators from switching on and off all the time.</a>
+</quiz>

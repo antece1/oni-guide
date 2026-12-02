@@ -1,0 +1,88 @@
+---
+id: s3-7
+stage: 3
+order: 7
+title: Space, part 2: colonizing, mining and interplanetary logistics
+short: Space, part 2
+summary: A second planetoid is not an expedition, it is a second base. Learn to send people and supplies over and bring resources back with cargo bays and ports, the Interplanetary Launcher, the Orbital Cargo Module, Supply Teleporters and space mining.
+pre: s3-6
+time: 1.5 hours
+---
+<div class="one">There are four ways to move goods between planetoids: rocket cargo bays (large amounts, needs a pilot or a Robo-Pilot), the Interplanetary Launcher (200 kg per shot, uses Radbolts, fully automatic), the Orbital Cargo Module (airdrops where there is no platform) and Supply Teleporters (ruins on the map that move liquid/gas/solids continuously).</div>
+
+<h2>Colonizing a second planetoid: the order</h2>
+<ol class="steps">
+<li><b>Scout</b>: reveal the Starmap with a Telescope; send a rocket with a {{b:ScoutModule}} (it releases a Rover, no Duplicant needed) to look at the terrain and the geysers first.</li>
+<li><b>Advance party</b>: a rocket carrying a {{b:PioneerModule}} (lands one Duplicant) + an {{b:OrbitalCargoModule}} (airdrops building materials, food and Oxygen).</li>
+<li><b>Foothold</b>: whoever lands builds Oxygen, a toilet and a bed first, then a second {{b:LaunchPad}}. After that, rockets can land normally and ferry people and goods back and forth.</li>
+<li><b>Settle in</b>: give the new base a "home" with the {{b:ExobaseHeadquarters}}, then close the loops for oxygen, water and food the same way you did in stage 1.</li>
+<li><b>Link up</b>: use the logistics below so the two bases can supply each other.</li>
+</ol>
+
+<h2>Rocket freight</h2>
+<div class="tbl-scroll"><table class="num">
+<thead><tr><th>Cargo bay</th><th>Capacity</th><th>Burden</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>{{b:SolidCargoBaySmall}}</td><td>12,000 kg solid</td><td>4</td><td>200 kg refined metal</td></tr>
+<tr><td>{{b:CargoBayCluster}}</td><td>27,000 kg solid</td><td>6</td><td>1000 kg Steel</td></tr>
+<tr><td>{{b:LiquidCargoBaySmall}}</td><td>9,000 kg liquid</td><td>3</td><td>200 kg refined metal</td></tr>
+<tr><td>{{b:LiquidCargoBayCluster}}</td><td>27,000 kg liquid</td><td>5</td><td>1000 kg Steel</td></tr>
+<tr><td>{{b:GasCargoBaySmall}}</td><td>3,600 kg gas</td><td>2</td><td>200 kg refined metal</td></tr>
+<tr><td>{{b:GasCargoBayCluster}}</td><td>11,000 kg gas</td><td>4</td><td>1000 kg Steel</td></tr>
+<tr><td>{{b:SpecialCargoBayCluster}}</td><td>1 critter</td><td>1</td><td>200 kg refined metal</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Cargo is loaded and unloaded through the <b>ports</b> next to the Rocket Platform: {{b:ModularLaunchpadPortSolid}} (load) and {{b:ModularLaunchpadPortSolidUnloader}} (unload), and the same for liquid and gas. A port must touch the platform or another port.</li>
+<li>Connect the ports to conveyor rails or pipes and loading becomes fully automatic. With a Robo-Pilot Module you can run a scheduled "shuttle" back and forth.</li>
+</ul>
+
+<h2>Interplanetary Launcher: logistics without rockets</h2>
+<card b="RailGun"></card>
+<ul>
+<li>Each payload holds up to 200 kg of solid, liquid or gas. It <b>cannot carry people</b>.</li>
+<li>Launching uses Radbolts: 10 per hex of distance (for Radbolts see [[s3-8]]). The launcher itself stores 1200 kg of cargo and 200 Radbolts.</li>
+<li>Payloads travel 6 hexes per cycle on the Starmap. Unpack them at the destination with a {{b:RailGunPayloadOpener}}, or have Duplicants pick them up after they land.</li>
+<li>The launcher needs a clear path to space above it: of its 5 tiles of width, the left 4 columns must be clear (the rightmost column does not). It does automatic maintenance once every 6 launches.</li>
+<li>A {{b:LandingBeacon}} sets where payloads / airdrops land.</li>
+</ul>
+
+<h2>Supply Teleporters and Teleporters</h2>
+<ul>
+<li>The map may hold a matching pair of ruins: {{b:WarpConduitSender}} and its output end. Once activated (by a Duplicant with the Field Research skill), they keep sending liquid, gas and solids to another planetoid. Use them if you find them: they are the least-effort long-term logistics.</li>
+<li>The Duplicant Teleporter (a ruin) moves Duplicants between two planetoids, saving you crewed rockets.</li>
+</ul>
+
+<h2>Space mining and space POIs</h2>
+<ul>
+<li><b>Resource fields</b>: some hexes on the Starmap are resource fields you can mine (metals, ice, gases and so on). Fit a {{b:NoseconeHarvest}} on top of a rocket (it uses Diamond), then fly there and mine.</li>
+<li>Since 2025-11, <b>mining and collecting are separate</b>: what the Drillcone mines floats in that hex (no limit on the amount), and you then send a rocket with the matching cargo bay to collect it.</li>
+<li><b>Artifacts</b>: wreck POIs let you pick up artifacts ({{b:ArtifactCargoBay}}), which you analyze back home at an {{b:ArtifactAnalysisStation}}. Artifacts also count as Ornaments, which rooms such as the Banquet Hall require ([[s2-9]]).</li>
+<li><b>Data Banks</b>: the {{b:ResearchClusterModule}} collects Data Banks from POIs (used for research, and also the "fuel" of the Robo-Pilot Module).</li>
+</ul>
+
+<h2>Tips for managing several planetoids</h2>
+<ul>
+<li>Research is shared across all planetoids. Duplicants and supplies exist only on their own planetoid and have to be moved by logistics.</li>
+<li>Use the planetoid switcher in the top left to check each one at any time; in the resource panel you can view stock by planetoid.</li>
+<li>Close the loops of each base on its own as "input → processing → output" (oxygen, water, food, power). Logistics only fills gaps; do not let one base depend entirely on another.</li>
+<li>Signals can cross between planetoids: {{b:LogicInterasteroidSender}} / {{b:LogicInterasteroidReceiver}}.</li>
+</ul>
+
+<div class="warn">
+<ul>
+<li><b>Dropping people on a new planetoid with no Oxygen ready</b>: first airdrop an Oxygen Diffuser + Algae, or have the first Duplicant wear an Atmo Suit.</li>
+<li><b>Payloads sent with nobody to unpack them</b>: they land scattered around or take up space. Remember to build a Payload Opener at the destination.</li>
+<li><b>Not enough Radbolts for the Interplanetary Launcher</b>: long shots use more (10 per hex), so get Radbolt production running first.</li>
+<li><b>Thinking mining still needs a cargo bay behind the drill</b>: since 2025-11 they can be separate, so stop dragging a big cargo bay along.</li>
+</ul>
+</div>
+
+<quiz>
+<q>You want to send 1000 kg of Iron back to the main base from a planetoid 4 hexes away with the Interplanetary Launcher. How many shots, and how many Radbolts?</q>
+<a>200 kg per shot means 5 shots. Each shot uses 4 hexes × 10 = 40 Radbolts, 200 Radbolts in total.</a>
+<q>Why do you usually bring "Trailblazer Module + Orbital Cargo Module" to a new planetoid for the first time, instead of ordinary cargo bays?</q>
+<a>A new planetoid has no Rocket Platform yet, so an ordinary rocket cannot land. The Trailblazer Module lands one Duplicant directly, and the Orbital Cargo Module airdrops supplies from orbit. Together they let you build the first platform on the new planetoid.</a>
+<q>What changed about Drillcone mining after 2025-11, and how does it affect rocket design?</q>
+<a>Mined resources become floating resources in that hex, and any rocket with the matching cargo bay can collect them later. So a mining rocket can carry only the Drillcone and fuel, making it light and fast; transport rockets are sent separately with bigger cargo bays.</a>
+</quiz>

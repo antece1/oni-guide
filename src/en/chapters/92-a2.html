@@ -1,0 +1,55 @@
+---
+id: a2
+stage: A
+order: 2
+title: Learning resources and further reading
+short: Learning resources
+summary: Useful material beyond this guide: official update notes, the wiki, community diagrams and tools on GitHub. Each entry notes how current it is. For anything from before 2025, check Gaskets, Super Coolant and Pacu against the master table of version changes.
+time: Use as needed
+---
+<div class="one">When you have a problem, look in this order: the in-game Database (most accurate) → this guide's data tables → the wiki → official update notes → community diagrams and videos (watch the year).</div>
+
+<h2>Official</h2>
+<ul>
+<li><a href="https://forums.kleientertainment.com/game-updates/oni-alpha/">Klei Forums · ONI update notes</a>: the full changes in every version (the source for the version information in this guide).</li>
+<li><a href="https://store.steampowered.com/news/app/457140">Steam news</a>: announcements of DLC releases and big updates.</li>
+<li>The in-game <b>Database</b> (the book icon at the top right): official data for every building, element, critter and plant. Since 2026-11 you can also browse critters and plants by type.</li>
+</ul>
+
+<h2>Wiki</h2>
+<ul>
+<li><a href="https://oxygennotincluded.wiki.gg/">Oxygen Not Included Wiki (English)</a>: the most complete and the fastest to update. Most numbers in this guide come from its data modules and mechanics pages.</li>
+<li><a href="https://oxygennotincluded.wiki.gg/zh/">Oxygen Not Included Wiki (Chinese)</a>: the Chinese version of the same wiki. Its building and element pages use the official Chinese names; some guide pages are not translated yet.</li>
+<li>Guides on the wiki especially worth reading (in English): Guide/Temperature Management, Guide/Self-Powering Oxygen Machine (SPOM), Guide/Liquid Airlock, Guide/Geyser and Vent Taming, Guide/Petroleum Boiler, Guide/Refinery Cooling, Hidden Mechanics.</li>
+</ul>
+
+<h2>Community resources on GitHub</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Project</th><th>What it is</th><th>How current</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/oni-guides/oni-guides">oni-guides/oni-guides</a></td><td>A well-known set of infographic guides in English: SPOM, liquid locks and vacuum, petroleum boiler, self-powered metal volcano taming, Water Geyser taming, Cool Steam Vent taming, active cooling without steel, pipe mechanics and filtering, uses of liquid loops, compact bases, Hatch ranches, infinite storage</td><td>Mostly from around 2020. <b>The material lists are out of date</b> (no Gaskets, for example), but the principles are still useful</td></tr>
+<tr><td><a href="https://github.com/StefanOltmann/oni-seed-browser">StefanOltmann/oni-seed-browser</a> (<a href="https://stefan-oltmann.de/oni-seed-browser">web version</a>)</td><td>A seed browser: filter map seeds by geyser, biome and trait to pick a good map before starting a new save</td><td>Actively updated (2026)</td></tr>
+<tr><td><a href="https://github.com/peterhaneve/ONIMods">peterhaneve/ONIMods</a></td><td>A collection of mods by a well-known mod author, including many related to performance and quality of life</td><td>Actively updated (2026)</td></tr>
+<tr><td><a href="https://github.com/RoboPhred/oni-duplicity">RoboPhred/oni-duplicity</a></td><td>A web-based save viewer/editor (runs locally). Handy for <b>looking</b> at the data in a save</td><td>2024</td></tr>
+<tr><td><a href="https://github.com/Cairath/tools-not-included">Cairath/tools-not-included</a></td><td>An early collection of small ONI tools</td><td>2019, rather old</td></tr>
+</tbody>
+</table></div>
+
+<h2>Calculators and tools</h2>
+<ul>
+<li>This guide's [[a1]]: 8 calculators, with numbers matching the current version.</li>
+<li>The geyser calculator mentioned in the wiki's SPOM guide (ONI Geyser Calculator) can be cross-checked against the geyser calculator in [[a1]].</li>
+</ul>
+
+<h2>This guide's own data and source</h2>
+<ul>
+<li>The site source, build script and data extraction scripts are in this repository's <code>src/</code>, <code>build.py</code> and <code>tools/</code>; the game data is in <code>data/</code> (extracted from the wiki data modules, CC BY-SA 4.0).</li>
+<li>After a game update: pull the wiki data modules again → <code>python3 tools/extract.py</code> → <code>python3 build.py</code>. The data tables and the data cards in chapters update automatically; numbers written by hand in the text must be checked against the new version's update notes.</li>
+</ul>
+
+<h2>When you watch videos</h2>
+<ul>
+<li>Check the publication date first. From before 2025-06, the parts on Super Coolant, Steam Turbine materials, Pacu, Jet Suits and room morale are probably out of date ([[d5]]).</li>
+<li>Check whether it covers the base game or Spaced Out!: rockets, space and radiation are completely different in the two. This guide is written with Spaced Out! on.</li>
+<li>Many brilliant designs depend on a particular seed or a lot of tuning. Understand the principle before you copy them.</li>
+</ul>

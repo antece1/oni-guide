@@ -1,0 +1,105 @@
+---
+id: s2-3
+stage: 2
+order: 3
+title: Automation basics: signals, sensors, logic gates
+short: Automation basics
+summary: Automation means "when you see this → do that". In the mid game, a dozen components and six classic circuits are enough to make your base look after itself.
+pre: s2-2
+time: 50 minutes
+---
+<div class="one">Sensors turn the world into Green/Red signals, logic gates combine the signals, and the result goes to a machine's automation port to turn it on or off. Green = 1 = on, Red = 0 = off.</div>
+
+<h2>Basic rules</h2>
+<ul>
+<li>An {{b:LogicWire}} carries only one signal (Green or Red). An {{b:LogicRibbon}} carries 4 signals; you write and read them with a {{b:LogicRibbonWriter}}/{{b:LogicRibbonReader}}. In the mid game single wires are enough.</li>
+<li>If any one input on a wire is Green, the whole wire is Green (several outputs joined together act as an OR). <b>So do not join the outputs of two sensors directly</b> unless an OR is exactly what you want.</li>
+<li>The automation port on most machines: Green = allowed to work, Red = stopped. With no wire connected, the machine is allowed to work by default.</li>
+<li>Automation components use no power (with a few exceptions), but many need a Refined Metal other than {{e:Steel}}, so you can build them early on.</li>
+</ul>
+
+<h2>The most useful sensors in the mid game</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Sensor</th><th>Detects</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td>{{b:LogicPressureSensorGas}} / {{b:LogicPressureSensorLiquid}}</td><td>Gas pressure / liquid mass in its tile</td><td>Switching pumps, venting Oil Wells, level control</td></tr>
+<tr><td>{{b:LogicTemperatureSensor}}</td><td>Temperature of its tile</td><td>Switching cooling equipment, overheat protection</td></tr>
+<tr><td>{{b:LogicElementSensorGas}}</td><td>Whether its tile holds a certain gas</td><td>Detecting leaks, or whether hydrogen has reached a certain height</td></tr>
+<tr><td>{{b:LogicTimeOfDaySensor}}</td><td>The time within a cycle</td><td>Running lights/pumps only in the daytime, spreading out power use</td></tr>
+<tr><td>{{b:LogicTimerSensor}}</td><td>Switches on and off in a loop of set seconds</td><td>Machines that run intermittently</td></tr>
+<tr><td>{{b:LogicDuplicantSensor}}</td><td>Whether a Duplicant is nearby</td><td>Automatic doors, airlocks</td></tr>
+<tr><td>{{b:LogicCritterCountSensor}}</td><td>Number of critters/eggs in the room</td><td>Controlling breeding in a ranch ([[s3-5]])</td></tr>
+<tr><td>{{b:BatterySmart}}</td><td>Charge level</td><td>Switching generators ([[s2-1]])</td></tr>
+<tr><td>{{b:StorageLockerSmart}}</td><td>Amount stored</td><td>Stopping production when full (since 2026-11 it uses no power, and you can set thresholds)</td></tr>
+</tbody>
+</table></div>
+
+<h2>The logic gates you need in the mid game</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Gate</th><th>What it does</th><th>Example in one line</th></tr></thead>
+<tbody>
+<tr><td>{{b:LogicGateNOT}}</td><td>Inverts</td><td>Turns "Green when the temperature is above X" into "Green only below X"</td></tr>
+<tr><td>{{b:LogicGateAND}}</td><td>Green only when both are Green</td><td>Run the generator only when the battery is low <b>and</b> there is fuel</td></tr>
+<tr><td>{{b:LogicGateOR}}</td><td>Green when either one is Green</td><td>Run the Electrolyzer when either of two places is short of oxygen</td></tr>
+<tr><td>{{b:LogicGateBUFFER}}</td><td>Keeps the output Green for a while after the input turns Red</td><td>Keep a door open a few more seconds so a Duplicant can get through</td></tr>
+<tr><td>{{b:LogicGateFILTER}}</td><td>The output turns Green only after the input has been Green long enough</td><td>Filter out signals that only flash for a moment</td></tr>
+<tr><td>{{b:LogicMemory}}</td><td>A latch: once "Set" goes Green it remembers Green; only when "Reset" goes Green does it clear to Red</td><td>Start pumping only when the pool is full, stop only when it is empty</td></tr>
+</tbody>
+</table></div>
+
+<h2>Six classic circuits</h2>
+<h3>1. Smart Battery controls the generators</h3>
+<p>Connect the output of a Smart Battery directly to your fuel generators. Set it to 20% / 90%. See [[s2-1]].</p>
+
+<h3>2. Temperature-controlled cooling</h3>
+<p>Put a {{b:LogicTemperatureSensor}} where you want to hold the temperature, set it to send Green above 25 °C, and connect it to the cooling equipment. It cools above 25 °C and stops below. Controlling a Thermo Aquatuner this way saves a lot of power.</p>
+
+<h3>3. Level control (hysteresis)</h3>
+<bp title="Pool: pump when full, stop only when empty" caption="① Upper Hydro Sensor: Green above 900 kg → to Set on the Memory Toggle ② Lower Hydro Sensor: Green below 100 kg → to Reset on the Memory Toggle ③ The Memory Toggle output goes to the liquid pump. When the pool rises to the upper point, pumping starts and goes on until the pool is empty. With a single sensor, the pump would switch on and off every few seconds around the threshold.">
+grid:
+###########......
+#wwwwwwwww#......
+#wwwwwwwww#......
+#wwwwwwwww#......
+#wwwwwwwww#......
+###########......
+box 7 3 2 2 Liquid\nPump
+box 12 1 2 2 Memory\nToggle s
+box 1 1 1 1 Sens s
+box 1 4 1 1 Sens s
+pipe auto 1.5,1.5 1.5,0.4 11.5,0.4 11.5,1.5 12,1.5
+pipe auto 1.5,4.5 0.5,4.5 0.5,6.4 11,6.4 11,2.4 12,2.4
+pipe auto 13,3 13,5.6 8,5.6 8,5
+pipe liquid 8,3 8,0 16,0
+mark 1 1 1
+mark 1 4 2
+mark 12 1 3
+</bp>
+
+<h3>4. Run pumps on demand</h3>
+<p>In the room where Oil Wells vent, in the carbon dioxide pit and in the hydrogen store of a SPOM, a single Atmo Sensor (Green above a set value) can control the Gas Pump directly. It pumps when the pressure is high enough and stops when it is done, so the pump does not draw full power at low pressure while moving almost nothing.</p>
+
+<h3>5. Automatic airlock</h3>
+<p>Two {{b:PressureDoor}}s enclose a small space one tile wide, each with its own {{b:LogicDuplicantSensor}}. The outer door opens when someone is near the outside, the inner door when someone is near the inside, and they are interlocked through {{b:LogicGateNOT}}s so both doors can never be open at once. It is more complicated than a liquid lock, but nobody gets wet. In the mid game a liquid lock is the better choice ([[s1-4]]).</p>
+
+<h3>6. Alarms</h3>
+<p>An {{b:LogicAlarm}} shows a notification on screen when it receives a Green Signal. Connect it to signals such as storage nearly full, temperature too high, or hydrogen leaking into the oxygen area. While you are busy down in the oil area, it watches your base for you.</p>
+
+<div class="tip"><p>When debugging, open the automation overlay: a green wire = the signal is Green. Select a sensor to see its current reading. First make sure the reading is right, then check that the wire is connected to the right port (input and output are different terminals).</p></div>
+
+<div class="warn">
+<ul>
+<li><b>Two sensors joined directly to one wire</b>: that makes an OR, and the result is often not what you expect. If you want AND, use an AND Gate.</li>
+<li><b>A sensor in the wrong tile</b>: an Atmo Sensor only sees its own tile. In a dead corner its reading never changes.</li>
+<li><b>Controlling a pump with a single threshold</b>: the pump switches on and off wildly around the threshold, and Duplicants get called over again and again. Use a Memory Toggle, or two thresholds like a Smart Battery.</li>
+</ul>
+</div>
+
+<quiz>
+<q>You want a {{b:LiquidConditioner}} to run only when the liquid in the cooling loop is above 20 °C. Where do you put the sensor and how do you set it?</q>
+<a>Put a {{b:LiquidConduitTemperatureSensor}} on the <b>input</b> pipe of the Thermo Aquatuner (or on the return pipe), set it to send Green above 20 °C, and connect it to the Aquatuner's automation port. When the liquid is cold enough the Aquatuner stops, saving 1200 W.</a>
+<q>What happens when "Set" and "Reset" on a Memory Toggle are Green at the same time? Can this happen in the level-control circuit?</q>
+<a>When Reset is Green, the Memory Toggle clears first (it sends Red). In the level circuit, "above 900 kg" and "below 100 kg" cannot both be true, so there is no conflict.</a>
+<q>Why should you not join the outputs of two temperature sensors on one Automation Wire to mean "start cooling only when both places are too hot"?</q>
+<a>If any one signal on the same wire is Green, the whole wire is Green, which is an OR: it starts as soon as one place is hot. For "only when both are hot", connect the two wires to the two inputs of an AND Gate.</a>
+</quiz>

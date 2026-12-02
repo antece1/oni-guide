@@ -1,0 +1,172 @@
+---
+id: d1
+stage: D
+order: 1
+title: Frosty Planet Pack: turn the cold of sub-zero Ceres into a resource
+short: Frosty Planet Pack
+summary: The Frosty Planet Pack is set on icy Ceres. People and water pipes need warmth, while the cold-climate crops and critters suffer from heat. Learn three new resource lines (wood, Nectar, Mercury) and the cold ranching chain, then repair the Geothermal Heat Pump deep in the planet in the endgame.
+pre: s2-5
+time: 50 min
+---
+<div class="one">On Ceres you manage temperature at both ends: Duplicants and water pipes must stay warm, while the homes of Bonbon Trees, Flox and Bammoths must stay cold all the time. In the mid game, get three lines running: wood (Flox), Nectar (Bonbon Tree) and Mercury (Cinnabar Ore). In the endgame, repair the Geothermal Heat Pump at the planet's core. It has the potential to generate over ten kilowatts.</div>
+
+<h2>Ceres: what a cold start looks like</h2>
+<p>Starting on Ceres (with Spaced Out! on, the Ceres Cluster, the Ceres Minor Cluster and so on) uses most of this pack's content. The map is mainly three cold biomes:</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Biome</th><th>Specialities</th><th>Mid-game use</th></tr></thead>
+<tbody>
+<tr><td>Ice Cave Biome (where you start)</td><td>{{n:WoodDeer}}, {{n:HardSkinBerryPlant}}, {{n:BlueGrass}}, {{n:IceCavesForagePlantPlanted}}</td><td>Wood; early oxygen (Alveo Vera eats ice and carbon dioxide and grows {{e:OxyRock}})</td></tr>
+<tr><td>Cool Pool Biome</td><td>{{e:Ethanol}} lakes, {{n:IceBelly}}, {{n:CarrotPlant}}</td><td>Fuel, meat, {{n:BasicFabric}}</td></tr>
+<tr><td>Nectar Biome</td><td>{{e:Snow}}, {{n:SpaceTree}}, {{n:Seal}}</td><td>{{e:SugarWater}}, ethanol, {{e:Tallow}}</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The {{b:WoodStorage}} next to the Printing Pod holds 20,000 kg of wood. <b>If you take it apart you cannot rebuild it.</b> Have a Flox ranch running before it runs out. Your starting rations are {{n:Pemmican}}, which never spoils.</li>
+<li>Have a Duplicant operate the Research Portal on the map once and you unlock {{b:Campfire}}, {{b:IceKettle}} and {{b:WoodTile}} early.</li>
+</ul>
+
+<h2>Keeping warm: three temperature lines for people, pipes and crops</h2>
+<h3>Duplicants: Chilly Surroundings is not Frostbite</h3>
+<p>Chilly Surroundings depends on the <b>rate of heat loss</b>: lose heat to the surroundings too fast and you get it. Athletics −5, stamina −50% per cycle, stress +10% per cycle. So gases that conduct heat well feel colder:</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Surrounded by</th><th>Normal clothes: affected below</th><th>{{n:Warm_Vest}}</th></tr></thead>
+<tbody>
+<tr><td>{{e:Oxygen}}</td><td>about 0.4 °C</td><td>about −44 °C</td></tr>
+<tr><td>{{e:CarbonDioxide}}</td><td>about −23 °C</td><td>about −97 °C</td></tr>
+<tr><td>{{e:Hydrogen}}</td><td>about 32 °C</td><td>about 25 °C</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>Warm Coat</b> (a base game item): the {{b:ClothingFabricator}} makes one from 4 {{n:BasicFabric}} or {{n:FeatherFabric}} in 180 seconds. On Ceres it is simply work clothing; you can get the fiber by shearing Bammoths.</li>
+<li><b>Heat stations</b>: standing in range of a {{b:Campfire}} or {{b:SpaceHeater}} prevents Chilly Surroundings and Soggy Feet. Shivering people go and warm up by themselves, and afterwards they get Frost Resistant for 0.2 cycle. The Wood Heater's range is about 9 tiles wide × 4 tiles high.</li>
+<li><b>Frostbite</b> is separate: below about −90 °C they lose health directly. Coats and heat stations do not stop it; you need an {{n:Atmo_Suit}} ([[s1-3]]).</li>
+</ul>
+<card b="Campfire"></card>
+<p>A Wood Heater uses no power. It burns 25 g of lumber per second (15 kg per cycle) and gives off 20 kDTU/s of heat and 4 g/s of carbon dioxide, plus 6 tiles of light. Once it reaches 500 °C itself it stops heating up. In the mid game you can replace it with a {{b:SpaceHeater}} (120 W, 18 kDTU/s, power adjustable since 2026-06) and skip the wood deliveries.</p>
+
+<h3>Pipes: the most common freeze damage</h3>
+<p>Liquid that freezes inside a pipe damages the pipe. Freezing points: {{e:Water}} −0.6 °C · {{e:SaltWater}} −7.5 °C · {{e:DirtyWater}} −20.6 °C · {{e:Mercury}} −38.8 °C · {{e:Petroleum}} −57.1 °C · {{e:SugarWater}} −82.5 °C · {{e:Ethanol}} −114 °C. For water pipes crossing cold areas use {{b:InsulatedLiquidConduit}} and keep the water flowing. Use Nectar or ethanol for liquid locks and cooling loops in cold areas (for liquid locks see [[s1-4]]).</p>
+
+<h3>Crops and critters: the problem is heat</h3>
+<p>{{n:SpaceTree}} is uncomfortable above −15 °C and dies above 20 °C; {{n:CarrotPlant}} and {{n:HardSkinBerryPlant}} like −55 to −14 °C; {{n:BlueGrass}} likes −80 to 0 °C; {{n:WoodDeer}} are comfortable at −30 to 10 °C. So <b>don't heat the whole base</b>: keep the living area warm on its own, separate it with Insulated Tiles, and leave farms and ranches in the cold area (for moving heat see [[s2-5]], [[s3-1]]).</p>
+
+<h2>Wood: fuel, building material, decor</h2>
+<p>Since 2026-11 the "Wood" category has been renamed <b>Lumber</b>. {{e:WoodLog}}, {{e:FabricatedWood}} and the Aquatic Planet Pack's {{e:PalmWood}} all count and can replace one another (Plywood does not get Wood's decor bonus).</p>
+<ul>
+<li><b>Sources</b>: a well-fed and happy {{n:WoodDeer}} yields 360 kg when sheared every 6 cycles, which is 60 kg per Flox per cycle; a {{n:SpaceTree}} gives 75 kg per branch (harvesting a branch means less Nectar for a while); a {{b:FabricatedWoodMaker}} presses 90 kg {{n:PlantFiber}} + 10 kg {{e:NaturalResin}} into 100 kg of Plywood.</li>
+<li><b>Burning</b>: one Flox can feed 4 Wood Heaters. A {{b:WoodGasGenerator}} eats 720 kg per cycle to make just 300 W, which takes 12 Flox. Power from lumber is a poor deal, so keep it for heating and processing.</li>
+<li><b>Processing</b>: {{b:EthanolDistillery}} 1 kg/s lumber → 0.5 kg/s ethanol; {{b:Kiln}} 25 kg lumber + 100 kg Clay → 100 kg Ceramic.</li>
+<li><b>Building</b>: buildings made of wood get +50% decor. {{b:WoodTile}} makes walking 25% faster; {{b:WoodenDoor}} (100 kg lumber) lets gas and liquid through like a {{b:Door}} and has no automation connection, so it suits closing off a ranch without blocking airflow; {{b:SnowTile}} conducts heat at only a quarter the rate of ice, but melts above about 0 °C.</li>
+</ul>
+<card b="IceKettle"></card>
+<p>The Ice Liquefier burns wood to melt ice into 25 °C water, 100 kg per batch every 5 seconds. For each degree the ice is below 25 °C, each batch burns about 51 g more wood: ice at 0 °C takes about 1.3 kg per batch, and at −20 °C about 2.3 kg. The pot holds at most 500 kg and Duplicants must carry it away in bottles, so it only suits the early game, for research stations and Wash Basins. In the mid game, melt ice directly with industrial waste heat.</p>
+
+<h2>Nectar and the Bonbon Tree</h2>
+<ul>
+<li><b>Conditions</b>: it likes −75 to −15 °C. Oxygen, polluted oxygen and carbon dioxide are all fine, and <b>it can even live in vacuum</b>. A domesticated one needs 100 kg of snow per cycle as fertilizer.</li>
+<li><b>Growth</b>: a domesticated trunk takes 4.5 cycles to grow, and each branch another 4.5 cycles (18 cycles in the wild). Branches need at least 300 lux to grow, there are 5 at most, and it never dies of old age.</li>
+<li><b>Yield</b>: each branch makes 16 kg of Nectar per cycle above 10,000 lux; below that it drops in proportion. All 5 fully lit is 80 kg/cycle. On sunlight alone it stops at night, so the average never reaches full output.</li>
+<li><b>Uses</b>: feed a {{b:Polymerizer}} to make plastic ([[s2-4]]); feed {{n:Seal}} to get ethanol; heat to 160 °C or cool to −82.5 °C to separate out {{e:Sucrose}}.</li>
+<li><b>Seeds</b>: harvesting drops none. You get them by digging up wild trees, from the trees that Icy Nectar Meteor Shower impacts leave behind, from Care Packages after cycle 24, and from the 20% drop when a Spigot Seal excretes.</li>
+</ul>
+
+<h2>Mercury: Cinnabar Ore and the Mercury Ceiling Light</h2>
+<p>{{e:Cinnabar}} can be used as an ordinary metal ore for buildings, but it turns into mercury gas at 583.5 °C, so don't use it in hot equipment. {{b:MetalRefinery}} turns 100 kg into 100 kg of {{e:Mercury}}; {{b:RockCrusher}} only yields 50 kg of mercury + 50 kg of sand. Liquid mercury exists between −38.8 and 356.8 °C. Its specific heat is only 0.14 (about 1/30 of water), so it is not a good coolant.</p>
+<card b="MercuryCeilingLight"></card>
+<ul>
+<li>After it is switched on it ramps from 0 to 60,000 lux within 60 seconds, and it fades at the same rate when mercury or power is cut. While lit it uses 130 g of mercury per second (78 kg per cycle), supplied by liquid pipe. A saving trick recorded on the wiki: throttling it with a Meter Valve to about 64 g/s still keeps full brightness and halves power and heat.</li>
+<li>It must be mounted under a ceiling. It lights an area 3 tiles wide and 8 tiles high downward: the top 4 rows 60,000 lux, the next 3 rows 30,000, the bottom row 20,000.</li>
+<li>Uses: the Bonbon Tree and the {{n:GasGrass}} that {{n:Moo}}s eat both need 10,000 lux.</li>
+</ul>
+
+<bp title="Bonbon Tree light unit (side view)" caption="① The Mercury Ceiling Light is mounted under the ceiling, with the mercury pipe on the left and power on the right; a 3-tile-wide beam covers the whole crown ② The Bonbon Tree grows on a Farm Tile; deliver 100 kg of snow per cycle as fertilizer; all 5 branches sit above 20,000 lux, so it makes Nectar at full speed ③ The Nectar is taken from the trunk by liquid pipe ④ Insulated Tiles all round, with the room held at −20 to −35 °C: above −15 °C the Bonbon Tree is uncomfortable, below −38.8 °C the mercury freezes." h="10">
+grid:
+IIIIIIIIIII
+I.........I
+I.........I
+I.........I
+I.........I
+I.........I
+I.........I
+I.........I
+IIIIIFIIIII
+pipe liquid 0,1 4,1
+pipe power 6,1 10,1
+pipe liquid 5,7 10,7
+box 4 1 3 1 Mercury lamp
+box 4 5 3 3 Bonbon\nTree k
+flow 5,2 5,4
+text 6.2 3.6 Light ≥20k lux small
+text 5.15 9.6 ↑ Snow as fertilizer small
+mark 2 2 1
+mark 2 6 2
+mark 8 6 3
+mark 0 4 4
+</bp>
+
+<h2>Critters: a cold ranching chain</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Critter</th><th>Eats</th><th>Produces</th><th>Key points</th></tr></thead>
+<tbody>
+<tr><td>{{n:WoodDeer}}</td><td>Pikeapple Bush (grazed directly), {{n:HardSkinBerry}}, {{n:PrickleFlower}}</td><td>360 kg wood / 6 cycles</td><td>Comfortable at −30 to 10 °C; 12 tiles each, 8 at most per room; each needs about 0.6 domesticated Pikeapple Bush</td></tr>
+<tr><td>{{n:GlassDeer}}</td><td>Same + {{e:Katairite}} (20 kg/cycle)</td><td>Grows antlers only if it eats Abyssalite: 60 kg {{e:Glass}} / 6 cycles</td><td>2% of Flox eggs are Shatter Flox, and a high-decor environment raises this; 65% of Shatter Flox eggs are again Shatter Flox</td></tr>
+<tr><td>{{n:IceBelly}}</td><td>Plume Squash Plant, {{n:Carrot}}, {{n:BeanPlantSeed}}, {{n:FriesCarrot}}</td><td>5 Reed Fiber / 10 cycles; {{n:IceBellyPoop}}; 14 Meat when butchered</td><td>16 tiles each, passages 2 tiles high, cannot jump gaps; gives off 1.3 kDTU/s itself</td></tr>
+<tr><td>{{n:GoldBelly}}</td><td>Same</td><td>The crest only grows when it eats Squash Fries; the Rock Crusher turns it into 250 kg {{e:GoldAmalgam}}</td><td>A Bammoth that eats Squash Fries has a higher chance of laying a Regal Bammoth egg</td></tr>
+<tr><td>{{n:Seal}}</td><td>Drinks Nectar straight from the Bonbon Tree, or eats {{e:Sucrose}}</td><td>40 kg ethanol / cycle; 50 kg Tallow when butchered</td><td>Each needs about half of a fully lit domesticated Bonbon Tree</td></tr>
+</tbody>
+</table></div>
+<p><b>Bammoth temperature</b>: what counts is body temperature (comfortable at 30 to 70 °C), and the thick fur makes body temperature much higher than the surroundings. Placed in oxygen at −47 to −7 °C it is just right, which overlaps with the Plume Squash Plant's −55 to −14 °C. In carbon dioxide the heat cannot escape, so it stays overheated and unhappy.</p>
+<p><b>Link it into a chain</b>: seals drink Nectar and make ethanol → ethanol waters Plume Squash Plants (15 kg per plant per cycle; one seal is enough for about 2.7 plants) → Bammoths eat Plume Squash and drop patties → {{b:RockCrusher}} crushes 120 kg of patties into 88 kg {{e:Clay}} + 32 kg {{e:Phosphorite}} → Phosphorite fertilizes Pikeapple Bushes (5 kg per plant per cycle) → Flox graze the bushes and grow wood. The seals' tallow goes to the Deep Fryer to make Squash Fries, which then feed Regal Bammoths. For stable basics see [[s2-8]]; for automated ranches see [[s3-5]].</p>
+
+<h2>New food: the Deep Fryer and Tallow</h2>
+<card b="Deepfryer"></card>
+<p>It must be operated by a Duplicant with the Grilling skill. The data card says it needs a Kitchen; that is old wording in the wiki infobox. The 2026-11 patch notes say its earlier "requires Kitchen" message was a false alert.</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Dish</th><th>Ingredients</th><th>Calories</th><th>Quality</th></tr></thead>
+<tbody>
+<tr><td>{{n:FriesCarrot}}</td><td>1 Plume Squash + 1 kg Tallow</td><td>5400 kcal</td><td>3</td></tr>
+<tr><td>{{n:DeepFriedNosh}}</td><td>6 Nosh Beans + 1 kg Tallow</td><td>5000 kcal</td><td>3</td></tr>
+<tr><td>{{n:DeepFriedFish}} / {{n:DeepFriedShellfish}}</td><td>1 {{n:FishMeat}} or {{n:ShellfishMeat}} + 2 {{n:ColdWheatSeed}} or {{n:FernFood}} + 2.4 kg Tallow</td><td>4200 kcal</td><td>4</td></tr>
+<tr><td>{{n:Pemmican}} ({{b:MicrobeMusher}})</td><td>1 Meat + 1 kg Tallow</td><td>2600 kcal</td><td>2, does not spoil</td></tr>
+</tbody>
+</table></div>
+<p>Tallow mainly comes from butchering Spigot Seals. It melts into {{e:RefinedLipid}} at 80 °C, which a {{b:PetroleumGenerator}} can burn. A Plume Squash is 4000 kcal on its own; add 1 kg of Tallow and it becomes 5400 kcal at quality 3, the best-value upgrade in this pack.</p>
+
+<h2>Endgame: the Geothermal Power Plant</h2>
+<p>Deep in Ceres a Geothermal Power Plant always generates: one 7×8 <b>Geothermal Heat Pump</b> and three 3×4 <b>Geo Vents</b>. You cannot dismantle them, and you cannot turn them off in the world settings.</p>
+<ul>
+<li><b>Repair</b>: deliver 1200 kg of {{e:Steel}} ([[s3-2]]), and the pump's three liquid inputs work. Each vent must be connected once by hand by a Duplicant.</li>
+<li><b>How it works</b>: each round swallows 12,000 kg of liquid, at most 30 kg/s. Once full, 92% is split among the vents and 8% disappears. What comes out is 150 °C hotter than the heat-capacity-weighted average temperature of the input, with a cap of about 1377 °C.</li>
+<li><b>Vents</b>: each can discharge only 15 kg/s. With just one connected, the pump waits half the time; with two it nearly keeps up; with three it never waits.</li>
+<li><b>Bonus minerals</b>: each round also spits out a fixed batch of impurities depending on input temperature. At 95 °C you get {{e:Salt}}, {{e:Granite}}, {{e:Obsidian}}, {{e:Rust}} and so on; above about 2227 °C you also get {{e:Wolframite}} and small amounts of {{e:Fullerene}} and {{e:Niobium}}, which normally need a rocket to obtain. Solids fall as small meteors that hurt no one, so plan to have them swept up.</li>
+<li><b>Clearing the blockage</b>: one vent is blocked by a fossilised patty that has turned to lead. Run one round with a weighted input temperature of at least about 179 °C, so that the output is above lead's melting point of 327.5 °C and flushes it out. Doing so earns the Full Steam Ahead achievement and the Shiny Coprolite keepsake.</li>
+</ul>
+<p><b>Power</b>: feed the 95 °C return water of a {{b:SteamTurbine2}} back in and it comes out as steam at about 245 °C. The wiki estimates about 266 kg of water must be topped up each round and about 17,700 kDTU/s of heat is usable, or about 17 kW if turbines recover all of it. At up to 850 W each, that takes about 20 turbines. For how to build a steam room see [[s3-4]], [[s4-3]].</p>
+
+<div class="new">
+<ul>
+<li>2025-11 (U57): added {{n:GlassDeer}} and {{b:WoodenDoor}}; buildings made of wood get +50% decor (the base decor of Wood Tile and Wood Block was lowered to match); every version gained Plywood and the Plywood Press; Bionic Duplicants' new Climate Control skill is immune to Chilly Surroundings.</li>
+<li>2026-06 (U59): {{b:SpaceHeater}} power can be set with a slider; the Aquatic Planet Pack's Gum Wood also counts as Lumber.</li>
+<li>2026-11 (U60): the "Wood" category was renamed "Lumber"; statuses were renamed "Growing Antlers", "Growing Fur" and "Growing Regal Bammoth Crest"; the Wicker Door gained a little decor; the Deep Fryer no longer falsely reports that it needs a Kitchen; fixed Geo Vents emitting extra matter at low frame rates.</li>
+</ul>
+</div>
+
+<div class="warn">
+<ul>
+<li><b>Heating the whole base</b>: Bonbon Trees, Plume Squash, Pikeapple Bushes and Flox all get uncomfortable or even die from heat.</li>
+<li><b>Running water pipes straight through the ice caves</b>: water freezes at −0.6 °C and the pipe breaks. Use insulated pipes, or switch to ethanol or Nectar in cold areas.</li>
+<li><b>Bonbon Tree room too cold</b>: below −38.8 °C the mercury in the Mercury Ceiling Light freezes, the light dims and Nectar output drops.</li>
+<li><b>Treating the Wood Pile as a permanent supply</b>: 20 t, and once it is used up it cannot be rebuilt.</li>
+<li><b>Keeping Bammoths in carbon dioxide</b>: heat cannot escape, so they stay overheated and unhappy.</li>
+<li><b>Feeding Shatter Flox only Pikeapples</b>: without Abyssalite they grow no glass antlers.</li>
+</ul>
+</div>
+
+<quiz>
+<q>The Barracks holds oxygen at −10 °C. Will a Duplicant in normal clothes get Chilly Surroundings? And in a Warm Coat?</q>
+<a>In oxygen, normal clothes are affected below about 0.4 °C, so yes. A Warm Coat holds until about −44 °C, so no. This only concerns Chilly Surroundings; a coat does not stop Frostbite below about −90 °C.</a>
+<q>How much wood does a full Flox stable (8 of them, well fed and happy) make per cycle? How many Wood Heaters can it feed, and is it enough for one Wood Burner?</q>
+<a>8 × 60 = 480 kg/cycle. Wood Heaters use 15 kg/cycle each, so it feeds 32. A Wood Burner needs 720 kg/cycle, so it covers only two thirds of the time, about 200 W on average. Lumber is far better spent on heating and firing Ceramic than on power.</a>
+<q>You feed the 95 °C return water of Steam Turbines to the Geothermal Heat Pump, but only one vent is connected. What comes out, and what is the problem?</q>
+<a>Steam at about 245 °C (95 + 150), plus a fixed batch of impurity minerals. The problem is throughput: the pump swallows up to 30 kg/s but one vent discharges only 15 kg/s, so the pump waits half the time. Connect at least one more. Also, 8% of the liquid disappears each round, so you must keep topping up the water.</a>
+</quiz>

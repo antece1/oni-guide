@@ -1,0 +1,100 @@
+---
+id: s3-5
+stage: 3
+order: 5
+title: Large-scale and automated ranching
+short: Automated ranches
+summary: Mid-game stables need someone to count heads, move eggs and refill feed. Late game, you hand all of that to sensors, Auto-Sweepers and conveyor rails, and the ranch becomes a steady biological factory.
+pre: s2-8
+time: 1 hour
+---
+<div class="one">The heart of an automated ranch is population control. A Critter Sensor counts the critters in the room and turns on the pick-up point to send the extras away. Auto-Sweepers load eggs and products onto rails, which take them to be hatched, cracked or stored.</div>
+
+<h2>The automation parts a stable needs</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Part</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>{{b:LogicCritterCountSensor}}</td><td>Counts the critters in the room (you choose whether eggs count too) and outputs green above the set value</td></tr>
+<tr><td>{{b:CritterPickUp}}</td><td>Hands the surplus critters in this room to Duplicants to carry away (a rancher catches them)</td></tr>
+<tr><td>{{b:CritterDropOff}}</td><td>In another room, set how many critters you want; delivered critters are released here</td></tr>
+<tr><td>{{b:SolidTransferArm}}</td><td>Picks up eggs, products and feed within range and puts them in a Conveyor Loader or a feeder</td></tr>
+<tr><td>{{b:SolidConduitInbox}} / conveyor rail / {{b:SolidConduitOutbox}}</td><td>Sends things elsewhere</td></tr>
+<tr><td>{{b:EggIncubator}}</td><td>Speeds up hatching; can be set to run continuously</td></tr>
+<tr><td>{{b:EggCracker}}</td><td>Egg → Raw Egg + Egg Shell (a source of Lime)</td></tr>
+<tr><td>{{b:ShearingStation}} / {{b:MilkingStation}}</td><td>Shears Dreckos, Flox and others; milks Gassy Moos and others (since 2026-06 the Milking Station needs 4 Gaskets)</td></tr>
+<tr><td>{{b:CritterCondo}}, {{b:MilkFeeder}}</td><td>Raise happiness: the condo gives +1 (for 1 cycle), and drinking Brackene from the fountain gives +5</td></tr>
+</tbody>
+</table></div>
+<p>Buildings that need an operator (Shearing Station, Incubator, Grooming Station, Milking Station) need a Duplicant with the right Critter Ranching skill.</p>
+
+<h2>A typical workflow: the Hatch ranch</h2>
+<bp title="Automated Hatch ranch (sketch)" caption="① The stable: Grooming Station + feeder + Critter Sensor ② An Auto-Sweeper picks up both the eggs the Hatches lay and the Coal they excrete, and loads them onto the rail ③ Rail filters send eggs to the hatching area or the Egg Cracker, and Coal to storage ④ The Critter Sensor is set to turn on the pick-up point above 8 critters, and a rancher moves the extra Hatches to the culling room or another ranch. The same Auto-Sweeper can also refill the feeder from the rail.">
+grid:
+###########...........
+#.........#...........
+#.........#...........
+#.........#...........
+#.........#...........
+#.........#...........
+#.........#...........
+###########...........
+box 1 4 2 3 Grooming\nStation
+box 3 5 1 2 Feed t
+box 5 6 3 1 Auto-Sweeper t
+box 8 5 1 2 Load t
+box 9 1 1 1 Sens s
+box 9 4 1 3 Pick\nUp x
+box 13 1 3 2 Hatching\narea k
+box 13 4 2 2 Egg\nCracker m
+box 18 4 1 2 Store t
+pipe rail 8.5,5 8.5,0.4 12,0.4 12,1.5 13,1.5
+pipe rail 12,1.5 12,4.5 13,4.5
+pipe rail 12,4.5 12,6.6 17,6.6 17,4.5 18,4.5
+pipe auto 9.5,1.5 9.5,4
+mark 1 4 1
+mark 5 6 2
+mark 12 3 3
+mark 9 1 4
+</bp>
+<ul>
+<li>To split traffic on the rail, use a {{b:SolidFilter}} (so only eggs take one branch), or a Conveyor Rail Element Sensor + a shutoff.</li>
+<li>The hatching area can be another stable. Eggs hatch there on their own, and once the young grow up, a Critter Drop-Off refills whichever stable is short.</li>
+<li>Culling: the simplest way is to give an Attack order on the extra critters in the info panel (a Duplicant kills them and they drop Meat). The fully automatic way is to send them to a room that kills them (wrong temperature, or flooded, for example). The community has many designs; pick one you like.</li>
+</ul>
+
+<h2>Rules for maximum output</h2>
+<ul>
+<li><b>Happiness drives reproduction</b> (since 2026-06 it scales directly with happiness): grooming + condo + fountain + no crowding. Stack up the happiness and eggs come noticeably faster.</li>
+<li><b>Space is counted per critter</b>: room tiles ÷ the space each critter needs. Go over and they are crowded, and happiness drops. A stable is at most 96 tiles.</li>
+<li><b>Morphs come from diet</b>: feeding a certain food raises the chance of a morph egg (Hatches eating metal ore produce Smooth Hatches, and so on). Set up a dedicated breeding room on the morph diet, then distribute what hatches.</li>
+<li><b>Wild critters are useful too</b>: untamed critters eat only 1/4 and produce 1/4, but need no care. For example, use a large area of wild Hatches to get rid of waste rock.</li>
+<li>{{b:GravitasCreatureManipulator}} (a ruin found on the map): scans critters and makes their offspring more likely to be morphs.</li>
+</ul>
+
+<h2>Three automated ranches worth building</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Ranch</th><th>Output</th><th>Key points</th></tr></thead>
+<tbody>
+<tr><td>{{n:DreckoPlastic}} (in Hydrogen)</td><td>About 50 kg Plastic per critter per cycle</td><td>Fill the room with Hydrogen; shear at a Shearing Station; feed Mealwood or Bristle Blossom (they eat the whole plant, so you can grow the plants inside the stable)</td></tr>
+<tr><td>{{n:HatchMetal}}</td><td>100 kg metal ore → 75 kg refined metal per critter per cycle</td><td>Refill the feeder with ore using an Auto-Sweeper; better than a Rock Crusher, and uses no power</td></tr>
+<tr><td>{{n:Moo}} + {{n:GasGrass}}</td><td>Natural Gas, Brackene</td><td>Gas Grass needs Liquid Chlorine irrigation (0.5 kg per plant per cycle); use the Brackene in a fountain to raise happiness, or feed it to other critters</td></tr>
+</tbody>
+</table></div>
+
+<div class="warn">
+<ul>
+<li><b>The sensor is not set to count eggs</b>: when the eggs hatch, the count suddenly goes over the limit. Decide whether eggs should count based on your workflow.</li>
+<li><b>The Auto-Sweeper takes the feed too</b>: it picks up everything allowed within its range. In its filter, tick only eggs and products.</li>
+<li><b>No airlock at the stable door</b>: Hydrogen from the Drecko ranch and Natural Gas from the Gassy Moos leak everywhere.</li>
+<li><b>Nobody operates the Incubator</b>: a Duplicant with the ranching skill has to tend it regularly.</li>
+</ul>
+</div>
+
+<quiz>
+<q>What is the most Glossy Dreckos a 96-tile stable can hold? If all are tame and happy, roughly how much Plastic do you get per cycle?</q>
+<a>Each Drecko needs 12 tiles, so 96 ÷ 12 = 8. At about 50 kg per cycle each, that is about 400 kg per cycle in total. That beats one Polymer Press (300 kg per cycle), with no Petroleum used and no heat.</a>
+<q>Why is "Critter Sensor + pick-up point" the heart of an automated ranch?</q>
+<a>The biggest problem in ranching is losing control of numbers: too much breeding means crowding, falling happiness and stalled reproduction. The sensor counts, and when the limit is passed the pick-up point sends the extras away. The population always stays at the uncrowded maximum, so the ranch keeps producing at full rate.</a>
+<q>You want more and more Smooth Hatches. How do you design the workflow?</q>
+<a>Set up a breeding stable whose feeder holds only metal ore (this raises the chance of Smooth Hatch eggs). Auto-Sweepers put the eggs on a rail, and a Solid Filter sends Smooth Hatch eggs to be hatched and ordinary Hatch eggs to the Egg Cracker or another ranch. The Smooth Hatches that hatch go through a Critter Drop-Off to refill the production stable.</a>
+</quiz>

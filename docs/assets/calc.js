@@ -1,11 +1,12 @@
 /* 交互计算器。每个 <div class="calc" data-calc="类型"> 由这里渲染。数字全部来自游戏数据（见各计算器下方说明）。 */
 (function () {
-  var REL = document.body.getAttribute('data-rel') || '';
+  var REL = document.body.getAttribute('data-arel') || '';
+  var EN = document.documentElement.lang === 'en', NI = EN ? 1 : 0;   // 英文页用 calc.en.js（构建时按 src/en/calc.json 替换生成）
   var EL = null;
   function f(x, d) {
     if (x === null || x === undefined || isNaN(x)) return '—';
     d = d === undefined ? (Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 10 ? 1 : 2) : d;
-    return Number(x).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return Number(x).toLocaleString(EN ? 'en-US' : 'zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html !== undefined) e.innerHTML = html; return e; }
   function num(box, name) { var i = box.querySelector('[name="' + name + '"]'); return i ? parseFloat(i.value) : NaN; }
@@ -32,8 +33,8 @@
       var sel = box.querySelector('[name=el]');
       loadEl(function () {
         var ids = Object.keys(EL).filter(function (k) { return EL[k][2] !== 'Solid' || ['Copper', 'Steel', 'Iron', 'Gold', 'Aluminum', 'IgneousRock', 'Granite', 'Ceramic', 'Glass', 'Tungsten', 'SandStone', 'Obsidian', 'Katairite'].indexOf(k) >= 0; });
-        ids.sort(function (a, b) { return EL[a][0].localeCompare(EL[b][0], 'zh'); });
-        sel.innerHTML = ids.map(function (k) { return '<option value="' + k + '"' + (k === 'Water' ? ' selected' : '') + '>' + EL[k][0] + '（' + EL[k][1] + '）</option>'; }).join('');
+        ids.sort(function (a, b) { return EL[a][NI].localeCompare(EL[b][NI], EN ? 'en' : 'zh'); });
+        sel.innerHTML = ids.map(function (k) { return '<option value="' + k + '"' + (k === 'Water' ? ' selected' : '') + '>' + EL[k][NI] + '（' + EL[k][1 - NI] + '）</option>'; }).join('');
         go();
       });
     },
@@ -215,7 +216,7 @@
     ['米虱木 → 腌制米虱（3 个米虱 → 1800）', 200, '电动烤炉'],
     ['毛刺花 → 生吃浆果', 266.7, '20 kg 水/周期，要光'],
     ['毛刺花 → 炙烤刺果（1 → 2000，品质 1）', 333.3, '电动烤炉'],
-    ['夜幕菇 → 生吃蘑菇', 320, '4 kg 黏液/周期，二氧化碳里，要黑'],
+    ['夜幕菇 → 生吃蘑菇', 320, '4 kg 菌泥/周期，二氧化碳里，要黑'],
     ['夜幕菇 → 煎蘑菇（1 → 2800，品质 1）', 373.3, '电动烤炉'],
     ['沼浆笼 → 生吃', 278.8, '40 kg 污染水/周期，要黑'],
     ['水草 → 海生菜（生吃）', 400, '20 kg 盐水/周期'],
@@ -267,7 +268,7 @@
       return table([
         ['速度', f(speed, 2) + ' 格/周期'],
         ['射程', f(range, 1) + ' 格'],
-        ['往返 ' + dist + ' 格够不够', okbad(range >= dist * 2, '够，往返用掉 ' + f(dist * 2 * e[3]) + ' ' + (e[5].indexOf('个') >= 0 ? '个' : 'kg'), '不够往返（只够单程 ' + f(range, 1) + ' 格），目的地要能补给')],
+        ['往返 ' + dist + ' 格够不够', okbad(range >= dist * 2, '够，往返用掉 ' + f(dist * 2 * e[3]) + ' ' + (e[0].indexOf('辐射粒子') >= 0 ? '个' : 'kg'), '不够往返（只够单程 ' + f(range, 1) + ' 格），目的地要能补给')],
         ['单程耗时', f(dist / speed, 1) + ' 周期'],
         ['需要氧化剂', e[6] ? f(fuel * ox) + ' kg' : '不需要'],
         ['火箭最高高度', e[4] + ' 格（所有模块高度之和不能超过）']

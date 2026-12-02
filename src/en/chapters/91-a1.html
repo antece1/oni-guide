@@ -1,0 +1,56 @@
+---
+id: a1
+stage: A
+order: 1
+title: All calculators
+short: Calculators
+summary: The 8 calculators used in this guide, all on one page: heat, SPOM, petroleum chain, geysers, Steam Turbine, wires, farming, rockets. The numbers come from game data, and changing an input recalculates live.
+time: Use as needed
+---
+<div class="one">Learn the principle in the chapter first, then come here and work out the numbers for your own save. Each calculator lists the formula and data source it uses underneath.</div>
+
+<h2 id="heat">Heat</h2>
+<p>The heat needed to warm or cool any material, plus a comparison with the scale of the Thermo Aquatuner and the Steam Turbine. For the principle see [[s1-1]].</p>
+<calc type="heat"></calc>
+
+<h2 id="spom">Electrolysis / SPOM</h2>
+<p>How many Electrolyzers feed how many people, how many generators the hydrogen can run, and whether it can power itself. See [[s1-2]].</p>
+<calc type="spom"></calc>
+
+<h2 id="oil">Petroleum chain</h2>
+<p>Oil well → refinery or petroleum boiler → power/plastic: the accounts for power, water and carbon dioxide. See [[s1-6]], [[s3-3]].</p>
+<calc type="oil"></calc>
+
+<h2 id="geyser">Average geyser output</h2>
+<p>Enter the geyser parameters you see after analysis to get the long-term average, the storage you need and the pump capacity. See [[s2-6]].</p>
+<calc type="geyser"></calc>
+
+<h2 id="turbine">Steam Turbine + Thermo Aquatuner</h2>
+<p>Given the steam temperature, coolant and number of Thermo Aquatuners, work out how many turbines you need and the net power. See [[s3-1]].</p>
+<calc type="turbine"></calc>
+
+<h2 id="wire">Wire load</h2>
+<p>Will a stretch of circuit burn out its wires, and is the transformer big enough? See [[s2-1]].</p>
+<calc type="wire"></calc>
+
+<h2 id="farm">Farming</h2>
+<p>How many plants each person needs, and how much you save by cooking. See [[s2-7]].</p>
+<calc type="farm"></calc>
+
+<h2 id="rocket">Rocket</h2>
+<p>Speed, range, whether there is enough for the return trip, and how much oxidizer you need. See [[s3-6]].</p>
+<calc type="rocket"></calc>
+
+<h2>Quick formula reference</h2>
+<table>
+<tbody>
+<tr><td>Heat</td><td>Q (DTU) = mass (g) × specific heat × ΔT</td></tr>
+<tr><td>Thermo Aquatuner heat moved</td><td>specific heat × flow (kg/s) × 14 → kDTU/s; power fixed at 1200 W</td></tr>
+<tr><td>Steam Turbine power</td><td>(85/21) × flow × (T − 95) W, capped at 850 W at full flow 2 kg/s and ≥ 200 °C</td></tr>
+<tr><td>Steam Turbine heat deleted</td><td>4.179 × flow × (T − 95) kDTU/s; own heat = heat deleted/10 + 4</td></tr>
+<tr><td>Geyser long-term average</td><td>eruption rate × eruption time/length of each round × active cycles/total cycles</td></tr>
+<tr><td>Rocket speed / range</td><td>thrust ÷ total burden; fuel ÷ fuel used per hex</td></tr>
+<tr><td>Stable capacity</td><td>room tiles ÷ space per critter (mostly 12 tiles)</td></tr>
+<tr><td>Radbolt collection</td><td>every 10 rads/cycle → 1 per cycle</td></tr>
+</tbody>
+</table>

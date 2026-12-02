@@ -1,0 +1,125 @@
+---
+id: s3-1
+stage: 3
+order: 1
+title: Active cooling: Thermo Aquatuner + Steam Turbine
+short: Active cooling
+summary: The Thermo Aquatuner moves heat; the Steam Turbine deletes it and makes power along the way. This pair (players call it AT-ST) is the foundation of all late-game high-temperature industry.
+pre: s2-5
+time: 1.5 hours (including building)
+---
+<div class="one">Coolant passing through the Thermo Aquatuner drops by 14 °C, and all that heat piles up on the Aquatuner itself. Put the Aquatuner in a sealed steam room and the heat boils water into Steam. The Steam Turbine on top of the room eats Steam above 125 °C and returns 95 °C water: the heat is deleted, and you get power.</div>
+
+<h2>The two machines</h2>
+<card b="LiquidConditioner"></card>
+<card b="SteamTurbine2"></card>
+<ul>
+<li><b>Thermo Aquatuner</b>: cools every liquid packet by 14 °C, whatever its size. So heat moved = specific heat × flow × 14. A full pipe of Water (10 kg/s) is about 585 kDTU/s; a full pipe of Super Coolant is about 1182 kDTU/s. It uses 1200 W, <b>the same whatever the packet size</b>, so always feed it a full pipe.</li>
+<li><b>Steam Turbine</b>: draws Steam from <b>below</b> the row of tiles under its feet (5 inlets, 0.4 kg/s each). The Steam must be ≥ 125 °C, and the turbine itself must stay <b>below 100 °C</b> or it stalls (it does not break, but it does not work). Power = (85/21) × flow × (Steam temperature − 95) W, capped at 850 W at full flow and 200 °C.</li>
+<li>Heat the turbine deletes = 4.179 × flow × (T − 95) kDTU/s, about 878 kDTU/s at full load. Its own heat output = 1/10 of the heat deleted + 4 kDTU/s, and the cooling loop has to carry that part away.</li>
+</ul>
+
+<div class="new"><p>Since 2026-06 (U59), the Steam Turbine is built from <b>800 kg refined metal + 4 Gaskets</b> (it used to need 200 kg Plastic). Gaskets are made from Plastic or Rubber at the Crafting Station, see [[s2-4]]. In The Bionic Booster Pack, since 2026-11 the Advanced Construction Booster unlocks building the Steam Turbine instead of the Engineering Booster.</p></div>
+
+<h2>The standard build</h2>
+<bp title="AT-ST cooling core (side view)" caption="① Steam Turbine, sitting on a row of Insulated Tiles; Steam below is drawn in from under the tiles ② Steam room: fully enclosed in Insulated Tiles, with a layer of water left at the bottom ③ Thermo Aquatuner (made of Steel), inside the steam room, so all its heat goes to the Steam ④ Thermo Sensor: stops the Aquatuner when the steam room is too hot ⑤ The 95 °C water from the turbine returns to the steam room through a Liquid Vent and is reused ⑥ Coolant: first runs through radiant pipe in the turbine room to cool the turbine, then goes to the area on the right to pick up heat, and finally returns to the Aquatuner.">
+grid:
+IIIIIIIIIIIII........
+IhhhhhhhhhhhI........
+IhhhhhhhhhhhI........
+IhhhhhhhhhhhI........
+IIIIIIIIIIIII........
+IsssssssssssI........
+IsssssssssssI........
+IsssssssssssI........
+IwwwwwwwwwwwI........
+IIIIIIIIIIIII........
+box 4 1 5 3 Steam Turbine p
+box 2 7 2 2 Aqua-\ntuner
+box 6 6 1 1 Temp s
+box 9 8 1 1 Vent x
+box 15 1 5 3 Area to cool x
+pipe ins 3,7 3,4
+pipe rad 3,3.6 10.5,3.6
+pipe ins 10.5,3.6 13.5,3.6 13.5,2 15,2
+pipe rad 15,2 19,2
+pipe ins 19,2 19.6,2 19.6,9.6 2,9.6 2,8.5
+pipe liquid 8,1 8,0.4 11.6,0.4 11.6,8 9.5,8
+pipe auto 6.5,6.5 6.5,7.5 4,7.5
+mark 4 1 1
+mark 1 5 2
+mark 2 7 3
+mark 6 5 4
+mark 9 7 5
+mark 15 1 6
+text 1.2 1.6 Turbine rm + H₂ small
+text 7.4 5.8 Steam ≥ 125 °C small
+</bp>
+
+<h3>Why it is laid out this way</h3>
+<ul>
+<li><b>The turbine room and the steam room are fully separated</b> (by the row of Insulated Tiles in the middle). The turbine must be cool (below 100 °C) and the steam room hot (above 125 °C). The two must never connect.</li>
+<li><b>Coolant goes through the turbine room first</b>: coolant is coldest right after the Aquatuner, so cool the turbine first to make sure it never stalls, then send it on to do the real work. Put 1–2 kg of Hydrogen in the turbine room to help the pipe and the turbine exchange heat.</li>
+<li><b>Build the Aquatuner from Steel</b>: the steam room stays at 125–200 °C, and the default material overheats at 125 °C. Steel adds +200 °C, so it overheats only at 325 °C. Before you have Steel, Gold Amalgam will just about do, but you must keep the steam room cooler.</li>
+<li><b>Leave a layer of water in the steam room</b>: pour in a few hundred kg of water at the start. The Aquatuner boils it into Steam, and the turbine's 95 °C water flows back, so it cycles and no water is used up.</li>
+<li>The turbine works as long as some of its inlets are unblocked. With Steam below 200 °C, the more inlets open, the more power it makes.</li>
+</ul>
+
+<h2>Do the math: how many turbines, and do you lose power?</h2>
+<calc type="turbine"></calc>
+<table class="num">
+<thead><tr><th>Coolant (full pipe, 10 kg/s)</th><th>Heat moved by the Aquatuner</th><th>Turbines needed at balance</th><th>Turbine power</th><th>Net power</th></tr></thead>
+<tbody>
+<tr><td>Water / Polluted Water (4.179)</td><td>585 kDTU/s</td><td>1 (about 67% load)</td><td>about 567 W</td><td><b>about −633 W</b></td></tr>
+<tr><td>Petroleum (1.76)</td><td>246 kDTU/s</td><td>1 (about 28% load)</td><td>about 239 W</td><td>about −961 W</td></tr>
+<tr><td>Super Coolant (8.44)</td><td>1182 kDTU/s</td><td>2 (about 67% load each)</td><td>about 1144 W</td><td><b>about −56 W</b></td></tr>
+</tbody>
+</table>
+<p>(For 200 °C Steam and a full pipe of coolant. In steady state, the heat the turbine deletes = the heat the Aquatuner moves into the steam room. The turbine's own heat (deleted heat ÷ 10 + 4) is carried off by the coolant and uses up part of what the Aquatuner can move, so the cooling actually left for other places is about 10% less.) What this tells you:</p>
+<ul>
+<li>With water as coolant, removing 585 kDTU per second costs you about 630 W. That is <b>worth it</b>: nothing else deletes this much heat this cheaply.</li>
+<li>With Super Coolant, the same Aquatuner moves twice the heat, two turbines each run at about 2/3 load, and you lose only about 56 W, almost no power. That is why everyone wants Super Coolant in the very late game ([[s4-1]]).</li>
+</ul>
+
+<h2>Choosing a coolant</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Coolant</th><th>Specific heat</th><th>Lowest safe Aquatuner inlet temperature</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>{{e:Water}}</td><td>4.179</td><td>about 13.4 °C</td><td>Outlet = inlet − 14 °C; freezes at −0.6 °C, any colder and the outlet freezes and breaks the pipe</td></tr>
+<tr><td>{{e:DirtyWater}}</td><td>4.179</td><td>about −6.6 °C</td><td>Best mid-game choice: moves as much heat as water, freezes at −20.6 °C</td></tr>
+<tr><td>{{e:Brine}}</td><td>3.4</td><td>about −8.5 °C</td><td>Freezes at −22.5 °C</td></tr>
+<tr><td>{{e:Petroleum}}</td><td>1.76</td><td>about −43 °C</td><td>Moves little heat, but good for deep freezing</td></tr>
+<tr><td>{{e:SuperCoolant}}</td><td>8.44</td><td>about −257 °C</td><td>King of the very late game; freezes only at −271 °C</td></tr>
+</tbody>
+</table></div>
+<p>Put a {{b:LiquidConduitTemperatureSensor}} at the Aquatuner's inlet: when the coolant is already cold enough (for example below 10 °C), it outputs red and stops the Aquatuner. This also keeps the coolant from getting colder and colder until it freezes.</p>
+
+<h2>Build steps</h2>
+<ol class="steps">
+<li><b>Prepare</b>: Steel ([[s3-2]]; use Gold Amalgam until you have it), 800 kg refined metal + 4 Gaskets (turbine), Insulated Tiles, insulated pipe, radiant pipe, a Thermo Sensor, and a Duplicant with Electrical Engineering.</li>
+<li><b>Dig out a steam room of about 11 × 4 + a turbine room of 11 × 3 above it</b>, with a row of Insulated Tiles between them and Insulated Tiles all around.</li>
+<li>Build the turbine first (on that row of Insulated Tiles), then the Aquatuner, Liquid Vent and Thermo Sensor inside the steam room.</li>
+<li>Connect the pipes: the coolant loop, and the turbine's water output → the Liquid Vent in the steam room. Connect power: turbine output to the main line, the Aquatuner to the branch after a Large Power Transformer (1200 W).</li>
+<li>Fill the steam room with about 400–800 kg of water (pipe it in through a Liquid Vent and remove that afterwards, or use bottles). Put a kilogram or two of Hydrogen in the turbine room.</li>
+<li>Seal every entrance (the last Duplicant leaves through a liquid lock). Switch it on and watch the steam room slowly rise above 125 °C until the turbine starts turning.</li>
+<li>Set the Thermo Sensor: stop the Aquatuner when the steam room is above 200 °C (hotter makes no more power and only makes the turbine harder to cool).</li>
+</ol>
+
+<div class="warn">
+<ul>
+<li><b>The turbine stalls</b>: it is above 100 °C. Check that the coolant passes through the turbine room first, and that the turbine room contains a gas that conducts heat.</li>
+<li><b>The steam room leaks</b>: one ordinary tile or an unsealed door, and Steam escapes with its heat and warms the base.</li>
+<li><b>The Aquatuner is not getting a full pipe</b>: power use stays the same but heat moved depends on packet size, so half a pipe means half the efficiency. Use a buffer (a Liquid Reservoir or a bridge loop) to keep packets full.</li>
+<li><b>The coolant freezes</b>: with water as coolant and no temperature sensor, the outlet freezes after a few dozen cycles, the pipe breaks and the whole system stops.</li>
+<li><b>Aquatuner made of Copper Ore</b>: Copper Ore has no overheat bonus, so it overheats at 125 °C and breaks as soon as the steam room is hot. Use Steel (+200 °C).</li>
+</ul>
+</div>
+
+<quiz>
+<q>With Petroleum as coolant, how much heat does the Aquatuner move per second at a full pipe? With only half a pipe (5 kg packets), what are the power use and the heat moved?</q>
+<a>Full pipe: 1.76 × 10 × 14 ≈ 246 kDTU/s. Half a pipe: heat moved halves to about 123 kDTU/s, but power use is still 1200 W. So always make sure the pipe is full.</a>
+<q>Why should coolant leaving the Aquatuner go through the turbine room first instead of the area you want to cool?</q>
+<a>The turbine only works below 100 °C, and it produces heat itself (1/10 of the heat deleted + 4 kDTU/s). Coolant fresh from the Aquatuner is coldest, so use it first to keep the turbine from stalling. If it went to the cooling area first, it would come back warm and might not hold the turbine down.</a>
+<q>With the same Aquatuner, why do you need two turbines after switching to Super Coolant?</q>
+<a>Super Coolant's specific heat is 8.44, about twice that of water, so a full pipe moves about 1182 kDTU per second into the steam room. One turbine at full load deletes at most about 878 kDTU/s. It cannot keep up and the steam room gets hotter and hotter, so you need two. Together they delete 1182 kDTU/s at about 2/3 load each and make about 1.14 kW, which nearly covers the Aquatuner's 1.2 kW.</a>
+</quiz>

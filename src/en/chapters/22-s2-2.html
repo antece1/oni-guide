@@ -1,0 +1,97 @@
+---
+id: s2-2
+stage: 2
+order: 2
+title: Pipe mechanics: packets, priority, filters and valves
+short: Pipe mechanics
+summary: What moves in a pipe is a row of packets, one per tile. Once you understand packet size, who gets served first and what happens in a blockage, you can design pipe networks that never jam.
+pre: s2-1
+time: 45 minutes
+---
+<div class="one">Each tile of liquid pipe holds at most 10 kg, each tile of gas pipe 1 kg, and one tile holds only one substance. Packets queue up and move forward; if the front is blocked, everything behind it stops. Most pipe failures come down to "something is blocked somewhere".</div>
+
+<h2>Packets: the basic unit of a pipe</h2>
+<ul>
+<li><b>At most 10 kg per tile of liquid pipe, at most 1 kg per tile of gas pipe</b>. So one Liquid Pump (10 kg/s) exactly fills one liquid pipe, and one Gas Pump (500 g/s) fills half a gas pipe.</li>
+<li><b>A packet holds only one substance</b>. Different substances can travel one after another in the same pipe, but they never mix in one packet.</li>
+<li>A building only accepts what it needs. If something it does not want arrives (for example polluted water at an Electrolyzer), the packet gets stuck at the input and <b>the whole pipe stops</b>. Some buildings are even damaged when they receive the wrong substance.</li>
+<li>Since 2026-11 (U60), the plumbing and ventilation overlays have a new <b>Pipe Flow</b> sub-layer that shows which way things move in each piece of pipe. Open it first when you look for a blockage.</li>
+</ul>
+
+<h2>Forks and priority</h2>
+<p>At a fork, packets take turns going each way; <b>there is no natural priority</b>. To get "serve A first, and give B what is left when A is full", use a <b>bridge</b> ({{b:LiquidConduitBridge}} / {{b:GasConduitBridge}}) as an overflow:</p>
+<bp title="Priority + overflow with a bridge" caption="The main pipe comes from the left and connects to the bridge input; the bridge output leads to A (the place to serve first). The overflow branch must start from the bridge input tile and leads to B. While A can accept, everything goes over the bridge to A; when A is blocked (full), it flows down the branch to B.">
+grid:
+..................
+..................
+..................
+..................
+..................
+box 6 1 3 1 Bridge x
+box 13 0 4 2 A\n(priority)
+box 13 3 4 2 B\n(overflow)
+pipe liquid 0,1 6,1
+pipe liquid 8,1 13,1
+pipe liquid 6,1 6,4 13,4
+flow 1,2.2 4,2.2 Supply
+mark 6 2 1
+text 6.5 3.4 Branch at the bridge input small
+</bp>
+<p>You will use this trick everywhere:</p>
+<ul>
+<li>SPOM hydrogen: feed the generator first, send the rest to the hydrogen store ([[s1-2]]).</li>
+<li>Clean water: supply the Electrolyzers first, and store the surplus in the reservoir.</li>
+<li>Petroleum: feed the generators first, send the rest to the storage tank.</li>
+</ul>
+
+<h2>Filters, sensors and valves</h2>
+<div class="tbl-scroll"><table>
+<thead><tr><th>Component</th><th>What it does</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>{{b:LiquidFilter}} / {{b:GasFilter}}</td><td>The selected substance leaves through the middle port, everything else through the end port</td><td>120 W; <b>if either output is blocked, the whole filter stops</b></td></tr>
+<tr><td>{{b:LiquidConduitElementSensor}}</td><td>Detects whether the packet in this pipe tile is a certain substance and sends a signal</td><td>With a shutoff valve it makes a filter that uses no power</td></tr>
+<tr><td>{{b:LiquidConduitTemperatureSensor}}</td><td>Measures the temperature of the packet</td><td>The core component of a cooling loop ([[s3-1]])</td></tr>
+<tr><td>{{b:LiquidLogicValve}}</td><td>Lets liquid through only while it receives a Green Signal</td><td>10 W, the switch controlled by automation</td></tr>
+<tr><td>{{b:LiquidValve}}</td><td>Limits the flow per second (for example, lets through only 1 kg/s)</td><td>A Duplicant has to go and turn it to change the value</td></tr>
+<tr><td>{{b:LiquidLimitValve}}</td><td>Closes after a set total amount has passed</td><td>Needs Gaskets to build since 2026-06</td></tr>
+</tbody>
+</table></div>
+<p>Gas has matching components with the same names (Gas Pipe Element Sensor, Gas Shutoff…).</p>
+
+<h2>Temperature in pipes</h2>
+<p>The contents of a pipe exchange heat with the pipe itself and with the tile the pipe is in:</p>
+<ul>
+<li>{{b:LiquidConduit}}: ordinary; exchanges heat slowly.</li>
+<li>{{b:InsulatedLiquidConduit}}: exchanges almost no heat. Works best made of {{e:IgneousRock}} or {{e:Ceramic}}. <b>Use it to carry coolant, hot crude oil/petroleum and anything that must keep its temperature</b>.</li>
+<li>{{b:LiquidConduitRadiant}}: exchanges heat very fast (made of metal). Use it for heat exchangers: coolant runs through Radiant Pipe across the area you want to cool.</li>
+<li><b>If the contents of a pipe change state (freeze or boil), the pipe is damaged</b>. Examples: a water pipe below 0 °C, a polluted water pipe above 120 °C. Since 2026-11, a broken pipe shows the reason.</li>
+<li>The pipe has a melting point of its own too: Radiant Pipe made of Lead melts at 327.5 °C. For very hot contents choose a material with a high melting point.</li>
+</ul>
+
+<h2>A few small devices you must know</h2>
+<h3>The "one substance only" safety</h3>
+<p>Put a {{b:LiquidConduitElementSensor}} one tile in front of a shutoff valve: correct substance detected → Green → the valve opens. When a wrong substance arrives, the valve closes and the pipe stops. That tells you something is wrong, instead of sending the wrong substance on to damage a building. You can add this to the oxygen branch of suit docks and to the water input of Electrolyzers.</p>
+
+<h3>Filling liquids with a Bottle Emptier</h3>
+<p>{{b:BottleEmptier}}: a Duplicant empties bottles into it and the liquid comes out at the bottom. Set it to accept only one liquid and turn on Auto-Bottle to fill liquid locks and small pools.</p>
+
+<h3>Make a pump wait until there is enough</h3>
+<p>A pump draws full power as long as there is anything around it to pump, even when the pressure is very low and it moves only a tiny amount each time (according to the Wiki's Gas Pump page). So pumps are very inefficient at low pressure. Connect a {{b:LogicPressureSensorGas}}/{{b:LogicPressureSensorLiquid}} to the pump (for example, run only above 500 g) so it waits until there is enough; also stop it when the destination is full (the full signal from a Liquid Reservoir).</p>
+
+<div class="warn">
+<ul>
+<li><b>One filter output is not connected</b>: the filter cannot send the selected substance anywhere, and the whole line stops.</li>
+<li><b>A pipe that ends in nothing</b>: a pipe end with no building to receive its contents leaves packets stuck there forever (since 2026-11 the game warns you that the pipe network needs a receiving end).</li>
+<li><b>Coolant through a hot area in ordinary pipe</b>: it warms up before it gets where it is going. Use Insulated Pipe for transport, and Radiant Pipe only where you want to exchange heat.</li>
+<li><b>Two liquids mixed in the same pipe</b>: for example clean water and polluted water connected together by mistake. A building downstream receives the wrong substance and the whole line stops.</li>
+</ul>
+</div>
+
+<quiz>
+<q>One liquid pipe feeds 3 Electrolyzers (1 kg/s each). Is a Mini Liquid Pump (1 kg/s) enough to supply it? What about a Liquid Pump?</q>
+<a>A Mini Liquid Pump at 1 kg/s is enough for only 1. Three need 3 kg/s; a Liquid Pump (10 kg/s) has plenty to spare. One liquid pipe carries at most 10 kg/s, enough for 10 Electrolyzers.</a>
+<q>You want clean water to feed the Electrolyzers of your SPOM first, and only the surplus to go to a storage pool. How do you connect it?</q>
+<a>Connect the main water pipe to the input of a Liquid Bridge, and lead the bridge output to the Electrolyzers. From the bridge input tile, run another branch to the storage pool (for example a {{b:LiquidVent}} into a pool, or a {{b:LiquidReservoir}}). While the Electrolyzers can accept, all the water goes over the bridge; when they are full, it flows to the pool.</a>
+<q>A Liquid Filter is set to "Water". Its middle port goes to an Electrolyzer and its end port is connected to nothing. Does it work while the pipe contains only pure water? What happens when one packet of polluted water gets in?</q>
+<a>With only pure water, the water leaves through the middle port and it works. As soon as one packet of polluted water arrives, it has to leave through the end port, but nothing is connected there. The packet gets stuck, the whole filter stops, and the water behind it cannot pass either. So both outputs of a filter must lead somewhere.</a>
+</quiz>
